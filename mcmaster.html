@@ -1,0 +1,1392 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="McMaster University Libraries Instruction Toolkit — Yuanya Song 产品设计案例">
+
+    <title>McMaster Instruction Toolkit | Yuanya Song</title>
+
+    <style>
+        /* ==========================================
+           01. 全局设计规范
+        ========================================== */
+
+        :root {
+            --bg-main: #080c12;
+            --bg-secondary: #0c121b;
+            --bg-card: #111823;
+            --bg-card-hover: #151e2a;
+
+            --text-main: #ffffff;
+            --text-secondary: rgba(255,255,255,0.68);
+            --text-muted: rgba(255,255,255,0.45);
+
+            --accent: #e45abc;
+
+            --border: rgba(255,255,255,0.10);
+            --border-hover: rgba(228,90,188,0.42);
+
+            --content-width: 1180px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-main);
+            color: var(--text-main);
+
+            font-family:
+                -apple-system,
+                BlinkMacSystemFont,
+                "SF Pro Display",
+                "PingFang SC",
+                "Microsoft YaHei",
+                "Helvetica Neue",
+                Arial,
+                sans-serif;
+
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
+        }
+
+        img,
+        video {
+            display: block;
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.9;
+            margin: 12px 0;
+        }
+
+        h1 {
+            font-size: clamp(30px, 4vw, 52px);
+            font-weight: 780;
+            line-height: 1.25;
+            letter-spacing: -0.035em;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 720;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-size: 17px;
+            font-weight: 680;
+        }
+
+        .wrap {
+            width: calc(100% - 48px);
+            max-width: var(--content-width);
+            margin: 0 auto;
+        }
+
+        /* ==========================================
+           02. 顶部导航栏
+        ========================================== */
+
+        .top {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(8,12,18,0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        .top .wrap {
+            height: 64px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: 750;
+            letter-spacing: 1.6px;
+            text-decoration: none;
+        }
+
+        .back {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        .back:hover {
+            color: var(--accent);
+        }
+
+        /* ==========================================
+           03. 项目首屏 Hero
+        ========================================== */
+
+        .hero {
+            padding: 72px 0 40px;
+
+            background:
+                radial-gradient(
+                    ellipse at 85% 15%,
+                    rgba(228,90,188,0.10),
+                    transparent 55%
+                );
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .lead {
+            font-size: 18px;
+            max-width: 780px;
+        }
+
+        .cover,
+        .panel,
+        .tile {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+        }
+
+        .cover {
+            padding: 24px;
+            margin-top: 30px;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            align-items: center;
+
+            box-shadow:
+                0 16px 42px rgba(0,0,0,0.28);
+        }
+
+        .cover img {
+            background: #ffffff;
+            object-fit: contain;
+        }
+
+        /* ==========================================
+           04. 项目基本信息
+        ========================================== */
+
+        .meta {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 18px;
+
+            margin-top: 24px;
+        }
+
+        .meta div {
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+
+            font-size: 14px;
+            font-weight: 550;
+        }
+
+        .meta small {
+            display: block;
+            margin-bottom: 6px;
+
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+        /* ==========================================
+           05. 主体布局及左侧章节导航
+        ========================================== */
+
+        .layout {
+            display: grid;
+            grid-template-columns: 190px minmax(0,1fr);
+            gap: 42px;
+
+            padding: 30px 0 80px;
+        }
+
+        .toc {
+            position: sticky;
+            top: 90px;
+            align-self: start;
+        }
+
+        .toc a {
+            display: block;
+
+            padding: 9px 12px;
+
+            color: var(--text-secondary);
+            font-size: 13px;
+            text-decoration: none;
+
+            border-left: 2px solid var(--border);
+
+            transition:
+                color 0.25s ease,
+                border-color 0.25s ease;
+        }
+
+        .toc a:hover,
+        .toc a.active {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        section {
+            scroll-margin-top: 90px;
+            margin-bottom: 64px;
+        }
+
+        /* ==========================================
+           06. 内容卡片
+        ========================================== */
+
+        .panel {
+            padding: 26px;
+            margin-top: 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 16px;
+
+            margin-top: 18px;
+        }
+
+        .tile {
+            padding: 20px;
+        }
+
+        .tile p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        /* ==========================================
+           07. 图片展示及素材占位
+        ========================================== */
+
+        .placeholder {
+            min-height: 180px;
+
+            display: grid;
+            place-content: center;
+
+            padding: 20px;
+
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+
+            border: 1px dashed #485365;
+            border-radius: 12px;
+            background: var(--bg-secondary);
+
+            overflow-wrap: anywhere;
+        }
+
+        .media {
+            margin-top: 20px;
+        }
+
+        .media img {
+            object-fit: contain;
+            background: #ffffff;
+        }
+
+        figcaption {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        /* ==========================================
+           08. 按钮
+        ========================================== */
+
+        .btn {
+            display: inline-block;
+
+            padding: 10px 18px;
+            margin: 12px 8px 0 0;
+
+            color: #ffffff;
+            background: rgba(255,255,255,0.06);
+
+            border: 1px solid var(--border);
+            border-radius: 999px;
+
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+
+            transition:
+                background 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .btn:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================
+           09. 功能模块展示
+        ========================================== */
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+
+            margin-top: 16px;
+        }
+
+        .flow span {
+            padding: 8px 12px;
+
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+
+            font-size: 13px;
+        }
+
+        /* ==========================================
+           10. 视频演示
+        ========================================== */
+
+        .video-placeholder {
+            aspect-ratio: 16 / 9;
+            min-height: 0;
+        }
+
+        .play {
+            font-size: 34px;
+            color: var(--accent);
+        }
+
+        video {
+            background: #000000;
+        }
+
+        /* ==========================================
+           11. 页脚
+        ========================================== */
+
+        footer {
+            padding: 36px 20px;
+
+            border-top: 1px solid var(--border);
+
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        /* ==========================================
+           12. 手机及平板适配
+        ========================================== */
+
+        @media (max-width: 820px) {
+
+            .wrap {
+                width: calc(100% - 32px);
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .toc {
+                position: static;
+                display: flex;
+                overflow-x: auto;
+                gap: 6px;
+                padding-bottom: 8px;
+            }
+
+            .toc .eyebrow {
+                display: none;
+            }
+
+            .toc a {
+                white-space: nowrap;
+                border: 1px solid var(--border);
+                border-radius: 20px;
+            }
+
+            .hero {
+                padding-top: 40px;
+            }
+
+            .meta {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .cover,
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cover {
+                padding: 16px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            section {
+                margin-bottom: 44px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .lead {
+                font-size: 15px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ==========================================
+         顶部导航栏
+    ========================================== -->
+
+    <header class="top">
+
+        <div class="wrap">
+
+            <a class="brand" href="./index.html">
+                YUANYA SONG
+            </a>
+
+            <a class="back" href="./index.html#works">
+                ← 返回作品集
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         项目首屏
+    ========================================== -->
+
+    <div class="hero">
+
+        <div class="wrap">
+
+            <div class="eyebrow">
+                01 / INSTITUTIONAL DIGITAL PLATFORM
+            </div>
+
+            <h1>
+                麦克马斯特大学图书馆<br>
+                数字化教学工具平台
+            </h1>
+
+            <p>
+                McMaster University Libraries — Instruction Toolkit
+            </p>
+
+            <p class="lead">
+                为馆员构建统一的教学资源入口，
+                支持备课、资源检索与教学材料复用。
+            </p>
+
+            <a class="btn" href="#solution">
+                查看产品方案 ↓
+            </a>
+
+            <a class="btn" href="#walkthrough">
+                观看产品演示 ↓
+            </a>
+
+
+            <!-- 项目封面：使用首页已有的两张图片 -->
+
+            <div class="cover">
+
+                <img
+                    src="./toolkit-home.jpg"
+                    alt="McMaster Instruction Toolkit 首页"
+                >
+
+                <img
+                    src="./toolkit-plan.jpg"
+                    alt="McMaster Instruction Toolkit 备课规划页面"
+                >
+
+            </div>
+
+
+            <!-- 项目基本信息 -->
+
+            <div class="meta">
+
+                <div>
+                    <small>合作机构 / CLIENT</small>
+                    McMaster Libraries
+                </div>
+
+                <div>
+                    <small>项目类型 / PROJECT TYPE</small>
+                    独立实习项目
+                </div>
+
+                <div>
+                    <small>项目周期 / TIMELINE</small>
+                    2026.01 — 2026.03
+                </div>
+
+                <div>
+                    <small>个人职责 / MY ROLE</small>
+                    产品规划与 UX 设计
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         主体内容
+    ========================================== -->
+
+    <div class="wrap layout">
+
+
+        <!-- 左侧固定章节导航 -->
+
+        <nav class="toc" aria-label="章节导航">
+
+            <div class="eyebrow">
+                CONTENTS
+            </div>
+
+            <a href="#overview">01 项目概述</a>
+            <a href="#problem">02 核心问题</a>
+            <a href="#research">03 用户研究</a>
+            <a href="#strategy">04 产品规划</a>
+            <a href="#architecture">05 信息架构</a>
+            <a href="#solution">06 产品方案</a>
+            <a href="#walkthrough">07 产品演示</a>
+            <a href="#outcomes">08 项目成果</a>
+
+        </nav>
+
+
+        <!-- 右侧项目详情 -->
+
+        <main>
+
+
+            <!-- ==================================
+                 01. 项目概述
+            ================================== -->
+
+            <section id="overview">
+
+                <div class="eyebrow">
+                    01 / PROJECT OVERVIEW
+                </div>
+
+                <h2>项目概述</h2>
+
+                <p>
+                    在图书馆教学支持资源整合的背景下，
+                    本项目旨在为麦克马斯特大学图书馆馆员
+                    规划统一的数字化教学工具平台
+                    （Instruction Toolkit），
+                    围绕教学准备、材料查找和资源复用，
+                    建立清晰、易于使用的数字化资源入口。
+                </p>
+
+                <div class="panel">
+
+                    <h3>我的职责 / MY RESPONSIBILITIES</h3>
+
+                    <p>
+                        用户访谈与需求分析、平台方案比较、
+                        产品功能规划、信息架构设计、
+                        核心页面设计、高保真原型及方案汇报。
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 02. 业务背景与核心问题
+            ================================== -->
+
+            <section id="problem">
+
+                <div class="eyebrow">
+                    02 / PROBLEM DEFINITION
+                </div>
+
+                <h2>业务背景与核心问题</h2>
+
+                <p>
+                    教学资源分散在不同位置，
+                    馆员需要在备课过程中查找、判断并调整已有材料。
+                    产品需要同时考虑资源的可发现性、
+                    可信度与后续维护。
+                </p>
+
+                <div class="grid">
+
+                    <div class="tile">
+
+                        <h3>01 — 资源分散</h3>
+
+                        <p>
+                            缺乏统一的资源入口，
+                            增加教学材料的查找成本。
+                        </p>
+
+                    </div>
+
+                    <div class="tile">
+
+                        <h3>02 — 资源复用困难</h3>
+
+                        <p>
+                            材料的适用场景及更新状态
+                            需要更加清晰的说明。
+                        </p>
+
+                    </div>
+
+                    <div class="tile">
+
+                        <h3>03 — 工作流程不连贯</h3>
+
+                        <p>
+                            教学准备、材料查找及教学评估
+                            需要更连贯的任务支持。
+                        </p>
+
+                    </div>
+
+                    <div class="tile">
+
+                        <h3>04 — 资源维护与信任</h3>
+
+                        <p>
+                            需要明确材料来源、
+                            更新时间及维护机制。
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 03. 用户研究与需求分析
+            ================================== -->
+
+            <section id="research">
+
+                <div class="eyebrow">
+                    03 / USER RESEARCH
+                </div>
+
+                <h2>用户研究与需求分析</h2>
+
+                <p>
+                    通过馆员访谈梳理实际备课流程、
+                    教学材料使用习惯与信息检索需求，
+                    并将研究发现转化为产品需求，
+                    为后续功能规划与信息架构设计提供依据。
+                </p>
+
+                <div class="grid">
+
+                    <div class="tile">
+
+                        <h3>优先支持资源复用</h3>
+
+                        <p>
+                            帮助馆员快速找到可调整、
+                            可直接参考的现有教学材料。
+                        </p>
+
+                    </div>
+
+                    <div class="tile">
+
+                        <h3>建立资源信任</h3>
+
+                        <p>
+                            明确材料来源、更新时间
+                            及适用场景。
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 待补充用户研究图片 -->
+
+                <figure class="media">
+
+                    <div
+                        class="placeholder"
+                        data-image="./toolkit-research.jpg"
+                    >
+                        待补充：用户研究与需求洞察图
+                        <br>
+                        toolkit-research.jpg
+                    </div>
+
+                    <figcaption>
+                        User Research &amp; Key Insights
+                    </figcaption>
+
+                </figure>
+
+            </section>
+
+
+            <!-- ==================================
+                 04. 产品规划与方案决策
+            ================================== -->
+
+            <section id="strategy">
+
+                <div class="eyebrow">
+                    04 / PRODUCT STRATEGY
+                </div>
+
+                <h2>产品规划与方案决策</h2>
+
+                <p>
+                    结合用户需求及现有技术环境，
+                    比较 LibGuides 与 SharePoint
+                    在信息展示、资源管理及内容维护方面的适用性，
+                    提出将教学指引与资源存储分层组织的方案。
+                </p>
+
+                <div class="grid">
+
+                    <div class="tile">
+
+                        <div class="eyebrow">
+                            FRONT-END GUIDANCE
+                        </div>
+
+                        <h3>LibGuides</h3>
+
+                        <p>
+                            作为教学指引、任务导航
+                            与资源发现入口，
+                            帮助馆员快速定位所需内容。
+                        </p>
+
+                    </div>
+
+                    <div class="tile">
+
+                        <div class="eyebrow">
+                            RESOURCE MANAGEMENT
+                        </div>
+
+                        <h3>SharePoint</h3>
+
+                        <p>
+                            建议用于教学材料存储、
+                            共享、版本管理与后续维护。
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- 待补充平台选型对比图片 -->
+
+                <figure class="media">
+
+                    <div
+                        class="placeholder"
+                        data-image="./toolkit-platform.jpg"
+                    >
+                        待补充：平台选型与方案对比
+                        <br>
+                        toolkit-platform.jpg
+                    </div>
+
+                    <figcaption>
+                        Platform Evaluation &amp; Product Strategy
+                    </figcaption>
+
+                </figure>
+
+            </section>
+
+
+            <!-- ==================================
+                 05. 产品功能与信息架构
+            ================================== -->
+
+            <section id="architecture">
+
+                <div class="eyebrow">
+                    05 / INFORMATION ARCHITECTURE
+                </div>
+
+                <h2>产品功能与信息架构</h2>
+
+                <p>
+                    围绕馆员的实际教学任务组织内容，
+                    将传统的资源分类转化为面向工作流程的功能模块，
+                    建立清晰的信息层级与导航结构。
+                </p>
+
+                <div class="flow">
+
+                    <span>备课规划</span>
+                    <span>查找材料</span>
+                    <span>教学活动</span>
+                    <span>学习评估</span>
+                    <span>教学事务</span>
+                    <span>指导与支持</span>
+
+                </div>
+
+
+                <!-- 待补充完整信息架构图 -->
+
+                <figure class="media">
+
+                    <div
+                        class="placeholder"
+                        data-image="./toolkit-ia.jpg"
+                    >
+                        待补充：完整信息架构图
+                        <br>
+                        toolkit-ia.jpg
+                    </div>
+
+                    <figcaption>
+                        Information Architecture
+                    </figcaption>
+
+                </figure>
+
+            </section>
+
+
+            <!-- ==================================
+                 06. 产品方案与原型设计
+            ================================== -->
+
+            <section id="solution">
+
+                <div class="eyebrow">
+                    06 / PRODUCT SOLUTION
+                </div>
+
+                <h2>产品方案与原型设计</h2>
+
+
+                <!-- 产品方案一：Home -->
+
+                <div class="panel">
+
+                    <div class="eyebrow">
+                        SOLUTION 01
+                    </div>
+
+                    <h3>统一资源入口</h3>
+
+                    <p>
+                        首页提供工具包说明、任务导航
+                        与常用资源入口，
+                        帮助馆员快速理解平台功能，
+                        并根据当前教学需求进入相应模块。
+                    </p>
+
+                    <figure class="media">
+
+                        <img
+                            src="./toolkit-home.jpg"
+                            alt="Instruction Toolkit 首页原型"
+                            loading="lazy"
+                        >
+
+                        <figcaption>
+                            Instruction Toolkit — Home
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+
+                <!-- 产品方案二：Plan -->
+
+                <div class="panel">
+
+                    <div class="eyebrow">
+                        SOLUTION 02
+                    </div>
+
+                    <h3>结构化备课流程</h3>
+
+                    <p>
+                        围绕学习目标、课程背景与教学结构
+                        提供分步指导，
+                        将复杂的教学准备过程转化为
+                        清晰、易于执行的任务流程。
+                    </p>
+
+                    <figure class="media">
+
+                        <img
+                            src="./toolkit-plan.jpg"
+                            alt="Plan an Instruction Session 原型"
+                            loading="lazy"
+                        >
+
+                        <figcaption>
+                            Plan an Instruction Session
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+
+                <!-- 产品方案三：Design System -->
+
+                <div class="panel">
+
+                    <div class="eyebrow">
+                        SOLUTION 03
+                    </div>
+
+                    <h3>设计规范与无障碍设计</h3>
+
+                    <p>
+                        延续麦克马斯特大学的品牌视觉体系，
+                        建立统一的字体、色彩、布局与内容层级规范，
+                        并通过色彩对比度检查，
+                        支持界面的可读性与无障碍体验。
+                    </p>
+
+                    <div class="grid">
+
+                        <figure>
+
+                            <div
+                                class="placeholder"
+                                data-image="./toolkit-colors.jpg"
+                            >
+                                待补充：色板及色彩对比度测试
+                                <br>
+                                toolkit-colors.jpg
+                            </div>
+
+                            <figcaption>
+                                Color Palette &amp; Accessibility
+                            </figcaption>
+
+                        </figure>
+
+                        <figure>
+
+                            <div
+                                class="placeholder"
+                                data-image="./toolkit-style.jpg"
+                            >
+                                待补充：字体与布局规范
+                                <br>
+                                toolkit-style.jpg
+                            </div>
+
+                            <figcaption>
+                                Typography &amp; Layout
+                            </figcaption>
+
+                        </figure>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 07. 产品演示视频
+            ================================== -->
+
+            <section id="walkthrough">
+
+                <div class="eyebrow">
+                    07 / PRODUCT WALKTHROUGH
+                </div>
+
+                <h2>产品演示与方案讲解</h2>
+
+                <p>
+                    通过英文产品演示，
+                    系统讲解设计规范、信息架构
+                    与最终产品原型，
+                    展示从产品规划到设计交付的完整过程。
+                </p>
+
+                <div class="panel">
+
+
+                    <!-- 视频未上传时显示占位区域 -->
+
+                    <div
+                        id="video-slot"
+                        class="placeholder video-placeholder"
+                    >
+
+                        <div class="play">▷</div>
+
+                        英文产品演示 · 09:05
+
+                        <br>
+
+                        待添加视频
+
+                    </div>
+
+
+                    <h3 style="margin-top: 20px;">
+                        Instruction Toolkit — Product Walkthrough
+                    </h3>
+
+                    <p>
+                        Design System · Information Architecture
+                        · High-Fidelity Prototype
+                    </p>
+
+
+                    <!-- 原有 Figma 交互原型链接 -->
+
+                    <a
+                        class="btn"
+                        href="https://www.figma.com/proto/VJhE89s26cLahHur9yf1pm/Instruction-Toolkit?node-id=113-100&amp;t=0KRK5bnEP2Xb0ekQ-0&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=67%3A254&amp;starting-point-node-id=113%3A100"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        查看 Figma 交互原型 ↗
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================================
+                 08. 项目成果与个人贡献
+            ================================== -->
+
+            <section id="outcomes">
+
+                <div class="eyebrow">
+                    08 / PROJECT OUTCOMES
+                </div>
+
+                <h2>项目成果与个人贡献</h2>
+
+                <div class="grid">
+
+                    <div class="tile">
+
+                        <h3>研究与需求分析</h3>
+
+                        <p>
+                            开展用户访谈，
+                            梳理核心需求与业务场景，
+                            为产品规划提供研究依据。
+                        </p>
+
+                    </div>
+
+                    <div class="tile">
+
+                        <h3>产品规划与方案决策</h3>
+
+                        <p>
+                            比较现有平台能力，
+                            提出产品组织方案及信息架构。
+                        </p>
+
+                    </div>
+
+                    <div class="tile">
+
+                        <h3>产品设计与原型交付</h3>
+
+                        <p>
+                            完成核心页面高保真原型，
+                            建立统一的设计规范。
+                        </p>
+
+                    </div>
+
+                    <div class="tile">
+
+                        <h3>方案汇报与沟通</h3>
+
+                        <p>
+                            通过英文产品演示，
+                            向项目相关人员讲解设计过程
+                            与核心方案。
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h3>后续验证与优化方向</h3>
+
+                    <p>
+                        建议通过任务完成率、
+                        资源查找耗时及馆员反馈
+                        评估产品方案，
+                        并持续优化资源维护机制
+                        与平台使用体验。
+                    </p>
+
+                </div>
+
+                <a class="btn" href="./index.html#works">
+                    ← 返回全部作品
+                </a>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ==========================================
+         页脚
+    ========================================== -->
+
+    <footer>
+        © 2026 Yuanya Song. All Rights Reserved.
+    </footer>
+
+
+    <!-- ==========================================
+         JavaScript
+    ========================================== -->
+
+    <script>
+
+        /*
+           01. 图片自动加载
+
+           上传对应名称的图片后，
+           页面会自动将占位区域替换为实际图片。
+
+           如果图片尚未上传，
+           则继续显示占位区域。
+        */
+
+        document.querySelectorAll('[data-image]').forEach(slot => {
+
+            const img = new Image();
+
+            img.alt =
+                slot.textContent
+                    .split('待补充：')[1]
+                    ?.split('toolkit-')[0]
+                    .trim()
+                || '项目资料';
+
+            img.loading = 'lazy';
+
+            img.onload = () => {
+                slot.replaceWith(img);
+            };
+
+            img.src = slot.dataset.image;
+
+        });
+
+
+        /*
+           02. 视频播放
+
+           上传 toolkit-walkthrough.mp4 后，
+           将下面的 false 改为 true。
+        */
+
+        const videoReady = false;
+
+        if (videoReady) {
+
+            const video = document.createElement('video');
+
+            video.controls = true;
+            video.preload = 'metadata';
+            video.playsInline = true;
+
+            video.src = './toolkit-walkthrough.mp4';
+
+            video.setAttribute(
+                'aria-label',
+                'Instruction Toolkit Product Walkthrough'
+            );
+
+            document
+                .getElementById('video-slot')
+                .replaceWith(video);
+
+        }
+
+
+        /*
+           03. 左侧章节导航自动高亮
+        */
+
+        const links = [
+            ...document.querySelectorAll('.toc a')
+        ];
+
+        if ('IntersectionObserver' in window) {
+
+            const observer = new IntersectionObserver(
+
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            links.forEach(link => {
+
+                                const active =
+                                    link.hash === '#' + entry.target.id;
+
+                                link.classList.toggle(
+                                    'active',
+                                    active
+                                );
+
+                                if (active) {
+
+                                    link.setAttribute(
+                                        'aria-current',
+                                        'location'
+                                    );
+
+                                } else {
+
+                                    link.removeAttribute(
+                                        'aria-current'
+                                    );
+
+                                }
+
+                            });
+
+                        }
+
+                    });
+
+                },
+
+                {
+                    rootMargin: '-15% 0px -65% 0px'
+                }
+
+            );
+
+            document
+                .querySelectorAll('main section')
+                .forEach(section => observer.observe(section));
+
+        }
+
+    </script>
+
+</body>
+</html>
