@@ -175,6 +175,7 @@ h4 {
     background: #080c12;
 }
 
+
 .hero::before {
     content: "";
     position: absolute;
@@ -188,8 +189,9 @@ h4 {
         linear-gradient(
             to right,
             #080c12 0%,
-            rgba(8,12,18,0.92) 15%,
-            rgba(8,12,18,0.55) 40%,
+            rgba(8,12,18,0.96) 15%,
+            rgba(8,12,18,0.82) 35%,
+            rgba(8,12,18,0.45) 55%,
             rgba(8,12,18,0.15) 75%,
             rgba(8,12,18,0.08) 100%
         ),
@@ -219,12 +221,16 @@ h4 {
 
 .hero-en {
     font-size: 17px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
     margin-top: 16px;
 }
 
 .lead {
     font-size: 18px;
-    max-width: 820px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.88);
+    max-width: 680px;
     margin-top: 18px;
 }
 
@@ -239,10 +245,13 @@ h4 {
     padding: 5px 12px;
     border: 1px solid var(--border);
     border-radius: 999px;
-    color: var(--text-secondary);
+    color: rgba(255,255,255,0.85);
+    background: rgba(8,12,18,0.35);
     font-size: 11px;
+    font-weight: 500;
     letter-spacing: 0.3px;
 }
+
 
 .cover, .panel, .tile {
     background: var(--bg-card);
