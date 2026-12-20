@@ -1,278 +1,2271 @@
 
-<!-- 方案三：设计规范 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="McMaster University Libraries Instruction Toolkit — Yuanya Song 产品规划、用户研究与数字化平台设计案例">
+<title>McMaster Instruction Toolkit | Yuanya Song</title>
 
 <style>
-    .design-system-list {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 18px;
-        margin-top: 24px;
-    }
+:root {
+    --bg-main: #080c12;
+    --bg-secondary: #0c121b;
+    --bg-card: #111823;
+    --bg-card-hover: #151e2a;
+    --text-main: #ffffff;
+    --text-secondary: rgba(255,255,255,0.72);
+    --text-muted: rgba(255,255,255,0.48);
+    --accent: #e45abc;
+    --accent-soft: rgba(228,90,188,0.07);
+    --border: rgba(255,255,255,0.10);
+    --border-hover: rgba(228,90,188,0.42);
+    --content-width: 1180px;
+}
 
-    .design-system-card {
-        display: grid;
-        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-        align-items: center;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont,
+        "SF Pro Display", "PingFang SC", "Microsoft YaHei",
+        "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: rgba(228,90,188,0.28);
+    color: #ffffff;
+}
+
+a {
+    color: inherit;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+img, video {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+}
+
+p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 12px 0;
+}
+
+strong {
+    color: var(--text-main);
+    font-weight: 650;
+}
+
+h1 {
+    font-size: clamp(30px, 4vw, 52px);
+    font-weight: 750;
+    line-height: 1.28;
+    letter-spacing: -0.035em;
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: 720;
+    line-height: 1.4;
+    margin-bottom: 18px;
+    letter-spacing: -0.02em;
+}
+
+h3 {
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.6;
+}
+
+h4 {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.wrap {
+    width: calc(100% - 48px);
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+}
+
+.subheading {
+    margin-top: 32px;
+    margin-bottom: 14px;
+}
+
+.muted {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* 顶部导航 */
+
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,12,18,0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.top .wrap {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 14px;
+    font-weight: 750;
+    letter-spacing: 1.6px;
+    text-decoration: none;
+}
+
+.back {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.back:hover {
+    color: var(--accent);
+}
+
+/* 项目首屏 */
+
+.hero {
+    padding: 72px 0 40px;
+    background: radial-gradient(
+        ellipse at 85% 15%,
+        rgba(228,90,188,0.10),
+        transparent 55%
+    );
+}
+
+.hero-en {
+    font-size: 17px;
+    margin-top: 16px;
+}
+
+.lead {
+    font-size: 18px;
+    max-width: 820px;
+    margin-top: 18px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 8px;
+}
+
+.tag {
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    letter-spacing: 0.3px;
+}
+
+.cover, .panel, .tile {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.cover {
+    padding: 22px;
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: center;
+    box-shadow: 0 16px 42px rgba(0,0,0,0.28);
+}
+
+.cover img {
+    background: #ffffff;
+    object-fit: contain;
+}
+
+/* 项目基本信息 */
+
+.meta {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin-top: 26px;
+}
+
+.meta div {
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    font-size: 14px;
+    font-weight: 550;
+}
+
+.meta small {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* 主体布局与章节导航 */
+
+.layout {
+    display: grid;
+    grid-template-columns: 190px minmax(0,1fr);
+    gap: 42px;
+    padding: 38px 0 80px;
+}
+
+.toc {
+    position: sticky;
+    top: 92px;
+    align-self: start;
+}
+
+.toc a {
+    display: block;
+    padding: 10px 12px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-decoration: none;
+    border-left: 2px solid var(--border);
+    transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.toc a:hover, .toc a.active {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+main {
+    min-width: 0;
+}
+
+section {
+    scroll-margin-top: 92px;
+    margin-bottom: 72px;
+}
+
+/* 通用内容组件 */
+
+.panel {
+    padding: 26px;
+    margin-top: 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.grid-three {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.tile {
+    padding: 22px;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.tile:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+}
+
+.tile p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.card-index {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 650;
+    margin-bottom: 10px;
+}
+
+/* 总结性模块 */
+
+.highlight {
+    margin-top: 22px;
+    padding: 26px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+}
+
+.highlight h3 {
+    font-size: 21px;
+    line-height: 1.6;
+}
+
+.highlight p:last-child {
+    margin-bottom: 0;
+}
+
+.note {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border-left: 2px solid var(--accent);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.media {
+    margin-top: 20px;
+}
+
+.media img {
+    background: #ffffff;
+    object-fit: contain;
+}
+
+figcaption {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+/* 项目流程 */
+
+.process {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.process-step {
+    padding: 16px 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.process-step small {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.process-step strong {
+    display: block;
+    font-size: 14px;
+}
+
+.process-step span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* 研究洞察与设计决策 */
+
+.mapping {
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.mapping-row {
+    display: grid;
+    grid-template-columns: 1fr 28px 1.35fr;
+    gap: 14px;
+    align-items: center;
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-card);
+}
+
+.mapping-row:last-child {
+    border-bottom: none;
+}
+
+.mapping-row > div {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.mapping-row .arrow {
+    color: var(--accent);
+    text-align: center;
+    font-size: 18px;
+}
+
+.mapping-head {
+    background: var(--bg-secondary);
+}
+
+.mapping-head > div {
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+}
+
+/* 平台对比表 */
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    min-width: 580px;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    text-align: left;
+}
+
+th, td {
+    padding: 15px 17px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+th {
+    background: var(--bg-secondary);
+    color: var(--text-main);
+    font-weight: 650;
+}
+
+th:first-child {
+    width: 22%;
+}
+
+td {
+    color: var(--text-secondary);
+}
+
+td:first-child {
+    color: var(--text-main);
+    font-weight: 550;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: var(--bg-card-hover);
+}
+
+.platform-result td {
+    background: var(--accent-soft);
+}
+
+.platform-result td:not(:first-child) {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* 信息架构 */
+
+.ia-root {
+    padding: 20px;
+    border: 1px solid var(--border-hover);
+    border-radius: 12px;
+    background: var(--accent-soft);
+    text-align: center;
+}
+
+.ia-root strong {
+    font-size: 17px;
+}
+
+.ia-root span {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.ia-connector {
+    width: 1px;
+    height: 24px;
+    background: var(--accent);
+    opacity: 0.6;
+    margin: 0 auto;
+}
+
+.ia-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin: 20px 0 12px;
+}
+
+.ia-flow {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 10px;
+}
+
+.ia-support {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 10px;
+}
+
+.ia-node {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 12px;
+}
+
+.ia-node small {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    margin-bottom: 8px;
+}
+
+.ia-node strong {
+    display: block;
+    font-size: 14px;
+}
+
+.ia-node span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 6px;
+}
+
+/* 按钮 */
+
+.btn, .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    margin: 12px 8px 0 0;
+    color: #ffffff;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 550;
+    text-decoration: none;
+    transition: background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.btn:hover, .btn-primary:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.btn:focus-visible, .btn-primary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+/* 设计规范：左侧文字，右侧图片 */
+
+.design-system-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.design-system-card {
+    display: grid;
+    grid-template-columns: minmax(0,2fr) minmax(0,3fr);
+    align-items: center;
+    gap: 28px;
+    padding: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.design-system-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--border-hover);
+}
+
+.design-system-copy {
+    min-width: 0;
+}
+
+.design-system-copy .card-index {
+    margin-bottom: 12px;
+    letter-spacing: 1.5px;
+}
+
+.design-system-copy h4 {
+    font-size: 19px;
+    font-weight: 650;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.design-system-copy p {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 0;
+}
+
+.design-system-visual {
+    min-width: 0;
+    margin: 0;
+}
+
+.design-system-image-link {
+    display: block;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    cursor: zoom-in;
+}
+
+.design-system-image-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 9px;
+}
+
+.design-system-visual figcaption {
+    margin-top: 10px;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--text-muted);
+}
+
+.design-system-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    aspect-ratio: 4 / 3;
+    padding: 20px;
+    background: var(--bg-secondary);
+    border: 1px dashed rgba(255,255,255,0.16);
+    border-radius: 10px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.design-system-placeholder span {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.design-system-placeholder small {
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* 项目成果 */
+
+.deliverable {
+    display: grid;
+    grid-template-columns: 38px minmax(0,1fr);
+    gap: 14px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.deliverable:first-child {
+    padding-top: 0;
+}
+
+.deliverable:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.deliverable-number {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 650;
+    padding-top: 3px;
+}
+
+.deliverable p {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.metric {
+    padding: 20px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.metric h4 {
+    margin-bottom: 8px;
+}
+
+.metric p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* 产品演示视频 */
+
+video {
+    background: #000000;
+    max-height: 560px;
+}
+
+#video-container {
+    margin-top: 0;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+#video-container video {
+    margin-top: 18px;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border: 1px solid var(--border);
+}
+
+.video-meta {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* 页脚 */
+
+footer {
+    padding: 36px 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+/* 响应式布局 */
+
+@media (max-width: 1000px) {
+    .layout {
+        grid-template-columns: 160px minmax(0,1fr);
         gap: 28px;
-        padding: 24px;
-        background: var(--bg-card);
+    }
+
+    .process {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .ia-flow {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media (max-width: 820px) {
+    .wrap {
+        width: calc(100% - 32px);
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .toc {
+        position: static;
+        display: flex;
+        overflow-x: auto;
+        gap: 6px;
+        padding-bottom: 10px;
+    }
+
+    .toc .eyebrow {
+        display: none;
+    }
+
+    .toc a {
+        white-space: nowrap;
         border: 1px solid var(--border);
-        border-radius: 16px;
-        transition:
-            background 0.25s ease,
-            border-color 0.25s ease;
+        border-radius: 20px;
     }
 
-    .design-system-card:hover {
-        background: var(--bg-card-hover);
-        border-color: var(--border-hover);
+    .hero {
+        padding-top: 42px;
     }
 
-    .design-system-copy {
-        min-width: 0;
+    .meta {
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
 
-    .design-system-copy .card-index {
-        margin-bottom: 12px;
-        letter-spacing: 1.5px;
+    .cover {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    section {
+        margin-bottom: 52px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .lead {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+    .design-system-card {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 20px;
     }
 
     .design-system-copy h4 {
-        font-size: 19px;
-        font-weight: 650;
-        line-height: 1.5;
-        margin-bottom: 12px;
+        font-size: 17px;
     }
+}
 
-    .design-system-copy p {
-        font-size: 14px;
-        line-height: 1.9;
-        margin-bottom: 0;
-    }
-
-    .design-system-visual {
-        min-width: 0;
-        margin: 0;
-    }
-
-    .design-system-image-link {
-        display: block;
-        overflow: hidden;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-        background: #ffffff;
-        cursor: zoom-in;
-    }
-
-    .design-system-image-link img {
-        display: block;
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-        border-radius: 9px;
-    }
-
-    .design-system-visual figcaption {
-        margin-top: 10px;
-        font-size: 11px;
-        line-height: 1.7;
-        color: var(--text-muted);
-    }
-
-    .design-system-card:has(
-        .design-system-visual[hidden]
-    ) {
+@media (max-width: 560px) {
+    .grid, .grid-three, .ia-support {
         grid-template-columns: 1fr;
     }
 
-    @media (max-width: 700px) {
-        .design-system-card {
-            grid-template-columns: 1fr;
-            gap: 20px;
-            padding: 20px;
-        }
-
-        .design-system-copy h4 {
-            font-size: 17px;
-        }
+    .process {
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
 
-    @media (max-width: 560px) {
-        .design-system-card {
-            padding: 16px;
-            gap: 16px;
-        }
-
-        .design-system-list {
-            gap: 14px;
-        }
+    .tile {
+        padding: 18px;
     }
+
+    .mapping-row {
+        grid-template-columns: 1fr 18px 1.2fr;
+        gap: 8px;
+        padding: 14px 12px;
+    }
+
+    .mapping-row > div {
+        font-size: 12px;
+    }
+
+    .highlight {
+        padding: 20px;
+    }
+
+    .highlight h3 {
+        font-size: 19px;
+    }
+
+    .brand, .back {
+        font-size: 12px;
+    }
+
+    .design-system-card {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .design-system-list {
+        gap: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
 </style>
+</head>
 
-<div class="panel">
+<body>
 
-    <div class="eyebrow">
-        SOLUTION 03 / DESIGN SYSTEM
+<!-- 顶部导航 -->
+
+<header class="top">
+    <div class="wrap">
+        <a class="brand" href="./index.html">YUANYA SONG</a>
+        <a class="back" href="./index.html#works">← 返回作品集</a>
     </div>
+</header>
 
-    <h3>设计规范与可访问性</h3>
+<!-- 项目首屏 -->
 
-    <p>
-        结合麦克马斯特大学的品牌视觉体系
-        及 LibGuides 平台的实际限制，
-        建立统一的色彩、字体、布局与内容层级规范，
-        并将可读性与无障碍设计纳入设计考虑。
-    </p>
+<div class="hero">
+    <div class="wrap">
 
-    <div class="design-system-list">
-
-        <!-- COLOR / 品牌色彩 -->
-
-        <div class="design-system-card">
-
-            <div class="design-system-copy">
-
-                <div class="card-index">
-                    COLOR
-                </div>
-
-                <h4>品牌色彩</h4>
-
-                <p>
-                    延续机构视觉识别，
-                    关注文字与背景的对比度。
-                </p>
-
-            </div>
-
-            <figure
-                class="design-system-visual optional-media"
-                hidden
-            >
-
-                <a
-                    class="design-system-image-link"
-                    href="./toolkit-color.png"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="查看品牌色板与色彩对比度矩阵原图"
-                    title="点击查看原图"
-                >
-
-                    <img
-                        data-src="./toolkit-color.png"
-                        alt="McMaster Instruction Toolkit 品牌色板与色彩对比度矩阵"
-                        loading="lazy"
-                    >
-
-                </a>
-
-                <figcaption>
-                    Color Palette &amp; Accessibility
-                </figcaption>
-
-            </figure>
-
+        <div class="eyebrow">
+            01 / INSTITUTIONAL DIGITAL PLATFORM
         </div>
 
-        <!-- TYPOGRAPHY / 字体与信息层级 -->
+        <h1>
+            麦克马斯特大学图书馆<br>
+            数字化教学工具平台
+        </h1>
 
-        <div class="design-system-card">
+        <p class="hero-en">
+            McMaster University Libraries — Instruction Toolkit
+        </p>
 
-            <div class="design-system-copy">
+        <p class="lead">
+            从真实教学场景出发，构建统一的教学资源入口，将分散的教学材料与备课流程转化为清晰、可复用且易于维护的数字化产品方案。
+        </p>
 
-                <div class="card-index">
-                    TYPOGRAPHY
-                </div>
-
-                <h4>字体与信息层级</h4>
-
-                <p>
-                    通过标题、正文及辅助信息的区分，
-                    提升内容浏览效率。
-                </p>
-
-            </div>
-
-            <figure
-                class="design-system-visual optional-media"
-                hidden
-            >
-
-                <a
-                    class="design-system-image-link"
-                    href="./toolkit-typography.png"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="查看字体与信息层级规范原图"
-                    title="点击查看原图"
-                >
-
-                    <img
-                        data-src="./toolkit-typography.png"
-                        alt="McMaster Instruction Toolkit 字体规范与信息层级"
-                        loading="lazy"
-                    >
-
-                </a>
-
-                <figcaption>
-                    Typography &amp; Information Hierarchy
-                </figcaption>
-
-            </figure>
-
+        <div class="tags">
+            <span class="tag">Product Strategy</span>
+            <span class="tag">User Research</span>
+            <span class="tag">Business Analysis</span>
+            <span class="tag">Information Architecture</span>
+            <span class="tag">UX Design</span>
         </div>
 
-        <!-- LAYOUT / 栅格系统与页面布局 -->
+        <a class="btn" href="#solution">查看产品方案 ↓</a>
+        <a class="btn" href="#research">查看研究过程 ↓</a>
+        <a class="btn" href="#walkthrough">产品原型与演示 ↓</a>
 
-        <div class="design-system-card">
+        <div class="cover">
+            <img src="./toolkit-home.jpg"
+                 alt="McMaster Instruction Toolkit 首页原型"
+                 width="1280">
 
-            <div class="design-system-copy">
+            <img src="./toolkit-plan.jpg"
+                 alt="McMaster Instruction Toolkit 备课规划页面原型"
+                 width="1280">
+        </div>
 
-                <div class="card-index">
-                    LAYOUT
-                </div>
-
-                <h4>栅格系统与页面布局</h4>
-
-                <p>
-                    使用统一栅格及模块化布局，
-                    支持内容一致性与未来扩展。
-                </p>
-
+        <div class="meta">
+            <div>
+                <small>合作机构 / CLIENT</small>
+                McMaster University Libraries
             </div>
 
-            <figure
-                class="design-system-visual optional-media"
-                hidden
-            >
+            <div>
+                <small>项目类型 / PROJECT TYPE</small>
+                独立实习项目
+            </div>
 
-                <a
-                    class="design-system-image-link"
-                    href="./toolkit-layout.png"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="查看12列栅格系统与页面布局原图"
-                    title="点击查看原图"
-                >
+            <div>
+                <small>项目周期 / TIMELINE</small>
+                2026.01 — 2026.04
+            </div>
 
-                    <img
-                        data-src="./toolkit-layout.png"
-                        alt="McMaster Instruction Toolkit 12列栅格系统与首页布局"
-                        loading="lazy"
-                    >
-
-                </a>
-
-                <figcaption>
-                    12-Column Grid System &amp; Page Layout
-                </figcaption>
-
-            </figure>
-
+            <div>
+                <small>个人职责 / MY ROLE</small>
+                产品规划与 UX 设计
+            </div>
         </div>
 
     </div>
+</div>
+
+<!-- 项目主体 -->
+
+<div class="wrap layout">
+
+    <nav class="toc" aria-label="项目章节导航">
+        <div class="eyebrow">CONTENTS</div>
+
+        <a href="#overview">01 项目概述</a>
+        <a href="#problem">02 业务背景与问题</a>
+        <a href="#research">03 用户研究</a>
+        <a href="#strategy">04 产品规划</a>
+        <a href="#architecture">05 信息架构</a>
+        <a href="#solution">06 产品方案</a>
+        <a href="#walkthrough">07 产品演示</a>
+        <a href="#outcomes">08 项目成果</a>
+    </nav>
+
+    <main>
+
+        <!-- 01. 项目概述 -->
+
+        <section id="overview">
+
+            <div class="eyebrow">01 / PROJECT OVERVIEW</div>
+
+            <h2>项目概述</h2>
+
+            <p>
+                本项目是与麦克马斯特大学图书馆（McMaster University Libraries）合作开展的独立实习项目，聚焦图书馆教学资源整合与教学支持流程的数字化建设。
+            </p>
+
+            <p>
+                项目旨在为参与教学与学习支持工作的馆员规划统一的数字化教学工具平台（Instruction Toolkit），通过整合教学指引、资源入口与工作流程，降低备课过程中的信息查找与资源复用成本。
+            </p>
+
+            <div class="grid-three">
+
+                <div class="tile">
+                    <div class="card-index">TARGET USERS</div>
+                    <h3>目标用户</h3>
+                    <p>馆员及承担教学、课程支持、工作坊等职责的专业人员。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">PRODUCT GOAL</div>
+                    <h3>产品目标</h3>
+                    <p>建立统一、清晰且可持续维护的教学资源与工作指引入口。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">DELIVERABLES</div>
+                    <h3>项目交付</h3>
+                    <p>研究分析、平台选型建议、信息架构及高保真交互原型。</p>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <div class="eyebrow">MY RESPONSIBILITIES</div>
+
+                <h3>我的职责</h3>
+
+                <p>
+                    在图书馆项目主管的指导下，独立负责前期业务研究、用户访谈、需求分析、平台方案比较、产品功能规划、信息架构设计、核心页面原型及英文方案汇报。
+                </p>
+            </div>
+
+            <h3 class="subheading">项目推进流程</h3>
+
+            <div class="process">
+
+                <div class="process-step">
+                    <small>PHASE 01</small>
+                    <strong>背景研究</strong>
+                    <span>Discovery</span>
+                </div>
+
+                <div class="process-step">
+                    <small>PHASE 02</small>
+                    <strong>用户研究</strong>
+                    <span>User Research</span>
+                </div>
+
+                <div class="process-step">
+                    <small>PHASE 03</small>
+                    <strong>需求与规划</strong>
+                    <span>Product Strategy</span>
+                </div>
+
+                <div class="process-step">
+                    <small>PHASE 04</small>
+                    <strong>架构与原型</strong>
+                    <span>Design &amp; Prototype</span>
+                </div>
+
+                <div class="process-step">
+                    <small>PHASE 05</small>
+                    <strong>反馈与交付</strong>
+                    <span>Review &amp; Handoff</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 02. 业务背景与核心问题 -->
+
+        <section id="problem">
+
+            <div class="eyebrow">
+                02 / BUSINESS CONTEXT &amp; PROBLEM
+            </div>
+
+            <h2>业务背景与核心问题</h2>
+
+            <p>
+                随着麦克马斯特大学主图书馆（University Library）与健康科学图书馆（Health Sciences Library）推进组织整合，不同教学支持团队之间的资源共享、信息协作与工作衔接成为重要议题。
+            </p>
+
+            <p>
+                Teaching Working Group 的前期研究指出，图书馆内部需要进一步加强教学资源共享、跨部门协作及教学实践支持。图书馆管理团队随后支持建立教学工具包，本项目由此展开。
+            </p>
+
+            <div class="grid">
+
+                <div class="tile">
+                    <div class="card-index">01 / DISCOVERABILITY</div>
+                    <h3>教学资源分散</h3>
+                    <p>教学材料分布于不同平台和文件夹，缺少统一入口，馆员需要花费额外时间查找资源。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">02 / REUSABILITY</div>
+                    <h3>资源复用成本较高</h3>
+                    <p>已有材料需要经过筛选、判断与调整，才能应用于新的课程或教学场景。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">03 / WORKFLOW</div>
+                    <h3>工作流程缺少统一支持</h3>
+                    <p>备课规划、材料查找、教学活动与学习评估之间需要更连贯的指引。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">04 / TRUST</div>
+                    <h3>资源可信度与维护问题</h3>
+                    <p>过期材料、维护责任不明确及缺少适用场景说明，增加馆员判断资源可靠性的成本。</p>
+                </div>
+
+            </div>
+
+            <div class="highlight">
+                <div class="eyebrow">DESIGN CHALLENGE</div>
+
+                <h3>如何让分散的教学资源真正服务于馆员的日常工作？</h3>
+
+                <p>
+                    项目不仅需要解决资源集中展示的问题，更需要围绕实际教学任务，建立便于发现、理解、评估和复用的信息组织方式。
+                </p>
+            </div>
+
+        </section>
+
+        <!-- 03. 用户研究与需求分析 -->
+
+        <section id="research">
+
+            <div class="eyebrow">03 / USER RESEARCH</div>
+
+            <h2>用户研究与需求分析</h2>
+
+            <p>
+                通过半结构化访谈、内部业务文档分析、高校教学工具包对比研究及现有平台探索，了解馆员的实际备课流程、教学资源使用习惯与协作需求，为产品规划提供研究依据。
+            </p>
+
+            <div class="grid-three">
+
+                <div class="tile">
+                    <div class="card-index">METHOD 01</div>
+                    <h3>业务文档研究</h3>
+                    <p>分析 Teaching Working Group 报告及管理团队建议，明确项目背景与组织需求。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">METHOD 02</div>
+                    <h3>半结构化访谈</h3>
+                    <p>围绕备课流程、资源获取、材料复用、工具使用及维护问题开展馆员访谈。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">METHOD 03</div>
+                    <h3>案例与平台分析</h3>
+                    <p>对比其他高校教学工具包的组织方式，评估 LibGuides 与 SharePoint 的产品适配性。</p>
+                </div>
+
+            </div>
+
+            <h3 class="subheading">核心访谈洞察</h3>
+
+            <p>
+                基于访谈记录及研究总结，提炼六项具体用户洞察，并归纳出一项核心产品问题。
+            </p>
+
+            <div class="grid">
+
+                <div class="tile">
+                    <div class="card-index">01 / RESOURCE REUSE</div>
+                    <h3>教学资源复用优先</h3>
+                    <p>馆员通常通过修改和重新组合已有幻灯片及教学材料完成备课，而不是每次从零开始制作内容。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">02 / TRUST &amp; ADOPTION</div>
+                    <h3>同事经验影响工具采纳</h3>
+                    <p>当同事已经使用某项工具，并能够分享具体实践案例时，馆员更愿意尝试和采用该工具。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">03 / IMMEDIATE USABILITY</div>
+                    <h3>优先满足即时教学需求</h3>
+                    <p>相比篇幅较长的教学理论资料，馆员更重视能够直接应用于即将开展的课程或教学活动的资源。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">04 / PLATFORM PREFERENCES</div>
+                    <h3>平台偏好与工作习惯相关</h3>
+                    <p>LibGuides 更适合阅读和组织教学内容，SharePoint 则更多承担文件存储与内部协作功能。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">05 / ROLE CLARITY</div>
+                    <h3>教学职责边界需要明确</h3>
+                    <p>当课堂问题超出图书馆核心教学支持范围时，馆员对于自身职责边界及后续处理方式存在一定不确定性。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">06 / CONTENT GOVERNANCE</div>
+                    <h3>资源维护影响使用信任</h3>
+                    <p>过期材料和杂乱的文件夹会降低资源使用意愿，因此需要明确内容归属、维护责任与更新机制。</p>
+                </div>
+
+            </div>
+
+            <div class="highlight">
+
+                <div class="eyebrow">07 / CORE INSIGHT</div>
+
+                <h3>核心问题不是缺少教学资源，而是现有资源难以被有效利用。</h3>
+
+                <p>
+                    产品应优先帮助馆员快速发现、有效评估并放心复用已有材料，而不是简单增加新的资源数量。
+                </p>
+
+            </div>
+
+            <h3 class="subheading">从研究洞察到产品需求</h3>
+
+            <div class="mapping">
+
+                <div class="mapping-row mapping-head">
+                    <div>USER NEEDS / 用户需求</div>
+                    <div></div>
+                    <div>DESIGN RESPONSE / 设计响应</div>
+                </div>
+
+                <div class="mapping-row">
+                    <div>快速查找教学材料</div>
+                    <div class="arrow">→</div>
+                    <div>统一资源入口与清晰的任务导航</div>
+                </div>
+
+                <div class="mapping-row">
+                    <div>减少重复制作材料</div>
+                    <div class="arrow">→</div>
+                    <div>可复用的教学资源与模板模块</div>
+                </div>
+
+                <div class="mapping-row">
+                    <div>判断资源是否可靠</div>
+                    <div class="arrow">→</div>
+                    <div>建议增加来源、更新时间及适用场景说明</div>
+                </div>
+
+                <div class="mapping-row">
+                    <div>满足即时教学需求</div>
+                    <div class="arrow">→</div>
+                    <div>优先展示可直接使用的核心资源</div>
+                </div>
+
+                <div class="mapping-row">
+                    <div>明确教学职责与支持范围</div>
+                    <div class="arrow">→</div>
+                    <div>设置政策、教学事务及支持指引入口</div>
+                </div>
+
+                <div class="mapping-row">
+                    <div>适应现有平台使用习惯</div>
+                    <div class="arrow">→</div>
+                    <div>教学指引与资源存储分层组织</div>
+                </div>
+
+            </div>
+
+            <p class="muted">
+                Research synthesis based on staff interviews, February 2026.
+            </p>
+
+        </section>
+
+        <!-- 04. 产品规划与方案决策 -->
+
+        <section id="strategy">
+
+            <div class="eyebrow">04 / PRODUCT STRATEGY</div>
+
+            <h2>产品规划与方案决策</h2>
+
+            <p>
+                产品规划阶段重点考虑三个问题：如何组织教学内容、如何选择适合的技术平台，以及如何在现有资源与平台限制下建立可持续发展的产品结构。
+            </p>
+
+            <h3 class="subheading">高校案例研究</h3>
+
+            <p>
+                通过对其他高校教学工具包的研究，重点比较任务导向型与流程导向型两种信息组织模式，为 McMaster Instruction Toolkit 的架构设计提供参考。
+            </p>
+
+            <div class="grid">
+
+                <div class="tile">
+                    <div class="card-index">MIT / TASK-BASED</div>
+                    <h3>任务导向型组织</h3>
+                    <p>围绕用户需要完成的具体任务组织资源，便于具有明确目标的用户快速定位所需内容。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">CORNELL / PROCESS-BASED</div>
+                    <h3>流程导向型组织</h3>
+                    <p>围绕教学准备的不同阶段组织内容，帮助用户理解完整工作流程，并逐步完成教学任务。</p>
+                </div>
+
+            </div>
+
+            <div class="note">
+                设计方向：结合两种组织模式，既为需要完整备课指导的用户提供流程支持，也允许经验丰富的馆员直接进入特定任务模块。
+            </div>
+
+            <figure class="media optional-media" hidden>
+                <img data-src="./toolkit-benchmark.jpg"
+                     alt="高校教学工具包案例对比分析"
+                     loading="lazy">
+
+                <figcaption>
+                    Comparative Analysis of Library Instruction Toolkits
+                </figcaption>
+            </figure>
+
+            <h3 class="subheading">平台选型与可行性分析</h3>
+
+            <p>
+                基于现有平台探索及馆员使用习惯，从九个维度比较 SharePoint 与 LibGuides，评估两者在教学内容展示、资源管理、信息检索及长期维护方面的适配性。
+            </p>
+
+            <div class="table-wrap"
+                 tabindex="0"
+                 role="region"
+                 aria-label="SharePoint 与 LibGuides 平台对比">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>评估维度</th>
+                            <th>SharePoint</th>
+                            <th>LibGuides</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>平台定位</td>
+                            <td>内部文件管理与团队协作空间</td>
+                            <td>教学指引与主题资源展示平台</td>
+                        </tr>
+
+                        <tr>
+                            <td>主要用户</td>
+                            <td>馆员及内部工作人员</td>
+                            <td>馆员、教师、学生及其他教学相关人员</td>
+                        </tr>
+
+                        <tr>
+                            <td>核心优势</td>
+                            <td>权限管理、协同编辑与版本记录</td>
+                            <td>馆员熟悉度较高，内容分类清晰，便于链接课程与工作坊资源</td>
+                        </tr>
+
+                        <tr>
+                            <td>导航体验</td>
+                            <td>文件夹层级较多，查找内容可能需要多次点击</td>
+                            <td>主题式导航，便于快速浏览和理解内容</td>
+                        </tr>
+
+                        <tr>
+                            <td>内容创建</td>
+                            <td>页面编辑相对复杂，适合结构化内部协作</td>
+                            <td>指引内容创建及更新相对轻量</td>
+                        </tr>
+
+                        <tr>
+                            <td>信息可发现性</td>
+                            <td>更依赖用户对文件位置的了解</td>
+                            <td>支持清晰分类、浏览与搜索</td>
+                        </tr>
+
+                        <tr>
+                            <td>典型场景</td>
+                            <td>内部文档、团队协作、教学材料存储</td>
+                            <td>教学工具包、分步指引、工作坊支持材料</td>
+                        </tr>
+
+                        <tr>
+                            <td>主要局限</td>
+                            <td>对首次使用者不够直观，内容快速浏览体验有限</td>
+                            <td>原有结构更偏向学生服务，内部知识协作能力相对有限</td>
+                        </tr>
+
+                        <tr class="platform-result">
+                            <td>项目适配度</td>
+                            <td>建议作为内部资源管理空间</td>
+                            <td>建议作为教学工具包的主要入口</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="muted">
+                Platform evaluation based on existing platform exploration and project requirements.
+            </p>
+
+            <h3 class="subheading">最终平台方向</h3>
+
+            <div class="grid">
+
+                <div class="tile">
+                    <div class="card-index">FRONT-END GUIDANCE</div>
+                    <h3>LibGuides</h3>
+                    <p>作为教学工具包的主要内容入口，承担教学指引、任务导航、资源发现与内容解释功能。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">RESOURCE MANAGEMENT</div>
+                    <h3>SharePoint</h3>
+                    <p>建议保留其内部文件管理优势，用于教学材料存储、共享、版本管理及长期维护。</p>
+                </div>
+
+            </div>
+
+            <div class="highlight">
+
+                <div class="eyebrow">PRODUCT DECISION</div>
+
+                <h3>教学指引与资源存储分层组织</h3>
+
+                <p>
+                    不重复建设已有的文件管理能力，而是利用 LibGuides 提供清晰的教学任务入口，同时保留 SharePoint 的内部资源管理能力，形成与现有工作环境相适配的产品方向。
+                </p>
+
+            </div>
+
+            <figure class="media optional-media" hidden>
+                <img data-src="./toolkit-platform.jpg"
+                     alt="SharePoint 与 LibGuides 原始平台分析表"
+                     loading="lazy">
+
+                <figcaption>Original Platform Evaluation</figcaption>
+            </figure>
+
+        </section>
+
+        <!-- 05. 产品功能与信息架构 -->
+
+        <section id="architecture">
+
+            <div class="eyebrow">05 / INFORMATION ARCHITECTURE</div>
+
+            <h2>产品功能与信息架构</h2>
+
+            <p>
+                初期研究发现，单纯按照资源类型进行分类，难以充分反映馆员实际开展教学准备的方式。因此，最终方案采用混合式信息架构（Hybrid Information Architecture），将流程导向与任务导向相结合。
+            </p>
+
+            <div class="grid">
+
+                <div class="tile">
+                    <div class="card-index">PROCESS-BASED</div>
+                    <h3>流程导向</h3>
+                    <p>围绕备课、资源查找、教学活动及学习评估建立主要工作路径，帮助用户理解教学准备的完整流程。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">TASK-BASED</div>
+                    <h3>任务导向</h3>
+                    <p>支持用户根据当前需求直接进入特定功能模块，避免强制按照固定顺序操作。</p>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="eyebrow">
+                    HYBRID INFORMATION ARCHITECTURE
+                </div>
+
+                <h3>产品功能架构</h3>
+
+                <p>
+                    以统一首页为入口，将核心教学流程与辅助支持功能组织为相互独立且可扩展的内容模块。
+                </p>
+
+                <div class="ia-root">
+                    <strong>Instruction Toolkit</strong>
+                    <span>Home / 统一教学资源入口</span>
+                </div>
+
+                <div class="ia-connector"></div>
+
+                <div class="ia-label">
+                    CORE TEACHING WORKFLOW / 核心教学流程
+                </div>
+
+                <div class="ia-flow">
+
+                    <div class="ia-node">
+                        <small>01 / PLAN</small>
+                        <strong>备课规划</strong>
+                        <span>Plan an Instruction Session</span>
+                    </div>
+
+                    <div class="ia-node">
+                        <small>02 / FIND</small>
+                        <strong>查找教学材料</strong>
+                        <span>Find Teaching Materials</span>
+                    </div>
+
+                    <div class="ia-node">
+                        <small>03 / ACTIVITIES</small>
+                        <strong>教学活动</strong>
+                        <span>Teaching Activities</span>
+                    </div>
+
+                    <div class="ia-node">
+                        <small>04 / ASSESS</small>
+                        <strong>学习评估</strong>
+                        <span>Assess Student Learning</span>
+                    </div>
+
+                </div>
+
+                <div class="ia-label">
+                    SUPPORTING MODULES / 辅助支持模块
+                </div>
+
+                <div class="ia-support">
+
+                    <div class="ia-node">
+                        <small>REUSE &amp; SHARE</small>
+                        <strong>资源复用与共享</strong>
+                        <span>材料调整与跨团队共享</span>
+                    </div>
+
+                    <div class="ia-node">
+                        <small>POLICIES &amp; LOGISTICS</small>
+                        <strong>政策与教学事务</strong>
+                        <span>工作指引及相关支持</span>
+                    </div>
+
+                    <div class="ia-node">
+                        <small>GETTING STARTED</small>
+                        <strong>入门与使用指导</strong>
+                        <span>工具包介绍及使用帮助</span>
+                    </div>
+
+                </div>
+
+                <p class="muted">
+                    Simplified information architecture overview.
+                </p>
+
+            </div>
+
+            <figure class="media optional-media" hidden>
+                <img data-src="./toolkit-ia.jpg"
+                     alt="Instruction Toolkit 完整信息架构图"
+                     loading="lazy">
+
+                <figcaption>
+                    Detailed Information Architecture &amp; Sitemap
+                </figcaption>
+            </figure>
+
+            <div class="note">
+                设计原则：通过模块化结构支持未来内容扩展，同时保留馆员根据实际教学场景灵活选择资源的自主性。
+            </div>
+
+        </section>
+
+        <!-- 06. 产品方案与原型设计 -->
+
+        <section id="solution">
+
+            <div class="eyebrow">06 / PRODUCT SOLUTION</div>
+
+            <h2>产品方案与原型设计</h2>
+
+            <p>
+                基于用户研究、平台选型及信息架构，使用 Figma 完成核心页面的高保真原型，重点验证教学工具包的内容层级、导航逻辑与任务组织方式。
+            </p>
+
+            <!-- 方案一：首页 -->
+
+            <div class="panel">
+
+                <div class="eyebrow">SOLUTION 01 / HOME</div>
+
+                <h3>统一教学资源入口</h3>
+
+                <p>
+                    首页通过工具包介绍、主要任务导航及常用资源入口，帮助馆员快速理解平台定位，并根据当前教学需求进入相应模块。
+                </p>
+
+                <figure class="media">
+                    <img src="./toolkit-home.jpg"
+                         alt="Instruction Toolkit 首页高保真原型"
+                         loading="lazy">
+
+                    <figcaption>
+                        Instruction Toolkit — Home
+                    </figcaption>
+                </figure>
+
+                <div class="grid">
+
+                    <div class="tile">
+                        <h4>清晰的任务入口</h4>
+                        <p>以馆员实际工作任务组织导航，降低理解与查找成本。</p>
+                    </div>
+
+                    <div class="tile">
+                        <h4>核心内容优先</h4>
+                        <p>优先呈现与教学准备直接相关的信息，避免辅助内容干扰主要任务。</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- 方案二：备课规划 -->
+
+            <div class="panel">
+
+                <div class="eyebrow">SOLUTION 02 / PLAN</div>
+
+                <h3>结构化备课流程</h3>
+
+                <p>
+                    围绕课程背景、学习目标及教学内容组织，提供清晰的分步备课指引，将复杂的教学准备工作转化为可理解、可执行的任务流程。
+                </p>
+
+                <figure class="media">
+                    <img src="./toolkit-plan.jpg"
+                         alt="Plan an Instruction Session 高保真原型"
+                         loading="lazy">
+
+                    <figcaption>
+                        Plan an Instruction Session
+                    </figcaption>
+                </figure>
+
+                <div class="grid">
+
+                    <div class="tile">
+                        <h4>分步教学指引</h4>
+                        <p>通过明确的内容层级，帮助馆员理解备课的主要阶段。</p>
+                    </div>
+
+                    <div class="tile">
+                        <h4>场景化资源支持</h4>
+                        <p>围绕当前教学任务提供相关资源入口，支持材料查找与后续复用。</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- 方案三：设计规范 -->
+            <!-- 新版：三个纵向排列的横向图文卡片 -->
+
+            <div class="panel">
+
+                <div class="eyebrow">
+                    SOLUTION 03 / DESIGN SYSTEM
+                </div>
+
+                <h3>设计规范与可访问性</h3>
+
+                <p>
+                    结合麦克马斯特大学的品牌视觉体系及 LibGuides 平台的实际限制，建立统一的色彩、字体、布局与内容层级规范，并将可读性与无障碍设计纳入设计考虑。
+                </p>
+
+                <div class="design-system-list">
+
+                    <!-- COLOR / 品牌色彩 -->
+
+                    <div class="design-system-card">
+
+                        <div class="design-system-copy">
+
+                            <div class="card-index">COLOR</div>
+
+                            <h4>品牌色彩</h4>
+
+                            <p>
+                                延续机构视觉识别，关注文字与背景的对比度。
+                            </p>
+
+                        </div>
+
+                        <figure class="design-system-visual">
+
+                            <div class="design-system-placeholder">
+                                <span>COLOR PALETTE</span>
+                                <small>Color Palette &amp; Accessibility</small>
+                            </div>
+
+                            <a class="design-system-image-link"
+                               href="./toolkit-color.png"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="查看品牌色板与色彩对比度矩阵原图"
+                               title="点击查看原图"
+                               hidden>
+
+                                <img data-design-src="./toolkit-color.png"
+                                     alt="McMaster Instruction Toolkit 品牌色板与色彩对比度矩阵">
+
+                            </a>
+
+                            <figcaption>
+                                Color Palette &amp; Accessibility
+                            </figcaption>
+
+                        </figure>
+
+                    </div>
+
+                    <!-- TYPOGRAPHY / 字体与信息层级 -->
+
+                    <div class="design-system-card">
+
+                        <div class="design-system-copy">
+
+                            <div class="card-index">TYPOGRAPHY</div>
+
+                            <h4>字体与信息层级</h4>
+
+                            <p>
+                                通过标题、正文及辅助信息的区分，提升内容浏览效率。
+                            </p>
+
+                        </div>
+
+                        <figure class="design-system-visual">
+
+                            <div class="design-system-placeholder">
+                                <span>TYPOGRAPHY</span>
+                                <small>Typography &amp; Information Hierarchy</small>
+                            </div>
+
+                            <a class="design-system-image-link"
+                               href="./toolkit-typography.png"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="查看字体与信息层级规范原图"
+                               title="点击查看原图"
+                               hidden>
+
+                                <img data-design-src="./toolkit-typography.png"
+                                     alt="McMaster Instruction Toolkit 字体规范与信息层级">
+
+                            </a>
+
+                            <figcaption>
+                                Typography &amp; Information Hierarchy
+                            </figcaption>
+
+                        </figure>
+
+                    </div>
+
+                    <!-- LAYOUT / 栅格系统与页面布局 -->
+
+                    <div class="design-system-card">
+
+                        <div class="design-system-copy">
+
+                            <div class="card-index">LAYOUT</div>
+
+                            <h4>栅格系统与页面布局</h4>
+
+                            <p>
+                                使用统一栅格及模块化布局，支持内容一致性与未来扩展。
+                            </p>
+
+                        </div>
+
+                        <figure class="design-system-visual">
+
+                            <div class="design-system-placeholder">
+                                <span>12-COLUMN GRID</span>
+                                <small>Grid System &amp; Page Layout</small>
+                            </div>
+
+                            <a class="design-system-image-link"
+                               href="./toolkit-layout.png"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="查看12列栅格系统与页面布局原图"
+                               title="点击查看原图"
+                               hidden>
+
+                                <img data-design-src="./toolkit-layout.png"
+                                     alt="McMaster Instruction Toolkit 12列栅格系统与首页布局">
+
+                            </a>
+
+                            <figcaption>
+                                12-Column Grid System &amp; Page Layout
+                            </figcaption>
+
+                        </figure>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 07. 产品演示与方案讲解 -->
+
+        <section id="walkthrough">
+
+            <div class="eyebrow">
+                07 / PRODUCT WALKTHROUGH
+            </div>
+
+            <h2>产品演示与方案讲解</h2>
+
+            <p>
+                通过英文产品演示及 Figma 交互原型，展示从用户需求、信息架构、设计规范到核心页面交付的完整设计过程。
+            </p>
+
+            <div class="panel">
+
+                <figure id="video-container" class="media">
+
+                    <div class="eyebrow">
+                        VIDEO PRESENTATION
+                    </div>
+
+                    <h3>英文产品方案演示</h3>
+
+                    <p class="video-meta">
+                        English Presentation · 09:05
+                    </p>
+
+                    <p>
+                        通过完整的英文项目演示，讲解品牌色彩、可访问性规范、信息架构及核心页面设计，展示产品设计决策与最终原型。
+                    </p>
+
+                    <video id="project-video"
+                           controls
+                           playsinline
+                           preload="metadata"
+                           aria-label="Instruction Toolkit 英文产品演示">
+
+                        <source src="./toolkit-walkthrough.mp4"
+                                type="video/mp4">
+
+                        您的浏览器暂不支持视频播放。
+
+                    </video>
+
+                    <figcaption>
+                        Instruction Toolkit — English Product Walkthrough
+                    </figcaption>
+
+                </figure>
+
+                <div class="eyebrow">
+                    INTERACTIVE PROTOTYPE
+                </div>
+
+                <h3>
+                    Instruction Toolkit — Product Walkthrough
+                </h3>
+
+                <p>
+                    Design System · Information Architecture · High-Fidelity Prototype
+                </p>
+
+                <a class="btn"
+                   href="https://www.figma.com/proto/VJhE89s26cLahHur9yf1pm/Instruction-Toolkit?node-id=113-100&amp;t=0KRK5bnEP2Xb0ekQ-0&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=67%3A254&amp;starting-point-node-id=113%3A100"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    查看 Figma 交互原型 ↗
+
+                </a>
+
+            </div>
+
+            <figure class="media optional-media" hidden>
+
+                <img data-src="./toolkit-presentation.jpg"
+                     alt="McMaster Instruction Toolkit 项目汇报"
+                     loading="lazy">
+
+                <figcaption>
+                    Project Presentation &amp; Stakeholder Communication
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+        <!-- 08. 项目成果与个人贡献 -->
+
+        <section id="outcomes">
+
+            <div class="eyebrow">08 / PROJECT OUTCOMES</div>
+
+            <h2>项目成果与个人贡献</h2>
+
+            <p>
+                本项目从业务背景与用户需求出发，完成教学工具包从概念研究到核心产品原型的设计，并通过与项目主管的持续沟通，对整体结构与设计方向进行反馈确认，为后续产品建设提供参考。
+            </p>
+
+            <div class="panel">
+
+                <div class="eyebrow">KEY DELIVERABLES</div>
+
+                <div class="deliverable">
+
+                    <div class="deliverable-number">01</div>
+
+                    <div>
+                        <h3>用户研究与需求分析</h3>
+                        <p>完成半结构化访谈及研究总结，明确资源发现、复用、信任与维护等核心需求，并将研究洞察转化为产品设计方向。</p>
+                    </div>
+
+                </div>
+
+                <div class="deliverable">
+
+                    <div class="deliverable-number">02</div>
+
+                    <div>
+                        <h3>产品规划与平台选型</h3>
+                        <p>完成高校案例研究及现有平台比较，提出以 LibGuides 为主要入口、SharePoint 为资源管理空间的分层组织建议。</p>
+                    </div>
+
+                </div>
+
+                <div class="deliverable">
+
+                    <div class="deliverable-number">03</div>
+
+                    <div>
+                        <h3>信息架构与功能规划</h3>
+                        <p>从零构建教学工具包的信息架构，结合流程导向与任务导向，建立清晰的内容层级、核心功能及导航结构。</p>
+                    </div>
+
+                </div>
+
+                <div class="deliverable">
+
+                    <div class="deliverable-number">04</div>
+
+                    <div>
+                        <h3>高保真原型与设计规范</h3>
+                        <p>完成首页及备课规划等核心页面设计，建立统一的视觉与布局规范，并通过 Figma 呈现产品交互方案。</p>
+                    </div>
+
+                </div>
+
+                <div class="deliverable">
+
+                    <div class="deliverable-number">05</div>
+
+                    <div>
+                        <h3>项目沟通与方案交付</h3>
+                        <p>通过定期项目会议、英文方案汇报及最终项目报告，记录研究发现、设计决策与后续产品发展建议。</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <h3 class="subheading">项目价值</h3>
+
+            <div class="grid-three">
+
+                <div class="tile">
+                    <div class="card-index">USER VALUE</div>
+                    <h3>用户价值</h3>
+                    <p>通过清晰的任务导航与资源组织，降低教学准备过程中的信息复杂度。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">BUSINESS VALUE</div>
+                    <h3>业务价值</h3>
+                    <p>为跨团队教学资源共享与教学支持流程整合提供设计基础。</p>
+                </div>
+
+                <div class="tile">
+                    <div class="card-index">LONG-TERM VALUE</div>
+                    <h3>长期价值</h3>
+                    <p>通过模块化信息架构及平台分工建议，支持后续内容扩展与持续维护。</p>
+                </div>
+
+            </div>
+
+            <h3 class="subheading">后续验证与优化方向</h3>
+
+            <p>
+                当前项目主要完成研究、产品规划、信息架构及核心原型设计。后续可通过实际使用场景中的任务测试，进一步验证产品的可用性与业务价值。
+            </p>
+
+            <div class="grid-three">
+
+                <div class="metric">
+                    <div class="card-index">METRIC 01</div>
+                    <h4>任务完成率</h4>
+                    <p>评估馆员能否独立完成指定的备课或资源查找任务。</p>
+                </div>
+
+                <div class="metric">
+                    <div class="card-index">METRIC 02</div>
+                    <h4>资源查找耗时</h4>
+                    <p>比较使用工具包前后，查找指定教学材料所需的时间。</p>
+                </div>
+
+                <div class="metric">
+                    <div class="card-index">METRIC 03</div>
+                    <h4>资源复用与用户反馈</h4>
+                    <p>了解馆员对材料可靠性、复用便利性及平台体验的评价。</p>
+                </div>
+
+            </div>
+
+            <div class="note">
+                项目范围说明：本项目交付的是产品规划、信息架构及高保真原型。整体设计方向通过项目主管反馈进行确认，尚未开展多轮正式用户测试。上述指标为后续评估建议，并非已取得的上线运营数据。
+            </div>
+
+            <div class="highlight">
+
+                <div class="eyebrow">PROJECT REFLECTION</div>
+
+                <h3>从界面设计走向系统化产品思考</h3>
+
+                <p>
+                    这次项目让我认识到，数字化产品的核心价值并不只来自视觉呈现，更来自对业务流程、用户需求、信息结构及技术约束的综合理解。
+                </p>
+
+                <p>
+                    相比单独优化某个页面，建立符合真实工作场景的产品结构，更有助于解决复杂信息环境中的实际问题。
+                </p>
+
+            </div>
+
+            <a class="btn" href="./index.html#works">
+                ← 返回全部作品
+            </a>
+
+        </section>
+
+    </main>
 
 </div>
+
+<!-- 页脚 -->
+
+<footer>
+    © 2026 Yuanya Song. All Rights Reserved.
+</footer>
+
+<!-- JavaScript -->
+
+<script>
+
+/* 01. 原有可选图片自动加载 */
+
+document.querySelectorAll('.optional-media')
+    .forEach(figure => {
+
+        const img = figure.querySelector('img[data-src]');
+
+        if (!img) return;
+
+        img.addEventListener('load', () => {
+            figure.hidden = false;
+        }, { once: true });
+
+        img.addEventListener('error', () => {
+            figure.hidden = true;
+        }, { once: true });
+
+        img.loading = 'eager';
+        img.src = img.dataset.src;
+
+    });
+
+/* 02. 设计规范图片自动加载 */
+/* 图片存在时显示原图，不存在时保留占位区域 */
+
+document.querySelectorAll('.design-system-visual')
+    .forEach(figure => {
+
+        const img = figure.querySelector('img[data-design-src]');
+        const link = figure.querySelector('.design-system-image-link');
+        const placeholder = figure.querySelector('.design-system-placeholder');
+
+        if (!img || !link || !placeholder) return;
+
+        img.addEventListener('load', () => {
+            link.hidden = false;
+            placeholder.hidden = true;
+        }, { once: true });
+
+        img.addEventListener('error', () => {
+            link.hidden = true;
+            placeholder.hidden = false;
+        }, { once: true });
+
+        img.src = img.dataset.designSrc;
+
+    });
+
+/* 03. 视频播放器始终保留 */
+/* 视频文件：toolkit-walkthrough.mp4 */
+
+/* 04. 左侧章节导航自动高亮 */
+
+const links = Array.from(
+    document.querySelectorAll('.toc a')
+);
+
+const sections = Array.from(
+    document.querySelectorAll('main section')
+);
+
+function updateActiveSection() {
+
+    let currentSection = sections[0];
+
+    const offset = 150;
+
+    sections.forEach(section => {
+
+        if (section.getBoundingClientRect().top <= offset) {
+            currentSection = section;
+        }
+
+    });
+
+    if (
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 40
+    ) {
+        currentSection = sections[sections.length - 1];
+    }
+
+    if (!currentSection) return;
+
+    links.forEach(link => {
+
+        const active =
+            link.hash === '#' + currentSection.id;
+
+        link.classList.toggle('active', active);
+
+        if (active) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+
+    });
+
+}
+
+let ticking = false;
+
+window.addEventListener('scroll', () => {
+
+    if (!ticking) {
+
+        window.requestAnimationFrame(() => {
+            updateActiveSection();
+            ticking = false;
+        });
+
+        ticking = true;
+
+    }
+
+}, { passive: true });
+
+window.addEventListener('resize', updateActiveSection);
+window.addEventListener('load', updateActiveSection);
+
+updateActiveSection();
+
+</script>
+
+</body>
+</html>
