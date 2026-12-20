@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -166,15 +165,56 @@ h4 {
     color: var(--accent);
 }
 
-/* 项目首屏 */
+/* 项目首屏：McMaster 品牌渐变 */
 
 .hero {
+    position: relative;
+    overflow: hidden;
     padding: 72px 0 40px;
-    background: radial-gradient(
-        ellipse at 85% 15%,
-        rgba(228,90,188,0.10),
-        transparent 55%
-    );
+    background:
+        linear-gradient(
+            to bottom,
+            transparent 35%,
+            #080c12 100%
+        ),
+        linear-gradient(
+            110deg,
+            #080c12 0%,
+            #080c12 28%,
+            #171019 62%,
+            #361522 100%
+        );
+}
+
+.hero-intro {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 280px;
+    align-items: center;
+    gap: 48px;
+}
+
+.hero-copy {
+    min-width: 0;
+}
+
+.hero-branding {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.hero-branding img {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    object-fit: contain;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 0.85;
 }
 
 .hero-en {
@@ -826,6 +866,15 @@ footer {
     .ia-flow {
         grid-template-columns: repeat(2,minmax(0,1fr));
     }
+
+    .hero-intro {
+        grid-template-columns: minmax(0,1fr) 220px;
+        gap: 28px;
+    }
+
+    .hero-branding img {
+        max-width: 210px;
+    }
 }
 
 @media (max-width: 820px) {
@@ -858,6 +907,20 @@ footer {
 
     .hero {
         padding-top: 42px;
+    }
+
+    .hero-intro {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .hero-branding {
+        justify-content: flex-start;
+        padding: 4px 0 10px;
+    }
+
+    .hero-branding img {
+        max-width: 190px;
     }
 
     .meta {
@@ -941,6 +1004,10 @@ footer {
     .design-system-list {
         gap: 14px;
     }
+
+    .hero-branding img {
+        max-width: 165px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -971,36 +1038,60 @@ footer {
 <div class="hero">
     <div class="wrap">
 
-        <div class="eyebrow">
-            01 / INSTITUTIONAL DIGITAL PLATFORM
+        <div class="hero-intro">
+
+            <!-- 左侧原有项目介绍 -->
+
+            <div class="hero-copy">
+
+                <div class="eyebrow">
+                    01 / INSTITUTIONAL DIGITAL PLATFORM
+                </div>
+
+                <h1>
+                    麦克马斯特大学图书馆<br>
+                    数字化教学工具平台
+                </h1>
+
+                <p class="hero-en">
+                    McMaster University Libraries — Instruction Toolkit
+                </p>
+
+                <p class="lead">
+                    从真实教学场景出发，构建统一的教学资源入口，将分散的教学材料与备课流程转化为清晰、可复用且易于维护的数字化产品方案。
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Product Strategy</span>
+                    <span class="tag">User Research</span>
+                    <span class="tag">Business Analysis</span>
+                    <span class="tag">Information Architecture</span>
+                    <span class="tag">UX Design</span>
+                </div>
+
+                <a class="btn" href="#solution">查看产品方案 ↓</a>
+                <a class="btn" href="#research">查看研究过程 ↓</a>
+                <a class="btn" href="#walkthrough">产品原型与演示 ↓</a>
+
+            </div>
+
+            <!-- 右侧 McMaster University Logo -->
+
+            <div class="hero-branding">
+
+                <img src="./mcmaster-logo.png"
+                     alt="McMaster University"
+                     decoding="async"
+                     onerror="this.parentElement.hidden=true;this.parentElement.parentElement.style.gridTemplateColumns='1fr';">
+
+            </div>
+
         </div>
 
-        <h1>
-            麦克马斯特大学图书馆<br>
-            数字化教学工具平台
-        </h1>
-
-        <p class="hero-en">
-            McMaster University Libraries — Instruction Toolkit
-        </p>
-
-        <p class="lead">
-            从真实教学场景出发，构建统一的教学资源入口，将分散的教学材料与备课流程转化为清晰、可复用且易于维护的数字化产品方案。
-        </p>
-
-        <div class="tags">
-            <span class="tag">Product Strategy</span>
-            <span class="tag">User Research</span>
-            <span class="tag">Business Analysis</span>
-            <span class="tag">Information Architecture</span>
-            <span class="tag">UX Design</span>
-        </div>
-
-        <a class="btn" href="#solution">查看产品方案 ↓</a>
-        <a class="btn" href="#research">查看研究过程 ↓</a>
-        <a class="btn" href="#walkthrough">产品原型与演示 ↓</a>
+        <!-- 项目封面 -->
 
         <div class="cover">
+
             <img src="./toolkit-home.jpg"
                  alt="McMaster Instruction Toolkit 首页原型"
                  width="1280">
@@ -1008,9 +1099,11 @@ footer {
             <img src="./toolkit-plan.jpg"
                  alt="McMaster Instruction Toolkit 备课规划页面原型"
                  width="1280">
+
         </div>
 
         <div class="meta">
+
             <div>
                 <small>合作机构 / CLIENT</small>
                 McMaster University Libraries
@@ -1030,6 +1123,7 @@ footer {
                 <small>个人职责 / MY ROLE</small>
                 产品规划与 UX 设计
             </div>
+
         </div>
 
     </div>
@@ -1040,6 +1134,7 @@ footer {
 <div class="wrap layout">
 
     <nav class="toc" aria-label="项目章节导航">
+
         <div class="eyebrow">CONTENTS</div>
 
         <a href="#overview">01 项目概述</a>
@@ -1050,6 +1145,7 @@ footer {
         <a href="#solution">06 产品方案</a>
         <a href="#walkthrough">07 产品演示</a>
         <a href="#outcomes">08 项目成果</a>
+
     </nav>
 
     <main>
@@ -1093,6 +1189,7 @@ footer {
             </div>
 
             <div class="panel">
+
                 <div class="eyebrow">MY RESPONSIBILITIES</div>
 
                 <h3>我的职责</h3>
@@ -1100,6 +1197,7 @@ footer {
                 <p>
                     在图书馆项目主管的指导下，独立负责前期业务研究、用户访谈、需求分析、平台方案比较、产品功能规划、信息架构设计、核心页面原型及英文方案汇报。
                 </p>
+
             </div>
 
             <h3 class="subheading">项目推进流程</h3>
@@ -1187,6 +1285,7 @@ footer {
             </div>
 
             <div class="highlight">
+
                 <div class="eyebrow">DESIGN CHALLENGE</div>
 
                 <h3>如何让分散的教学资源真正服务于馆员的日常工作？</h3>
@@ -1194,6 +1293,7 @@ footer {
                 <p>
                     项目不仅需要解决资源集中展示的问题，更需要围绕实际教学任务，建立便于发现、理解、评估和复用的信息组织方式。
                 </p>
+
             </div>
 
         </section>
@@ -1383,6 +1483,7 @@ footer {
             </div>
 
             <figure class="media optional-media" hidden>
+
                 <img data-src="./toolkit-benchmark.jpg"
                      alt="高校教学工具包案例对比分析"
                      loading="lazy">
@@ -1390,6 +1491,7 @@ footer {
                 <figcaption>
                     Comparative Analysis of Library Instruction Toolkits
                 </figcaption>
+
             </figure>
 
             <h3 class="subheading">平台选型与可行性分析</h3>
@@ -1510,11 +1612,13 @@ footer {
             </div>
 
             <figure class="media optional-media" hidden>
+
                 <img data-src="./toolkit-platform.jpg"
                      alt="SharePoint 与 LibGuides 原始平台分析表"
                      loading="lazy">
 
                 <figcaption>Original Platform Evaluation</figcaption>
+
             </figure>
 
         </section>
@@ -1631,6 +1735,7 @@ footer {
             </div>
 
             <figure class="media optional-media" hidden>
+
                 <img data-src="./toolkit-ia.jpg"
                      alt="Instruction Toolkit 完整信息架构图"
                      loading="lazy">
@@ -1638,6 +1743,7 @@ footer {
                 <figcaption>
                     Detailed Information Architecture &amp; Sitemap
                 </figcaption>
+
             </figure>
 
             <div class="note">
@@ -1671,6 +1777,7 @@ footer {
                 </p>
 
                 <figure class="media">
+
                     <img src="./toolkit-home.jpg"
                          alt="Instruction Toolkit 首页高保真原型"
                          loading="lazy">
@@ -1678,6 +1785,7 @@ footer {
                     <figcaption>
                         Instruction Toolkit — Home
                     </figcaption>
+
                 </figure>
 
                 <div class="grid">
@@ -1709,6 +1817,7 @@ footer {
                 </p>
 
                 <figure class="media">
+
                     <img src="./toolkit-plan.jpg"
                          alt="Plan an Instruction Session 高保真原型"
                          loading="lazy">
@@ -1716,6 +1825,7 @@ footer {
                     <figcaption>
                         Plan an Instruction Session
                     </figcaption>
+
                 </figure>
 
                 <div class="grid">
@@ -1735,7 +1845,6 @@ footer {
             </div>
 
             <!-- 方案三：设计规范 -->
-            <!-- 新版：三个纵向排列的横向图文卡片 -->
 
             <div class="panel">
 
@@ -1871,12 +1980,12 @@ footer {
                                hidden>
 
                                 <img data-design-src="./toolkit-layout.png"
-                                     alt="McMaster Instruction Toolkit 12列栅格系统与首页布局">
+                                     alt="McMaster Instruction Toolkit 12列栅格系统与页面布局">
 
                             </a>
 
                             <figcaption>
-                                12-Column Grid System &amp; Page Layout
+                                Grid System &amp; Page Layout
                             </figcaption>
 
                         </figure>
@@ -2255,7 +2364,6 @@ window.addEventListener('scroll', () => {
         });
 
         ticking = true;
-
     }
 
 }, { passive: true });
