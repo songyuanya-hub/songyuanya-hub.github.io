@@ -5,10 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-        content="McMaster University Libraries Instruction Toolkit — Yuanya Song 产品规划、用户研究与数字化平台设计案例">
-
+    <meta name="description" content="McMaster University Libraries Instruction Toolkit — Yuanya Song 产品规划、用户研究与数字化平台设计案例">
     <title>McMaster Instruction Toolkit | Yuanya Song</title>
 
     <style>
@@ -140,7 +137,7 @@
             font-size: 12px;
         }
 
-        /* 02. 顶部导航 */
+        /* 顶部导航 */
 
         .top {
             position: sticky;
@@ -177,7 +174,7 @@
             color: var(--accent);
         }
 
-        /* 03. 项目首屏 */
+        /* 项目首屏 */
 
         .hero {
             padding: 72px 0 40px;
@@ -239,7 +236,7 @@
             object-fit: contain;
         }
 
-        /* 04. 项目基本信息 */
+        /* 项目基本信息 */
 
         .meta {
             display: grid;
@@ -263,7 +260,7 @@
             font-weight: 400;
         }
 
-        /* 05. 主体布局与章节导航 */
+        /* 主体布局与章节导航 */
 
         .layout {
             display: grid;
@@ -305,7 +302,7 @@
             margin-bottom: 72px;
         }
 
-        /* 06. 通用内容组件 */
+        /* 通用内容组件 */
 
         .panel {
             padding: 26px;
@@ -351,12 +348,15 @@
             margin-bottom: 10px;
         }
 
+        /* 总结性模块：深色背景与左侧粉色强调线 */
+
         .highlight {
             margin-top: 22px;
             padding: 26px;
-            background: var(--accent-soft);
-            border: 1px solid var(--border-hover);
-            border-radius: 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 12px 12px 0;
         }
 
         .highlight h3 {
@@ -394,7 +394,7 @@
             line-height: 1.7;
         }
 
-        /* 07. 项目流程 */
+        /* 项目流程 */
 
         .process {
             display: grid;
@@ -429,7 +429,7 @@
             margin-top: 6px;
         }
 
-        /* 08. 研究洞察与设计决策 */
+        /* 研究洞察与设计决策 */
 
         .mapping {
             margin-top: 20px;
@@ -473,7 +473,7 @@
             color: var(--text-muted);
         }
 
-        /* 09. 平台对比表 */
+        /* 平台对比表 */
 
         .table-wrap {
             overflow-x: auto;
@@ -535,7 +535,7 @@
             font-weight: 600;
         }
 
-        /* 10. 信息架构 */
+        /* 信息架构 */
 
         .ia-root {
             padding: 20px;
@@ -609,7 +609,7 @@
             margin-top: 6px;
         }
 
-        /* 11. 按钮与链接：统一中性灰色 */
+        /* 按钮：默认深色，悬停粉色 */
 
         .btn,
         .btn-primary {
@@ -618,9 +618,9 @@
             justify-content: center;
             padding: 10px 18px;
             margin: 12px 8px 0 0;
-            color: var(--text-main);
+            color: #ffffff;
             background: rgba(255,255,255,0.04);
-            border: 1px solid var(--border);
+            border: 1px solid rgba(255,255,255,0.18);
             border-radius: 999px;
             font-size: 13px;
             font-weight: 550;
@@ -634,18 +634,19 @@
 
         .btn:hover,
         .btn-primary:hover {
-            color: #ffffff;
-            background: rgba(255,255,255,0.09);
-            border-color: rgba(255,255,255,0.25);
+            color: var(--accent);
+            background: var(--accent-soft);
+            border-color: var(--accent);
             transform: translateY(-2px);
         }
 
-        .btn:focus-visible {
-            outline: 2px solid rgba(255,255,255,0.7);
+        .btn:focus-visible,
+        .btn-primary:focus-visible {
+            outline: 2px solid var(--accent);
             outline-offset: 4px;
         }
 
-        /* 12. 项目成果 */
+        /* 项目成果 */
 
         .deliverable {
             display: grid;
@@ -692,7 +693,7 @@
             margin: 0;
         }
 
-        /* 产品演示视频 */
+        /* 产品演示视频：始终保留播放器 */
 
         video {
             background: #000000;
@@ -710,6 +711,7 @@
             margin-top: 18px;
             aspect-ratio: 16 / 9;
             object-fit: contain;
+            border: 1px solid var(--border);
         }
 
         .video-meta {
@@ -718,7 +720,7 @@
             margin-top: 8px;
         }
 
-        /* 13. 页脚 */
+        /* 页脚 */
 
         footer {
             padding: 36px 20px;
@@ -728,10 +730,9 @@
             font-size: 11px;
         }
 
-        /* 14. 响应式布局 */
+        /* 响应式布局 */
 
         @media (max-width: 1000px) {
-
             .layout {
                 grid-template-columns: 160px minmax(0,1fr);
                 gap: 28px;
@@ -747,7 +748,6 @@
         }
 
         @media (max-width: 820px) {
-
             .wrap {
                 width: calc(100% - 32px);
             }
@@ -806,7 +806,6 @@
         }
 
         @media (max-width: 560px) {
-
             .grid,
             .grid-three,
             .ia-support {
@@ -846,7 +845,6 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-
             html {
                 scroll-behavior: auto;
             }
@@ -855,7 +853,6 @@
                 transition: none !important;
             }
         }
-
     </style>
 </head>
 
@@ -865,7 +862,6 @@
 
     <header class="top">
         <div class="wrap">
-
             <a class="brand" href="./index.html">
                 YUANYA SONG
             </a>
@@ -873,10 +869,8 @@
             <a class="back" href="./index.html#works">
                 ← 返回作品集
             </a>
-
         </div>
     </header>
-
 
     <!-- 项目首屏 -->
 
@@ -923,7 +917,6 @@
             </a>
 
             <div class="cover">
-
                 <img
                     src="./toolkit-home.jpg"
                     alt="McMaster Instruction Toolkit 首页原型"
@@ -935,7 +928,6 @@
                     alt="McMaster Instruction Toolkit 备课规划页面原型"
                     width="1280"
                 >
-
             </div>
 
             <div class="meta">
@@ -965,7 +957,6 @@
         </div>
     </div>
 
-
     <!-- 项目主体 -->
 
     <div class="wrap layout">
@@ -974,9 +965,7 @@
 
         <nav class="toc" aria-label="项目章节导航">
 
-            <div class="eyebrow">
-                CONTENTS
-            </div>
+            <div class="eyebrow">CONTENTS</div>
 
             <a href="#overview">01 项目概述</a>
             <a href="#problem">02 业务背景与问题</a>
@@ -988,7 +977,6 @@
             <a href="#outcomes">08 项目成果</a>
 
         </nav>
-
 
         <main>
 
@@ -1003,9 +991,10 @@
                 <h2>项目概述</h2>
 
                 <p>
-                    本项目是多伦多大学 Master of Information
-                    硕士期间开展的独立实习项目，
-                    合作机构为麦克马斯特大学图书馆。
+                    本项目是与麦克马斯特大学图书馆
+                    （McMaster University Libraries）
+                    合作开展的独立实习项目，
+                    聚焦图书馆教学资源整合与教学支持流程的数字化建设。
                 </p>
 
                 <p>
@@ -1019,9 +1008,7 @@
                 <div class="grid-three">
 
                     <div class="tile">
-                        <div class="card-index">
-                            TARGET USERS
-                        </div>
+                        <div class="card-index">TARGET USERS</div>
                         <h3>目标用户</h3>
                         <p>
                             馆员及承担教学、课程支持、
@@ -1030,9 +1017,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            PRODUCT GOAL
-                        </div>
+                        <div class="card-index">PRODUCT GOAL</div>
                         <h3>产品目标</h3>
                         <p>
                             建立统一、清晰且可持续维护的
@@ -1041,9 +1026,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            DELIVERABLES
-                        </div>
+                        <div class="card-index">DELIVERABLES</div>
                         <h3>项目交付</h3>
                         <p>
                             研究分析、平台选型建议、
@@ -1055,9 +1038,7 @@
 
                 <div class="panel">
 
-                    <div class="eyebrow">
-                        MY RESPONSIBILITIES
-                    </div>
+                    <div class="eyebrow">MY RESPONSIBILITIES</div>
 
                     <h3>我的职责</h3>
 
@@ -1071,9 +1052,7 @@
 
                 </div>
 
-                <h3 class="subheading">
-                    项目推进流程
-                </h3>
+                <h3 class="subheading">项目推进流程</h3>
 
                 <div class="process">
 
@@ -1111,7 +1090,6 @@
 
             </section>
 
-
             <!-- 02. 业务背景与核心问题 -->
 
             <section id="problem">
@@ -1140,9 +1118,7 @@
                 <div class="grid">
 
                     <div class="tile">
-                        <div class="card-index">
-                            01 / DISCOVERABILITY
-                        </div>
+                        <div class="card-index">01 / DISCOVERABILITY</div>
                         <h3>教学资源分散</h3>
                         <p>
                             教学材料分布于不同平台和文件夹，
@@ -1152,9 +1128,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            02 / REUSABILITY
-                        </div>
+                        <div class="card-index">02 / REUSABILITY</div>
                         <h3>资源复用成本较高</h3>
                         <p>
                             已有材料需要经过筛选、判断与调整，
@@ -1163,9 +1137,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            03 / WORKFLOW
-                        </div>
+                        <div class="card-index">03 / WORKFLOW</div>
                         <h3>工作流程缺少统一支持</h3>
                         <p>
                             备课规划、材料查找、教学活动
@@ -1174,9 +1146,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            04 / TRUST
-                        </div>
+                        <div class="card-index">04 / TRUST</div>
                         <h3>资源可信度与维护问题</h3>
                         <p>
                             过期材料、维护责任不明确
@@ -1189,9 +1159,7 @@
 
                 <div class="highlight">
 
-                    <div class="eyebrow">
-                        DESIGN CHALLENGE
-                    </div>
+                    <div class="eyebrow">DESIGN CHALLENGE</div>
 
                     <h3>
                         如何让分散的教学资源真正服务于馆员的日常工作？
@@ -1207,14 +1175,11 @@
 
             </section>
 
-
             <!-- 03. 用户研究与需求分析 -->
 
             <section id="research">
 
-                <div class="eyebrow">
-                    03 / USER RESEARCH
-                </div>
+                <div class="eyebrow">03 / USER RESEARCH</div>
 
                 <h2>用户研究与需求分析</h2>
 
@@ -1229,9 +1194,7 @@
                 <div class="grid-three">
 
                     <div class="tile">
-                        <div class="card-index">
-                            METHOD 01
-                        </div>
+                        <div class="card-index">METHOD 01</div>
                         <h3>业务文档研究</h3>
                         <p>
                             分析 Teaching Working Group
@@ -1241,9 +1204,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            METHOD 02
-                        </div>
+                        <div class="card-index">METHOD 02</div>
                         <h3>半结构化访谈</h3>
                         <p>
                             围绕备课流程、资源获取、
@@ -1253,9 +1214,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            METHOD 03
-                        </div>
+                        <div class="card-index">METHOD 03</div>
                         <h3>案例与平台分析</h3>
                         <p>
                             对比其他高校教学工具包的组织方式，
@@ -1266,9 +1225,7 @@
 
                 </div>
 
-                <h3 class="subheading">
-                    核心访谈洞察
-                </h3>
+                <h3 class="subheading">核心访谈洞察</h3>
 
                 <p>
                     基于访谈记录及研究总结，
@@ -1279,9 +1236,7 @@
                 <div class="grid">
 
                     <div class="tile">
-                        <div class="card-index">
-                            01 / RESOURCE REUSE
-                        </div>
+                        <div class="card-index">01 / RESOURCE REUSE</div>
                         <h3>教学资源复用优先</h3>
                         <p>
                             馆员通常通过修改和重新组合
@@ -1291,9 +1246,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            02 / TRUST &amp; ADOPTION
-                        </div>
+                        <div class="card-index">02 / TRUST &amp; ADOPTION</div>
                         <h3>同事经验影响工具采纳</h3>
                         <p>
                             当同事已经使用某项工具，
@@ -1303,9 +1256,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            03 / IMMEDIATE USABILITY
-                        </div>
+                        <div class="card-index">03 / IMMEDIATE USABILITY</div>
                         <h3>优先满足即时教学需求</h3>
                         <p>
                             相比篇幅较长的教学理论资料，
@@ -1315,9 +1266,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            04 / PLATFORM PREFERENCES
-                        </div>
+                        <div class="card-index">04 / PLATFORM PREFERENCES</div>
                         <h3>平台偏好与工作习惯相关</h3>
                         <p>
                             LibGuides 更适合阅读和组织教学内容，
@@ -1327,9 +1276,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            05 / ROLE CLARITY
-                        </div>
+                        <div class="card-index">05 / ROLE CLARITY</div>
                         <h3>教学职责边界需要明确</h3>
                         <p>
                             当课堂问题超出图书馆核心教学支持范围时，
@@ -1339,9 +1286,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            06 / CONTENT GOVERNANCE
-                        </div>
+                        <div class="card-index">06 / CONTENT GOVERNANCE</div>
                         <h3>资源维护影响使用信任</h3>
                         <p>
                             过期材料和杂乱的文件夹
@@ -1355,9 +1300,7 @@
 
                 <div class="highlight">
 
-                    <div class="eyebrow">
-                        07 / CORE INSIGHT
-                    </div>
+                    <div class="eyebrow">07 / CORE INSIGHT</div>
 
                     <h3>
                         核心问题不是缺少教学资源，
@@ -1372,9 +1315,7 @@
 
                 </div>
 
-                <h3 class="subheading">
-                    从研究洞察到产品需求
-                </h3>
+                <h3 class="subheading">从研究洞察到产品需求</h3>
 
                 <div class="mapping">
 
@@ -1429,14 +1370,11 @@
 
             </section>
 
-
             <!-- 04. 产品规划与方案决策 -->
 
             <section id="strategy">
 
-                <div class="eyebrow">
-                    04 / PRODUCT STRATEGY
-                </div>
+                <div class="eyebrow">04 / PRODUCT STRATEGY</div>
 
                 <h2>产品规划与方案决策</h2>
 
@@ -1447,9 +1385,7 @@
                     建立可持续发展的产品结构。
                 </p>
 
-                <h3 class="subheading">
-                    高校案例研究
-                </h3>
+                <h3 class="subheading">高校案例研究</h3>
 
                 <p>
                     通过对其他高校教学工具包的研究，
@@ -1462,9 +1398,7 @@
                 <div class="grid">
 
                     <div class="tile">
-                        <div class="card-index">
-                            MIT / TASK-BASED
-                        </div>
+                        <div class="card-index">MIT / TASK-BASED</div>
                         <h3>任务导向型组织</h3>
                         <p>
                             围绕用户需要完成的具体任务组织资源，
@@ -1474,9 +1408,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            CORNELL / PROCESS-BASED
-                        </div>
+                        <div class="card-index">CORNELL / PROCESS-BASED</div>
                         <h3>流程导向型组织</h3>
                         <p>
                             围绕教学准备的不同阶段组织内容，
@@ -1504,9 +1436,7 @@
                     </figcaption>
                 </figure>
 
-                <h3 class="subheading">
-                    平台选型与可行性分析
-                </h3>
+                <h3 class="subheading">平台选型与可行性分析</h3>
 
                 <p>
                     基于现有平台探索及馆员使用习惯，
@@ -1515,10 +1445,12 @@
                     信息检索及长期维护方面的适配性。
                 </p>
 
-                <div class="table-wrap"
-                     tabindex="0"
-                     role="region"
-                     aria-label="SharePoint 与 LibGuides 平台对比">
+                <div
+                    class="table-wrap"
+                    tabindex="0"
+                    role="region"
+                    aria-label="SharePoint 与 LibGuides 平台对比"
+                >
 
                     <table>
 
@@ -1622,16 +1554,12 @@
                     platform exploration and project requirements.
                 </p>
 
-                <h3 class="subheading">
-                    最终平台方向
-                </h3>
+                <h3 class="subheading">最终平台方向</h3>
 
                 <div class="grid">
 
                     <div class="tile">
-                        <div class="card-index">
-                            FRONT-END GUIDANCE
-                        </div>
+                        <div class="card-index">FRONT-END GUIDANCE</div>
                         <h3>LibGuides</h3>
                         <p>
                             作为教学工具包的主要内容入口，
@@ -1641,9 +1569,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            RESOURCE MANAGEMENT
-                        </div>
+                        <div class="card-index">RESOURCE MANAGEMENT</div>
                         <h3>SharePoint</h3>
                         <p>
                             建议保留其内部文件管理优势，
@@ -1656,13 +1582,9 @@
 
                 <div class="highlight">
 
-                    <div class="eyebrow">
-                        PRODUCT DECISION
-                    </div>
+                    <div class="eyebrow">PRODUCT DECISION</div>
 
-                    <h3>
-                        教学指引与资源存储分层组织
-                    </h3>
+                    <h3>教学指引与资源存储分层组织</h3>
 
                     <p>
                         不重复建设已有的文件管理能力，
@@ -1686,14 +1608,11 @@
 
             </section>
 
-
             <!-- 05. 产品功能与信息架构 -->
 
             <section id="architecture">
 
-                <div class="eyebrow">
-                    05 / INFORMATION ARCHITECTURE
-                </div>
+                <div class="eyebrow">05 / INFORMATION ARCHITECTURE</div>
 
                 <h2>产品功能与信息架构</h2>
 
@@ -1708,9 +1627,7 @@
                 <div class="grid">
 
                     <div class="tile">
-                        <div class="card-index">
-                            PROCESS-BASED
-                        </div>
+                        <div class="card-index">PROCESS-BASED</div>
                         <h3>流程导向</h3>
                         <p>
                             围绕备课、资源查找、教学活动
@@ -1720,9 +1637,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            TASK-BASED
-                        </div>
+                        <div class="card-index">TASK-BASED</div>
                         <h3>任务导向</h3>
                         <p>
                             支持用户根据当前需求
@@ -1837,14 +1752,11 @@
 
             </section>
 
-
             <!-- 06. 产品方案与原型设计 -->
 
             <section id="solution">
 
-                <div class="eyebrow">
-                    06 / PRODUCT SOLUTION
-                </div>
+                <div class="eyebrow">06 / PRODUCT SOLUTION</div>
 
                 <h2>产品方案与原型设计</h2>
 
@@ -1859,9 +1771,7 @@
 
                 <div class="panel">
 
-                    <div class="eyebrow">
-                        SOLUTION 01 / HOME
-                    </div>
+                    <div class="eyebrow">SOLUTION 01 / HOME</div>
 
                     <h3>统一教学资源入口</h3>
 
@@ -1905,14 +1815,11 @@
 
                 </div>
 
-
                 <!-- 方案二：备课规划 -->
 
                 <div class="panel">
 
-                    <div class="eyebrow">
-                        SOLUTION 02 / PLAN
-                    </div>
+                    <div class="eyebrow">SOLUTION 02 / PLAN</div>
 
                     <h3>结构化备课流程</h3>
 
@@ -1956,7 +1863,6 @@
 
                 </div>
 
-
                 <!-- 方案三：设计规范 -->
 
                 <div class="panel">
@@ -1977,9 +1883,7 @@
                     <div class="grid-three">
 
                         <div class="tile">
-                            <div class="card-index">
-                                COLOR
-                            </div>
+                            <div class="card-index">COLOR</div>
                             <h4>品牌色彩</h4>
                             <p>
                                 延续机构视觉识别，
@@ -1988,9 +1892,7 @@
                         </div>
 
                         <div class="tile">
-                            <div class="card-index">
-                                TYPOGRAPHY
-                            </div>
+                            <div class="card-index">TYPOGRAPHY</div>
                             <h4>字体与信息层级</h4>
                             <p>
                                 通过标题、正文及辅助信息的区分，
@@ -1999,9 +1901,7 @@
                         </div>
 
                         <div class="tile">
-                            <div class="card-index">
-                                LAYOUT
-                            </div>
+                            <div class="card-index">LAYOUT</div>
                             <h4>布局与组件规范</h4>
                             <p>
                                 使用统一栅格及模块化布局，
@@ -2049,7 +1949,6 @@
 
             </section>
 
-
             <!-- 07. 产品演示与方案讲解 -->
 
             <section id="walkthrough">
@@ -2069,16 +1968,12 @@
                 <div class="panel">
 
                     <!--
-                        视频文件：
-                        toolkit-walkthrough.mp4
-
+                        视频文件：toolkit-walkthrough.mp4
                         上传至与 mcmaster.html 相同的目录。
-                        视频上传后自动显示，无需修改代码。
+                        播放器始终显示，上传后即可播放。
                     -->
 
-                    <figure id="video-container"
-                            class="media"
-                            hidden>
+                    <figure id="video-container" class="media">
 
                         <div class="eyebrow">
                             VIDEO PRESENTATION
@@ -2103,7 +1998,13 @@
                             playsinline
                             preload="metadata"
                             aria-label="Instruction Toolkit 英文产品演示"
-                        ></video>
+                        >
+                            <source
+                                src="./toolkit-walkthrough.mp4"
+                                type="video/mp4"
+                            >
+                            您的浏览器暂不支持视频播放。
+                        </video>
 
                         <figcaption>
                             Instruction Toolkit —
@@ -2149,14 +2050,11 @@
 
             </section>
 
-
             <!-- 08. 项目成果与个人贡献 -->
 
             <section id="outcomes">
 
-                <div class="eyebrow">
-                    08 / PROJECT OUTCOMES
-                </div>
+                <div class="eyebrow">08 / PROJECT OUTCOMES</div>
 
                 <h2>项目成果与个人贡献</h2>
 
@@ -2170,9 +2068,7 @@
 
                 <div class="panel">
 
-                    <div class="eyebrow">
-                        KEY DELIVERABLES
-                    </div>
+                    <div class="eyebrow">KEY DELIVERABLES</div>
 
                     <div class="deliverable">
 
@@ -2255,16 +2151,12 @@
 
                 </div>
 
-                <h3 class="subheading">
-                    项目价值
-                </h3>
+                <h3 class="subheading">项目价值</h3>
 
                 <div class="grid-three">
 
                     <div class="tile">
-                        <div class="card-index">
-                            USER VALUE
-                        </div>
+                        <div class="card-index">USER VALUE</div>
                         <h3>用户价值</h3>
                         <p>
                             通过清晰的任务导航与资源组织，
@@ -2273,9 +2165,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            BUSINESS VALUE
-                        </div>
+                        <div class="card-index">BUSINESS VALUE</div>
                         <h3>业务价值</h3>
                         <p>
                             为跨团队教学资源共享
@@ -2284,9 +2174,7 @@
                     </div>
 
                     <div class="tile">
-                        <div class="card-index">
-                            LONG-TERM VALUE
-                        </div>
+                        <div class="card-index">LONG-TERM VALUE</div>
                         <h3>长期价值</h3>
                         <p>
                             通过模块化信息架构及平台分工建议，
@@ -2296,9 +2184,7 @@
 
                 </div>
 
-                <h3 class="subheading">
-                    后续验证与优化方向
-                </h3>
+                <h3 class="subheading">后续验证与优化方向</h3>
 
                 <p>
                     当前项目主要完成研究、产品规划、
@@ -2310,9 +2196,7 @@
                 <div class="grid-three">
 
                     <div class="metric">
-                        <div class="card-index">
-                            METRIC 01
-                        </div>
+                        <div class="card-index">METRIC 01</div>
                         <h4>任务完成率</h4>
                         <p>
                             评估馆员能否独立完成指定的
@@ -2321,9 +2205,7 @@
                     </div>
 
                     <div class="metric">
-                        <div class="card-index">
-                            METRIC 02
-                        </div>
+                        <div class="card-index">METRIC 02</div>
                         <h4>资源查找耗时</h4>
                         <p>
                             比较使用工具包前后，
@@ -2332,9 +2214,7 @@
                     </div>
 
                     <div class="metric">
-                        <div class="card-index">
-                            METRIC 03
-                        </div>
+                        <div class="card-index">METRIC 03</div>
                         <h4>资源复用与用户反馈</h4>
                         <p>
                             了解馆员对材料可靠性、
@@ -2355,13 +2235,9 @@
 
                 <div class="highlight">
 
-                    <div class="eyebrow">
-                        PROJECT REFLECTION
-                    </div>
+                    <div class="eyebrow">PROJECT REFLECTION</div>
 
-                    <h3>
-                        从界面设计走向系统化产品思考
-                    </h3>
+                    <h3>从界面设计走向系统化产品思考</h3>
 
                     <p>
                         这次项目让我认识到，
@@ -2388,23 +2264,21 @@
 
     </div>
 
-
     <!-- 页脚 -->
 
     <footer>
         © 2026 Yuanya Song. All Rights Reserved.
     </footer>
 
-
     <!-- JavaScript -->
 
     <script>
 
         /*
-           01. 可选图片自动加载
+            01. 可选图片自动加载
 
-           上传对应文件后自动显示。
-           图片不存在时隐藏整个 figure。
+            上传对应文件后自动显示。
+            图片不存在时隐藏整个 figure。
         */
 
         document.querySelectorAll('.optional-media')
@@ -2427,42 +2301,18 @@
 
             });
 
-
         /*
-           02. 视频自动加载
+            02. 视频播放器
 
-           将 toolkit-walkthrough.mp4 上传到
-           与当前 HTML 相同的目录。
+            视频地址已在 HTML 中设置。
+            不再根据文件加载状态隐藏播放器。
 
-           视频存在且可播放时自动显示。
-           视频不存在时自动隐藏。
+            将 toolkit-walkthrough.mp4 上传至
+            与当前 HTML 相同的目录即可。
         */
 
-        const videoContainer =
-            document.getElementById('video-container');
-
-        const projectVideo =
-            document.getElementById('project-video');
-
-        if (projectVideo && videoContainer) {
-
-            projectVideo.addEventListener('loadedmetadata', () => {
-                videoContainer.hidden = false;
-            }, { once: true });
-
-            projectVideo.addEventListener('error', () => {
-                videoContainer.hidden = true;
-            });
-
-            projectVideo.src = './toolkit-walkthrough.mp4';
-
-            projectVideo.load();
-
-        }
-
-
         /*
-           03. 左侧章节导航自动高亮
+            03. 左侧章节导航自动高亮
         */
 
         const links = Array.from(
