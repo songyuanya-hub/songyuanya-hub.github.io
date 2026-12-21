@@ -1,0 +1,5601 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BioRush — 法医DNA自动化技术商业化平台，产品策划、行业研究、商业分析与核心产品设计。">
+<title>BioRush | Yuanya Song</title>
+
+<style>
+:root {
+    --bg: #080c12;
+    --surface: #111823;
+    --surface-hover: #151e2b;
+    --border: #26303d;
+    --accent: #e45abc;
+    --text: #f1f3f6;
+    --secondary: #b2bac7;
+    --muted: #818c9d;
+    --teal: #1fa4a9;
+    --radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "PingFang SC", "Microsoft YaHei",
+        Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: rgba(228, 90, 188, .28);
+    color: #fff;
+}
+
+/* ==============================
+   TOP NAVIGATION
+================================ */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 12, 18, .94);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+    max-width: 1480px;
+    height: 72px;
+    padding: 0 48px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.back-link {
+    font-size: 13px;
+    color: var(--secondary);
+    transition: color .2s;
+}
+
+.back-link:hover {
+    color: var(--accent);
+}
+
+.project-index {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+}
+
+/* ==============================
+   HERO
+================================ */
+
+.hero {
+    min-height: 560px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: #101a24;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(8,12,18,.97) 0%,
+        rgba(8,12,18,.91) 28%,
+        rgba(8,12,18,.72) 50%,
+        rgba(8,12,18,.20) 80%,
+        rgba(8,12,18,.12) 100%
+    );
+}
+
+.hero-inner {
+    width: 100%;
+    max-width: 1380px;
+    margin: auto;
+    padding: 90px 64px;
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 86px);
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -3px;
+    margin: 20px 0 16px;
+}
+
+.hero h2 {
+    font-size: clamp(23px, 3vw, 35px);
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.hero-en {
+    font-size: 17px;
+    font-weight: 500;
+    color: rgba(255,255,255,.85);
+    margin-top: 10px;
+}
+
+.hero-description {
+    max-width: 680px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.85;
+    color: rgba(255,255,255,.88);
+    margin-top: 24px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 26px;
+}
+
+.tag {
+    padding: 5px 13px;
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(8,12,18,.38);
+    border-radius: 30px;
+    color: rgba(255,255,255,.85);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 43px;
+    padding: 10px 19px;
+    border: 1px solid #3b4553;
+    border-radius: 8px;
+    background: #18212d;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+.btn:hover {
+    background: #222e3d;
+    border-color: #637084;
+}
+
+.btn-outline {
+    background: rgba(8,12,18,.4);
+}
+
+/* ==============================
+   PAGE LAYOUT
+================================ */
+
+.page-layout {
+    max-width: 1480px;
+    margin: auto;
+    padding: 65px 48px 100px;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 60px;
+    align-items: start;
+}
+
+.sidebar {
+    position: sticky;
+    top: 108px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+}
+
+.sidebar-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.chapter-nav {
+    list-style: none;
+    border-left: 1px solid var(--border);
+}
+
+.chapter-nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 11px;
+    padding: 11px 12px 11px 17px;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    transition: color .2s, background .2s;
+}
+
+.chapter-nav a:hover {
+    color: var(--text);
+}
+
+.chapter-nav a.active {
+    border-left-color: var(--accent);
+    color: var(--accent);
+    background: rgba(228,90,188,.045);
+}
+
+.chapter-number {
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+}
+
+.sidebar-bottom {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.sidebar-bottom a {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.sidebar-bottom a:hover {
+    color: var(--accent);
+}
+
+main {
+    min-width: 0;
+}
+
+section {
+    padding-bottom: 64px;
+    margin-bottom: 64px;
+    border-bottom: 1px solid var(--border);
+}
+
+section:last-child {
+    margin-bottom: 0;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.5;
+    font-weight: 650;
+    margin-top: 9px;
+    letter-spacing: -.5px;
+}
+
+.section-en {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.lead {
+    font-size: 16px;
+    color: var(--secondary);
+    line-height: 1.95;
+    margin-bottom: 25px;
+}
+
+p {
+    color: var(--secondary);
+}
+
+p + p {
+    margin-top: 13px;
+}
+
+h3 {
+    font-size: 20px;
+    line-height: 1.55;
+    font-weight: 600;
+}
+
+h4 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.subheading {
+    margin-top: 38px;
+    margin-bottom: 20px;
+}
+
+.small-label {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ==============================
+   CARDS AND GRIDS
+================================ */
+
+.grid-2,
+.grid-3,
+.grid-4 {
+    display: grid;
+    gap: 16px;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.card {
+    min-width: 0;
+    padding: 25px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: background .2s, border-color .2s;
+}
+
+.card:hover {
+    background: var(--surface-hover);
+    border-color: #3a4656;
+}
+
+.card h3,
+.card h4 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.card-number {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.card-icon {
+    width: 43px;
+    height: 43px;
+    border: 1px solid rgba(228,90,188,.2);
+    background: rgba(228,90,188,.07);
+    border-radius: 10px;
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    margin-bottom: 18px;
+}
+
+.card-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.stat-card {
+    padding: 24px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.stat-number {
+    color: var(--accent);
+    font-size: 38px;
+    font-weight: 650;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-bottom: 9px;
+}
+
+.stat-label {
+    font-size: 14px;
+    font-weight: 550;
+}
+
+.stat-en {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.meta-card {
+    background: var(--surface);
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.meta-label {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.meta-value {
+    font-size: 14px;
+    font-weight: 550;
+}
+
+.conclusion {
+    position: relative;
+    padding: 25px 28px;
+    margin-top: 24px;
+    background: var(--surface);
+    border-radius: 9px;
+    border-left: 3px solid var(--accent);
+}
+
+.conclusion h3 {
+    margin-bottom: 10px;
+}
+
+.conclusion p {
+    font-size: 15px;
+}
+
+/* ==============================
+   IMAGE COMPONENTS
+================================ */
+
+figure {
+    min-width: 0;
+}
+
+.image-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #101722;
+}
+
+.image-frame img {
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    transition: filter .2s;
+}
+
+.image-frame img:hover {
+    filter: brightness(.95);
+}
+
+.image-frame img:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.image-frame.contain {
+    padding: 12px;
+}
+
+.image-frame.contain img {
+    object-fit: contain;
+}
+
+.image-frame.cover img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.image-frame.screen img {
+    max-height: 520px;
+    object-fit: contain;
+    object-position: top;
+    background: #f7fafc;
+}
+
+.image-frame.is-missing {
+    min-height: 200px;
+    display: grid;
+    place-items: center;
+}
+
+.image-placeholder {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px 20px;
+    font-size: 12px;
+}
+
+.image-placeholder strong {
+    display: block;
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+figcaption {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.figure-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--secondary);
+    margin-bottom: 10px;
+}
+
+.zoom-hint {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ==============================
+   HORIZONTAL FEATURE LAYOUT
+================================ */
+
+.feature {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr)
+                           minmax(0, 1.15fr);
+    gap: 28px;
+    align-items: center;
+    padding: 28px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+}
+
+.feature h3 {
+    margin-bottom: 12px;
+}
+
+.feature p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.feature-points {
+    list-style: none;
+    margin-top: 18px;
+}
+
+.feature-points li {
+    color: var(--secondary);
+    font-size: 13px;
+    position: relative;
+    padding-left: 15px;
+    margin-top: 8px;
+}
+
+.feature-points li::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    position: absolute;
+    top: 11px;
+    left: 0;
+}
+
+/* ==============================
+   RESEARCH TABLE
+================================ */
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.research-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    font-size: 13px;
+    text-align: left;
+}
+
+.research-table th {
+    background: #17202c;
+    color: var(--text);
+    font-weight: 550;
+    padding: 17px 19px;
+}
+
+.research-table td {
+    color: var(--secondary);
+    padding: 17px 19px;
+    vertical-align: top;
+    border-top: 1px solid var(--border);
+}
+
+.research-table td:first-child {
+    color: var(--text);
+    font-weight: 500;
+}
+
+.research-table tr:hover td {
+    background: rgba(255,255,255,.015);
+}
+
+/* ==============================
+   PERSONAS
+================================ */
+
+.persona {
+    padding: 0;
+    overflow: hidden;
+}
+
+.persona-body {
+    padding: 25px;
+}
+
+.persona-type {
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.persona h3 {
+    margin-bottom: 5px;
+}
+
+.persona-goal {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    margin: 18px 0;
+}
+
+.persona-goal strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.persona ul {
+    list-style: none;
+}
+
+.persona li {
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--secondary);
+    border-bottom: 1px solid rgba(255,255,255,.045);
+}
+
+.persona li:last-child {
+    border-bottom: none;
+}
+
+/* ==============================
+   PRODUCT STRATEGY
+================================ */
+
+.strategy-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 24px;
+    margin: 28px 0;
+}
+
+.strategy-step {
+    position: relative;
+    padding: 24px 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 12px;
+}
+
+.strategy-step:not(:last-child)::after {
+    content: "→";
+    color: var(--muted);
+    position: absolute;
+    right: -21px;
+    top: 45%;
+    font-size: 17px;
+}
+
+.strategy-step .step-number {
+    color: var(--accent);
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.strategy-step h3 {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.strategy-step .step-en {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 13px;
+}
+
+.strategy-step p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.strategy-module {
+    border-top: 2px solid var(--teal);
+}
+
+.strategy-module h3 {
+    font-size: 21px;
+}
+
+.strategy-module .module-goal {
+    font-size: 14px;
+    font-weight: 550;
+    margin-bottom: 12px;
+}
+
+.strategy-module .module-en {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+/* ==============================
+   INFORMATION ARCHITECTURE
+================================ */
+
+.ia-diagram {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px 20px;
+    overflow-x: auto;
+}
+
+.ia-inner {
+    min-width: 640px;
+}
+
+.ia-root {
+    width: 210px;
+    margin: 0 auto 30px;
+    padding: 14px;
+    text-align: center;
+    border: 1px solid rgba(228,90,188,.6);
+    background: rgba(228,90,188,.08);
+    border-radius: 8px;
+    font-weight: 550;
+    position: relative;
+}
+
+.ia-root::after {
+    content: "";
+    position: absolute;
+    height: 30px;
+    width: 1px;
+    background: #536070;
+    left: 50%;
+    bottom: -30px;
+}
+
+.ia-level {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0,1fr));
+    gap: 10px;
+    position: relative;
+}
+
+.ia-level::before {
+    content: "";
+    height: 1px;
+    background: #536070;
+    position: absolute;
+    left: 8.33%;
+    right: 8.33%;
+    top: 0;
+}
+
+.ia-column {
+    padding-top: 22px;
+    position: relative;
+}
+
+.ia-column::before {
+    content: "";
+    width: 1px;
+    height: 22px;
+    background: #536070;
+    position: absolute;
+    top: 0;
+    left: 50%;
+}
+
+.ia-node {
+    padding: 11px 5px;
+    border: 1px solid #394656;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 11px;
+    background: #1b2532;
+}
+
+.ia-node.core {
+    border-color: rgba(228,90,188,.55);
+    background: rgba(228,90,188,.09);
+}
+
+.ia-children {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+}
+
+.ia-child {
+    font-size: 10px;
+    border: 1px solid #394656;
+    background: #17212e;
+    border-radius: 6px;
+    text-align: center;
+    padding: 9px 5px;
+}
+
+.ia-legend {
+    margin-top: 24px;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.ia-legend span {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-right: 6px;
+}
+
+/* ==============================
+   PRODUCT MODULES
+================================ */
+
+.product-module {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    margin-top: 30px;
+    overflow: hidden;
+}
+
+.module-header {
+    padding: 32px;
+    border-bottom: 1px solid var(--border);
+}
+
+.module-header h3 {
+    font-size: 27px;
+    margin-top: 9px;
+}
+
+.module-header .module-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.module-body {
+    padding: 30px;
+}
+
+.module-intro {
+    display: grid;
+    grid-template-columns: minmax(0,1fr)
+                           minmax(0,1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.decision-block {
+    margin-bottom: 22px;
+}
+
+.decision-block h4 {
+    margin-bottom: 8px;
+}
+
+.decision-block p {
+    font-size: 14px;
+}
+
+.module-detail {
+    border-top: 1px solid var(--border);
+    margin-top: 28px;
+    padding-top: 28px;
+}
+
+.module-detail h4 {
+    margin-bottom: 14px;
+}
+
+.module-value {
+    background: #0d131d;
+    border-left: 3px solid var(--accent);
+    border-radius: 7px;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+.module-value p {
+    font-size: 14px;
+}
+
+.module-value h4 {
+    margin-bottom: 8px;
+}
+
+.module-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.module-gallery .image-frame {
+    background: #f7fafc;
+}
+
+/* ==============================
+   TECHNOLOGY WORKFLOW
+================================ */
+
+.tech-preview {
+    background: #f7fafc;
+    color: #1f2933;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 18px;
+}
+
+.tech-preview h4 {
+    color: #1f2933;
+    font-size: 18px;
+}
+
+.tech-preview p {
+    color: #647480;
+    font-size: 12px;
+}
+
+.tech-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.tech-card {
+    border: 1px solid #dce5e8;
+    background: #fff;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.tech-card h5 {
+    font-size: 13px;
+    color: #1f2933;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.tech-card button {
+    background: none;
+    border: none;
+    color: #147c80;
+    font-size: 12px;
+    font-weight: 550;
+    cursor: pointer;
+    margin-top: 10px;
+    padding: 0;
+}
+
+.tech-more {
+    margin-top: 9px;
+}
+
+.tech-more[hidden] {
+    display: none;
+}
+
+.workflow-preview {
+    margin-top: 24px;
+    border-top: 1px solid #dce5e8;
+    padding-top: 22px;
+}
+
+.workflow-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 14px;
+}
+
+.workflow-tab {
+    border: 1px solid #cbd5e1;
+    color: #52616e;
+    background: #fff;
+    border-radius: 6px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.workflow-tab.active {
+    color: #fff;
+    background: #147c80;
+    border-color: #147c80;
+}
+
+.workflow-content {
+    margin-top: 15px;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #dce5e8;
+    border-radius: 8px;
+}
+
+.workflow-content strong {
+    display: block;
+    font-size: 14px;
+    color: #147c80;
+    margin-bottom: 6px;
+}
+
+/* ==============================
+   WORKFLOW COMPARISON
+================================ */
+
+.comparison {
+    background: #f7fafc;
+    color: #1f2933;
+    padding: 28px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.comparison h4 {
+    text-align: center;
+    font-size: 18px;
+    color: #1f2933;
+}
+
+.comparison-columns {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 25px;
+    margin-top: 24px;
+}
+
+.comparison-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.comparison-title {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #536471;
+}
+
+.flow-node {
+    width: 100%;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 12px 9px;
+    font-size: 12px;
+    background: #fff;
+    color: #374151;
+}
+
+.flow-node.bottleneck {
+    border-color: #c84c4c;
+    background: #fdf4f4;
+    color: #8f3232;
+}
+
+.flow-node.highlight {
+    background: #147c80;
+    border-color: #147c80;
+    color: #fff;
+}
+
+.flow-arrow {
+    color: #94a3b8;
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.flow-note {
+    background: #ddf6f7;
+    color: #0f7377;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 18px;
+    width: 100%;
+}
+
+/* ==============================
+   ITERATION
+================================ */
+
+.iteration-card {
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+.iteration-card h3 {
+    margin-bottom: 18px;
+}
+
+.iteration-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 16px;
+}
+
+.iteration-before,
+.iteration-after {
+    padding: 20px;
+    border-radius: 9px;
+}
+
+.iteration-before {
+    background: #201c25;
+    border: 1px solid #392d38;
+}
+
+.iteration-after {
+    background: #15262a;
+    border: 1px solid #294143;
+}
+
+.iteration-before .state-label {
+    color: #e5a09d;
+}
+
+.iteration-after .state-label {
+    color: #80cbc4;
+}
+
+.state-label {
+    font-size: 11px;
+    letter-spacing: 1.3px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.iteration-grid p {
+    font-size: 13px;
+}
+
+.iteration-grid .image-frame {
+    margin-top: 16px;
+}
+
+/* ==============================
+   DESIGN SYSTEM
+================================ */
+
+.design-swatches {
+    display: grid;
+    grid-template-columns: repeat(7,minmax(0,1fr));
+    gap: 7px;
+    margin-top: 18px;
+}
+
+.swatch-color {
+    height: 58px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.swatch-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 6px;
+    text-align: center;
+}
+
+.type-sample {
+    background: #f7fafc;
+    border-radius: 9px;
+    padding: 25px;
+    color: #1f2933;
+}
+
+.type-sample .type-heading {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.type-sample .type-subheading {
+    font-size: 21px;
+    font-weight: 600;
+    margin-top: 14px;
+}
+
+.type-sample .type-body {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #52616e;
+    margin-top: 12px;
+}
+
+/* ==============================
+   DELIVERABLES
+================================ */
+
+.deliverable {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.deliverable:last-child {
+    border-bottom: none;
+}
+
+.deliverable-check {
+    width: 22px;
+    height: 22px;
+    border: 1px solid rgba(228,90,188,.45);
+    border-radius: 50%;
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 11px;
+}
+
+.deliverable span {
+    font-size: 14px;
+}
+
+.document-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.document-links a {
+    font-size: 12px;
+    color: var(--secondary);
+    border: 1px solid var(--border);
+    padding: 10px 15px;
+    border-radius: 7px;
+    transition: background .2s;
+}
+
+.document-links a:hover {
+    background: var(--surface-hover);
+}
+
+/* ==============================
+   FOOTER
+================================ */
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 48px;
+}
+
+.footer-inner {
+    max-width: 1380px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer p {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .7px;
+}
+
+.footer a {
+    font-size: 13px;
+    color: var(--secondary);
+}
+
+/* ==============================
+   IMAGE LIGHTBOX
+================================ */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(3,6,10,.96);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 70px 24px 30px;
+    overflow: auto;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    width: auto;
+    max-width: 95%;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 5px;
+    cursor: zoom-in;
+}
+
+.lightbox img.zoomed {
+    width: 1500px;
+    max-width: none;
+    cursor: zoom-out;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 18px;
+    right: 25px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #46505c;
+    border-radius: 50%;
+    background: #17202c;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.lightbox-caption {
+    color: #b2bac7;
+    font-size: 12px;
+    margin-top: 16px;
+    text-align: center;
+}
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    z-index: 1000;
+}
+
+/* ==============================
+   RESPONSIVE
+================================ */
+
+@media (min-width: 1600px) {
+    .page-layout {
+        gap: 80px;
+    }
+}
+
+@media (max-width: 1150px) {
+    .page-layout {
+        grid-template-columns: 180px minmax(0,1fr);
+        gap: 32px;
+        padding: 45px 30px 70px;
+    }
+
+    .topbar-inner {
+        padding: 0 30px;
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .strategy-flow {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 16px;
+    }
+
+    .strategy-step::after {
+        display: none;
+    }
+
+    .feature {
+        gap: 20px;
+        padding: 22px;
+    }
+}
+
+@media (max-width: 850px) {
+    .page-layout {
+        display: block;
+        padding: 35px 22px 65px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .hero {
+        min-height: 500px;
+    }
+
+    .hero-inner {
+        padding: 65px 28px;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(8,12,18,.96),
+            rgba(8,12,18,.65)
+        );
+    }
+
+    section {
+        padding-bottom: 45px;
+        margin-bottom: 45px;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar-inner {
+        height: 60px;
+        padding: 0 20px;
+    }
+
+    .brand {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .project-index {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 56px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    .hero-en {
+        font-size: 14px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .grid-3,
+    .grid-2,
+    .feature,
+    .module-intro,
+    .module-gallery,
+    .iteration-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .grid-4 {
+        gap: 10px;
+    }
+
+    .card,
+    .feature,
+    .iteration-card {
+        padding: 20px;
+    }
+
+    .module-header,
+    .module-body {
+        padding: 22px;
+    }
+
+    .module-header h3 {
+        font-size: 23px;
+    }
+
+    .strategy-step {
+        padding: 18px 14px;
+    }
+
+    .stat-number {
+        font-size: 32px;
+    }
+
+    .stat-card {
+        padding: 20px 15px;
+    }
+
+    .comparison,
+    .tech-preview {
+        padding: 17px;
+    }
+
+    .comparison-columns {
+        gap: 12px;
+    }
+
+    .tech-card {
+        padding: 13px;
+    }
+
+    .design-swatches {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+
+    .footer {
+        padding: 30px 22px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ==============================
+     TOP NAVIGATION
+================================ -->
+
+<header class="topbar">
+    <div class="topbar-inner">
+        <a href="index.html" class="brand">
+            YUANYA SONG
+        </a>
+
+        <div class="topbar-right">
+            <span class="project-index">
+                PORTFOLIO / 02
+            </span>
+
+            <a href="index.html" class="back-link">
+                ← 返回作品集
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- ==============================
+     HERO
+================================ -->
+
+<div class="hero" id="top">
+
+    <img
+        class="hero-image"
+        src="biorush-hero.jpg"
+        alt="BioRush 法医生物技术项目"
+        onerror="this.style.display='none'"
+    >
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-inner">
+
+        <div class="eyebrow">
+            02 / Biotechnology Commercialization
+        </div>
+
+        <h1>BioRush</h1>
+
+        <h2>法医 DNA 自动化技术商业化平台</h2>
+
+        <div class="hero-en">
+            Forensic Biotechnology Commercialization Platform
+        </div>
+
+        <p class="hero-description">
+            以行业研究与商业需求为基础，将复杂科学技术、
+            实验验证数据与实际业务场景转化为结构化产品方案，
+            帮助潜在投资者及合作机构理解技术、评估价值并建立信任。
+        </p>
+
+        <div class="tags">
+            <span class="tag">Product Strategy</span>
+            <span class="tag">Market Research</span>
+            <span class="tag">Business Analysis</span>
+            <span class="tag">Information Architecture</span>
+            <span class="tag">Product Design</span>
+        </div>
+
+        <div class="hero-actions">
+
+            <a href="#solutions" class="btn">
+                查看核心产品方案 ↓
+            </a>
+
+            <a
+                href="https://www.figma.com/proto/tuwSDeiyWfKcPLuEmc7ZXA/BioRush?node-id=0-1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline"
+            >
+                查看 Figma 原型 ↗
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<!-- ==============================
+     MAIN LAYOUT
+================================ -->
+
+<div class="page-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-label">
+            PROJECT CONTENTS
+        </div>
+
+        <nav aria-label="项目章节导航">
+            <ul class="chapter-nav">
+
+                <li>
+                    <a href="#overview" class="active">
+                        <span class="chapter-number">01</span>
+                        项目概览
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#industry">
+                        <span class="chapter-number">02</span>
+                        行业背景与商业挑战
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#market">
+                        <span class="chapter-number">03</span>
+                        市场研究与竞品分析
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#research">
+                        <span class="chapter-number">04</span>
+                        利益相关者与用户需求
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#strategy">
+                        <span class="chapter-number">05</span>
+                        产品定位与核心策略
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#architecture">
+                        <span class="chapter-number">06</span>
+                        功能规划与信息架构
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#solutions">
+                        <span class="chapter-number">07</span>
+                        核心产品方案
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#validation">
+                        <span class="chapter-number">08</span>
+                        产品验证与迭代
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#design-system">
+                        <span class="chapter-number">09</span>
+                        产品标准化与设计系统
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#delivery">
+                        <span class="chapter-number">10</span>
+                        项目交付与总结
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#top">↑ 返回顶部</a>
+        </div>
+
+    </aside>
+
+    <main>
+
+<!-- ==============================
+     01 PROJECT OVERVIEW
+================================ -->
+
+<section id="overview">
+
+    <div class="section-heading">
+        <div class="eyebrow">01 / Project Overview</div>
+        <h2>项目概览</h2>
+        <div class="section-en">
+            Project Background & Individual Contribution
+        </div>
+    </div>
+
+    <div class="grid-4">
+
+        <div class="meta-card">
+            <div class="meta-label">项目类型</div>
+            <div class="meta-value">
+                企业合作 · 科技商业化
+            </div>
+        </div>
+
+        <div class="meta-card">
+            <div class="meta-label">项目周期</div>
+            <div class="meta-value">
+                2026.01 — 2026.04
+            </div>
+        </div>
+
+        <div class="meta-card">
+            <div class="meta-label">合作企业</div>
+            <div class="meta-value">BioRush</div>
+        </div>
+
+        <div class="meta-card">
+            <div class="meta-label">项目角色</div>
+            <div class="meta-value">
+                产品策划与设计
+            </div>
+        </div>
+
+    </div>
+
+    <h3 class="subheading">项目背景</h3>
+
+    <p class="lead">
+        BioRush 是一家专注于法医生物技术的早期科技企业，
+        通过数字微流控技术与自动化处理流程，
+        探索更高效的混合 DNA 样本分离与处理方式。
+    </p>
+
+    <p>
+        项目围绕企业在技术商业化过程中面临的信息传递、
+        市场认知与科学可信度问题，
+        规划面向潜在投资者、法医实验室及科研合作机构的数字化信息平台，
+        将专业技术内容转化为可理解、可评估的产品信息，
+        为后续业务沟通与潜在合作提供支持。
+    </p>
+
+    <figure style="margin-top:28px">
+
+        <div class="image-frame">
+            <img
+                src="biorush-home.jpg"
+                alt="BioRush 首页高保真产品方案"
+                data-zoom
+                loading="lazy"
+            >
+        </div>
+
+        <figcaption>
+            BioRush 最终产品首页 · 团队高保真设计成果
+        </figcaption>
+
+    </figure>
+
+    <h3 class="subheading">个人贡献与项目研究成果</h3>
+
+    <div class="grid-4 stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-number">03</div>
+            <div class="stat-label">个人竞品研究</div>
+            <div class="stat-en">Competitive Analysis</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">03</div>
+            <div class="stat-label">核心产品模块</div>
+            <div class="stat-en">Core Product Modules</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">08</div>
+            <div class="stat-label">卡片分类参与者</div>
+            <div class="stat-en">Team Research</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">22</div>
+            <div class="stat-label">信息分类卡片</div>
+            <div class="stat-en">Information Architecture</div>
+        </div>
+
+    </div>
+
+    <h3 class="subheading">我的职责与贡献</h3>
+
+    <div class="grid-2">
+
+        <div class="card">
+            <div class="card-number">01</div>
+            <h4>行业研究与商业分析</h4>
+            <p>
+                研究法医 DNA 检测与实验室自动化相关业务，
+                分析三家重点竞品的技术表达、
+                产品信息结构及应用场景，
+                为产品定位与功能规划提供研究依据。
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">02</div>
+            <h4>利益相关者与需求定义</h4>
+            <p>
+                开展用户访谈与利益相关者研究，
+                参与问题定义、需求归纳及研究洞察提炼，
+                识别潜在投资者与专业用户的差异化信息需求。
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">03</div>
+            <h4>产品定位与功能规划</h4>
+            <p>
+                参与产品目标定义、功能结构规划及信息架构设计，
+                将行业需求、用户洞察与技术价值
+                转化为结构化数字产品方案。
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">04</div>
+            <h4>核心产品模块设计</h4>
+            <p>
+                在团队协作中重点参与 Technology、
+                Evidence 和 Applications 三大模块的规划与设计，
+                并结合用户反馈参与产品验证与方案迭代。
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==============================
+     02 INDUSTRY
+================================ -->
+
+<section id="industry">
+
+    <div class="section-heading">
+        <div class="eyebrow">
+            02 / Industry & Business Challenges
+        </div>
+
+        <h2>行业背景与商业挑战</h2>
+
+        <div class="section-en">
+            Understanding the Industry and Business Context
+        </div>
+    </div>
+
+    <h3>技术创新与市场认知之间的信息鸿沟</h3>
+
+    <p class="lead" style="margin-top:16px">
+        在法医 DNA 分析场景中，
+        混合生物样本的分离与处理涉及复杂实验操作。
+        传统处理方式在人工操作负担、处理效率及规模化应用等方面
+        存在一定挑战。
+    </p>
+
+    <div class="grid-2">
+
+        <figure>
+            <div class="image-frame cover">
+                <img
+                    src="biorush-industry.jpg"
+                    alt="法医 DNA 检测行业与实验室场景"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                法医 DNA 检测与实验室业务场景
+            </figcaption>
+        </figure>
+
+        <figure>
+            <div class="image-frame cover">
+                <img
+                    src="biorush-chip.jpg"
+                    alt="BioRush 数字微流控技术"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                数字微流控技术与自动化处理方案
+            </figcaption>
+        </figure>
+
+    </div>
+
+    <h3 class="subheading">商业化过程中的四类挑战</h3>
+
+    <div class="grid-2">
+
+        <div class="card">
+
+            <div class="small-label">Industry Challenge</div>
+
+            <h4>行业与业务挑战</h4>
+
+            <p>
+                传统样本处理流程涉及多个实验操作环节，
+                自动化技术需要明确其在现有业务流程中的作用
+                及潜在效率价值。
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="small-label">Technical Challenge</div>
+
+            <h4>复杂技术理解</h4>
+
+            <p>
+                数字微流控及 DNA 分离涉及专业科学知识，
+                非技术背景用户难以快速理解技术原理、
+                产品能力及差异化优势。
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="small-label">Commercial Challenge</div>
+
+            <h4>商业价值表达</h4>
+
+            <p>
+                潜在投资者不仅关注技术创新，
+                也需要了解行业需求、技术发展阶段、
+                应用潜力及企业商业化方向。
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="small-label">Trust Challenge</div>
+
+            <h4>科学可信度建设</h4>
+
+            <p>
+                法医实验室及科研机构需要获取研究方法、
+                实验结果与原始科学证据，
+                以评估技术可靠性及适用范围。
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="conclusion">
+
+        <div class="small-label">
+            Core Product Challenge
+        </div>
+
+        <h3>
+            如何将复杂科学技术转化为可理解、
+            可评估且具有可信度的商业信息？
+        </h3>
+
+        <p>
+            产品需要同时服务于技术理解、
+            科学证据评估与业务应用探索，
+            建立从技术认知到潜在合作的信息路径。
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ==============================
+     03 MARKET RESEARCH
+================================ -->
+
+<section id="market">
+
+    <div class="section-heading">
+        <div class="eyebrow">
+            03 / Market & Competitive Research
+        </div>
+
+        <h2>市场研究与竞品分析</h2>
+
+        <div class="section-en">
+            Competitive Landscape & Product Opportunities
+        </div>
+    </div>
+
+    <p class="lead">
+        围绕实验室自动化、法医 DNA 分析及专业科技产品的信息表达，
+        重点研究 Aurora Biomed、Cybergenetics 和 ANDE 三家企业，
+        从技术介绍、产品功能、科学可信度与业务应用等维度
+        提炼对 BioRush 产品规划具有参考价值的策略。
+    </p>
+
+    <div class="grid-3">
+
+        <div class="card">
+
+            <div class="card-number">COMPETITOR 01</div>
+
+            <h3>Aurora Biomed</h3>
+
+            <div class="muted">实验室自动化</div>
+
+            <p style="margin-top:14px">
+                重点研究自动化产品的功能介绍、
+                产品分类及实验室应用场景，
+                分析如何建立技术能力与业务需求之间的关联。
+            </p>
+
+            <a
+                href="https://www.aurorabiomed.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn"
+                style="margin-top:20px"
+            >
+                官方网站 ↗
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-number">COMPETITOR 02</div>
+
+            <h3>Cybergenetics</h3>
+
+            <div class="muted">法医 DNA 数据分析</div>
+
+            <p style="margin-top:14px">
+                重点研究专业科学技术、
+                研究资料及法医应用信息的组织方式，
+                分析科学证据在技术可信度建设中的作用。
+            </p>
+
+            <a
+                href="https://cybgen.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn"
+                style="margin-top:20px"
+            >
+                官方网站 ↗
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-number">COMPETITOR 03</div>
+
+            <h3>ANDE</h3>
+
+            <div class="muted">快速 DNA 分析技术</div>
+
+            <p style="margin-top:14px">
+                重点研究快速 DNA 分析技术的价值表达、
+                产品能力与应用场景，
+                分析复杂技术如何面向不同用户进行信息传递。
+            </p>
+
+            <a
+                href="https://www.ande.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn"
+                style="margin-top:20px"
+            >
+                官方网站 ↗
+            </a>
+
+        </div>
+
+    </div>
+
+    <h3 class="subheading">竞品研究维度</h3>
+
+    <div class="table-wrap">
+
+        <table class="research-table">
+
+            <thead>
+                <tr>
+                    <th>分析维度</th>
+                    <th>重点研究内容</th>
+                    <th>对 BioRush 的产品启发</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>产品定位</td>
+                    <td>
+                        企业价值主张、技术定位、
+                        目标用户及产品介绍方式
+                    </td>
+                    <td>
+                        明确平台核心价值，
+                        优先解释技术解决的业务问题
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>技术表达</td>
+                    <td>
+                        技术原理、产品功能、
+                        技术流程及信息层级
+                    </td>
+                    <td>
+                        建立模块化技术介绍与
+                        渐进式信息理解机制
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>科学可信度</td>
+                    <td>
+                        学术研究、实验数据、
+                        技术验证及证据入口
+                    </td>
+                    <td>
+                        将科学证据纳入核心导航，
+                        建立独立证据体系
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>应用场景</td>
+                    <td>
+                        目标行业、业务流程、
+                        技术适用场景与产品价值
+                    </td>
+                    <td>
+                        强化技术能力与
+                        实际业务流程之间的关联
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>商业触达</td>
+                    <td>
+                        联系入口、产品咨询、
+                        合作信息及后续行动路径
+                    </td>
+                    <td>
+                        建立清晰的信息获取与
+                        潜在合作联系路径
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <figure style="margin-top:25px">
+
+        <div class="image-frame contain">
+            <img
+                src="biorush-competitive-analysis.png"
+                alt="BioRush 竞品研究与分析矩阵"
+                data-zoom
+                loading="lazy"
+            >
+        </div>
+
+        <figcaption>
+            原始竞品研究材料与分析矩阵
+        </figcaption>
+
+    </figure>
+
+    <div class="conclusion">
+
+        <div class="small-label">
+            Product Opportunity
+        </div>
+
+        <h3>建立技术、证据与应用场景相互关联的产品体系</h3>
+
+        <p>
+            竞品研究为产品提供了三个重点规划方向：
+            降低复杂技术的理解成本、
+            提高科学证据的可发现性，
+            以及明确技术与实际业务场景之间的关系。
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ==============================
+     04 USER RESEARCH
+================================ -->
+
+<section id="research">
+
+    <div class="section-heading">
+        <div class="eyebrow">
+            04 / Stakeholder & User Research
+        </div>
+
+        <h2>利益相关者与用户需求</h2>
+
+        <div class="section-en">
+            Stakeholder Mapping, Interviews & Research Insights
+        </div>
+    </div>
+
+    <p class="lead">
+        围绕科技企业的商业化目标，
+        通过利益相关者分析、用户访谈与亲和图归纳，
+        识别不同用户群体在技术理解、科学验证及商业决策中的核心需求。
+    </p>
+
+    <div class="feature">
+
+        <div>
+
+            <div class="small-label">
+                Stakeholder Mapping
+            </div>
+
+            <h3>利益相关者分析</h3>
+
+            <p>
+                从企业商业目标与用户决策场景出发，
+                识别潜在投资者、法医实验室管理者、
+                科研人员及合作机构等相关群体。
+            </p>
+
+            <ul class="feature-points">
+                <li>明确不同群体与企业之间的关系</li>
+                <li>分析各群体的核心目标及信息需求</li>
+                <li>识别产品需要支持的关键决策场景</li>
+            </ul>
+
+        </div>
+
+        <figure>
+
+            <div class="image-frame contain">
+                <img
+                    src="biorush-stakeholder-map.png"
+                    alt="BioRush 利益相关者分析图"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Stakeholder Map
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <div class="feature">
+
+        <div>
+
+            <div class="small-label">
+                User Interviews
+            </div>
+
+            <h3>用户访谈与需求研究</h3>
+
+            <p>
+                通过半结构化访谈了解目标用户对科技企业、
+                专业技术及科学证据的理解方式，
+                分析影响信息获取与技术评估的关键因素。
+            </p>
+
+            <ul class="feature-points">
+                <li>技术理解与信息获取习惯</li>
+                <li>科学证据及可信度判断依据</li>
+                <li>潜在合作与技术采用的决策需求</li>
+            </ul>
+
+        </div>
+
+        <figure>
+
+            <div class="image-frame contain">
+                <img
+                    src="biorush-interviews.png"
+                    alt="BioRush 用户访谈研究材料"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Interview Research
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <div class="feature">
+
+        <div>
+
+            <div class="small-label">
+                Affinity Mapping
+            </div>
+
+            <h3>研究信息归纳与需求提炼</h3>
+
+            <p>
+                将访谈内容按照技术理解、信息可信度、
+                应用价值与用户决策等主题进行整理，
+                识别重复出现的需求与问题，
+                为后续产品策略提供依据。
+            </p>
+
+        </div>
+
+        <figure>
+
+            <div class="image-frame contain">
+                <img
+                    src="biorush-affinity-map.png"
+                    alt="BioRush 用户研究亲和图"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Affinity Map
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <h3 class="subheading">核心用户与决策逻辑</h3>
+
+    <div class="grid-2">
+
+        <article class="card persona">
+
+            <figure>
+                <div class="image-frame">
+                    <img
+                        src="biorush-persona-investor.png"
+                        alt="潜在投资者用户画像"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
+            </figure>
+
+            <div class="persona-body">
+
+                <div class="persona-type">
+                    Investor Persona
+                </div>
+
+                <h3>潜在投资者</h3>
+
+                <div class="muted">
+                    Investment Decision
+                </div>
+
+                <div class="persona-goal">
+
+                    <strong>核心决策目标</strong>
+
+                    <p>
+                        降低投资评估中的信息不确定性，
+                        理解企业的技术价值与发展潜力。
+                    </p>
+
+                </div>
+
+                <ul>
+                    <li>技术是否具有差异化优势？</li>
+                    <li>技术目前处于什么发展阶段？</li>
+                    <li>是否具备可信的科学验证？</li>
+                    <li>技术具有哪些商业应用潜力？</li>
+                </ul>
+
+            </div>
+
+        </article>
+
+        <article class="card persona">
+
+            <figure>
+                <div class="image-frame">
+                    <img
+                        src="biorush-persona-lab.png"
+                        alt="法医实验室管理者用户画像"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
+            </figure>
+
+            <div class="persona-body">
+
+                <div class="persona-type">
+                    Laboratory Persona
+                </div>
+
+                <h3>法医实验室管理者</h3>
+
+                <div class="muted">
+                    Technology Adoption Decision
+                </div>
+
+                <div class="persona-goal">
+
+                    <strong>核心决策目标</strong>
+
+                    <p>
+                        降低技术采用与运营风险，
+                        评估技术与实际实验室业务的适配性。
+                    </p>
+
+                </div>
+
+                <ul>
+                    <li>技术能否融入现有工作流程？</li>
+                    <li>实验结果是否具有可信度？</li>
+                    <li>技术能够解决哪些业务问题？</li>
+                    <li>技术的适用范围与限制是什么？</li>
+                </ul>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <h3 class="subheading">核心需求与研究洞察</h3>
+
+    <div class="grid-2">
+
+        <div class="card">
+            <div class="small-label">Insight 01</div>
+            <h4>技术信息理解门槛</h4>
+            <p>
+                用户需要首先理解技术解决的实际问题，
+                再进一步探索专业技术原理与功能细节。
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="small-label">Insight 02</div>
+            <h4>科学证据影响信任判断</h4>
+            <p>
+                实验结果、研究方法与原始论文
+                是支持专业用户评估技术的重要信息。
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="small-label">Insight 03</div>
+            <h4>技术价值需要关联业务场景</h4>
+            <p>
+                用户不仅关注技术参数，
+                还需要理解技术如何融入现有业务流程。
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="small-label">Insight 04</div>
+            <h4>技术发展阶段与边界</h4>
+            <p>
+                产品需要清晰区分已验证的技术能力、
+                当前发展进展及未来潜在应用。
+            </p>
+        </div>
+
+    </div>
+
+    <div class="conclusion">
+
+        <div class="small-label">
+            Research Conclusion
+        </div>
+
+        <h3>不同用户具有不同的决策目标，但共享对可信信息的需求。</h3>
+
+        <p>
+            投资者更关注技术价值与发展潜力，
+            专业用户更关注科学验证与实际业务适配。
+            产品需要通过统一的信息架构支持差异化决策需求。
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ==============================
+     05 PRODUCT STRATEGY
+================================ -->
+
+<section id="strategy">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            05 / Product Positioning & Strategy
+        </div>
+
+        <h2>产品定位与核心策略</h2>
+
+        <div class="section-en">
+            From Technology Communication to Decision Support
+        </div>
+
+    </div>
+
+    <h3>从企业信息展示转向用户决策支持</h3>
+
+    <p class="lead" style="margin-top:15px">
+        基于行业研究与用户需求，
+        将 BioRush 数字化平台定位为连接技术创新、
+        科学证据与商业应用的信息入口。
+        产品不仅需要介绍企业及技术，
+        还需要支持用户逐步理解、评估并建立信任。
+    </p>
+
+    <h3 class="subheading">产品决策路径</h3>
+
+    <div class="strategy-flow">
+
+        <div class="strategy-step">
+
+            <div class="step-number">01</div>
+
+            <h3>理解技术</h3>
+
+            <div class="step-en">Understand</div>
+
+            <p>
+                明确技术解决的行业问题、
+                工作原理及核心能力。
+            </p>
+
+        </div>
+
+        <div class="strategy-step">
+
+            <div class="step-number">02</div>
+
+            <h3>评估应用</h3>
+
+            <div class="step-en">Evaluate</div>
+
+            <p>
+                判断技术与实际业务需求
+                及工作流程的关联。
+            </p>
+
+        </div>
+
+        <div class="strategy-step">
+
+            <div class="step-number">03</div>
+
+            <h3>建立信任</h3>
+
+            <div class="step-en">Trust</div>
+
+            <p>
+                通过科学证据、
+                实验数据及研究资料评估技术。
+            </p>
+
+        </div>
+
+        <div class="strategy-step">
+
+            <div class="step-number">04</div>
+
+            <h3>建立联系</h3>
+
+            <div class="step-en">Connect</div>
+
+            <p>
+                获取进一步信息，
+                探索潜在咨询与合作机会。
+            </p>
+
+        </div>
+
+    </div>
+
+    <h3 class="subheading">三大核心产品策略</h3>
+
+    <div class="grid-3">
+
+        <div class="card strategy-module">
+
+            <div class="small-label">Strategy 01</div>
+
+            <h3>Technology</h3>
+
+            <div class="module-en">
+                Technology Communication
+            </div>
+
+            <div class="module-goal">
+                降低技术理解成本
+            </div>
+
+            <p>
+                通过模块化技术内容与分步骤流程，
+                将复杂科学技术转化为
+                不同专业背景用户能够理解的信息。
+            </p>
+
+        </div>
+
+        <div class="card strategy-module">
+
+            <div class="small-label">Strategy 02</div>
+
+            <h3>Evidence</h3>
+
+            <div class="module-en">
+                Scientific Credibility
+            </div>
+
+            <div class="module-goal">
+                降低科学信任成本
+            </div>
+
+            <p>
+                建立独立的科学证据体系，
+                组织实验结果、学术研究与验证信息，
+                支持用户自主评估技术可信度。
+            </p>
+
+        </div>
+
+        <div class="card strategy-module">
+
+            <div class="small-label">Strategy 03</div>
+
+            <h3>Applications</h3>
+
+            <div class="module-en">
+                Business Applications
+            </div>
+
+            <div class="module-goal">
+                降低业务评估成本
+            </div>
+
+            <p>
+                结合行业应用场景及业务流程对比，
+                明确技术介入环节，
+                帮助用户理解技术的潜在应用价值。
+            </p>
+
+        </div>
+
+    </div>
+
+    <h3 class="subheading">从研究洞察到产品决策</h3>
+
+    <div class="table-wrap">
+
+        <table class="research-table">
+
+            <thead>
+                <tr>
+                    <th>核心需求</th>
+                    <th>产品策略</th>
+                    <th>功能承载</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>快速理解复杂技术</td>
+                    <td>模块化与渐进式信息表达</td>
+                    <td>Technology</td>
+                </tr>
+
+                <tr>
+                    <td>获取科学验证信息</td>
+                    <td>独立证据体系与分层导航</td>
+                    <td>Evidence</td>
+                </tr>
+
+                <tr>
+                    <td>判断技术应用价值</td>
+                    <td>业务场景与流程对比</td>
+                    <td>Applications</td>
+                </tr>
+
+                <tr>
+                    <td>了解企业与科研背景</td>
+                    <td>组织信息及合作信息展示</td>
+                    <td>About</td>
+                </tr>
+
+                <tr>
+                    <td>发起进一步沟通</td>
+                    <td>清晰的业务联系入口</td>
+                    <td>Contact</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="conclusion">
+
+        <div class="small-label">
+            Product Positioning
+        </div>
+
+        <h3>
+            以技术理解、科学可信度与商业应用为核心的决策支持平台。
+        </h3>
+
+        <p>
+            将复杂科学信息转化为结构化产品内容，
+            使不同用户能够根据自身需求探索信息，
+            并进一步评估潜在技术与合作价值。
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ==============================
+     06 INFORMATION ARCHITECTURE
+================================ -->
+
+<section id="architecture">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            06 / Functional Planning & Information Architecture
+        </div>
+
+        <h2>功能规划与信息架构</h2>
+
+        <div class="section-en">
+            Card Sorting, Navigation & Functional Structure
+        </div>
+
+    </div>
+
+    <p class="lead">
+        将前期研究形成的用户需求与商业目标转化为具体功能结构，
+        通过卡片分类研究了解用户对技术、证据、
+        应用及企业信息的分类预期，
+        为网站导航与信息架构规划提供依据。
+    </p>
+
+    <div class="grid-3 stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-number">08</div>
+            <div class="stat-label">卡片分类参与者</div>
+            <div class="stat-en">Participants</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">22</div>
+            <div class="stat-label">信息分类卡片</div>
+            <div class="stat-en">Information Cards</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">06</div>
+            <div class="stat-label">一级导航模块</div>
+            <div class="stat-en">Primary Navigation</div>
+        </div>
+
+    </div>
+
+    <h3 class="subheading">卡片分类研究</h3>
+
+    <div class="grid-2">
+
+        <figure>
+
+            <div class="image-frame contain">
+                <img
+                    src="biorush-card-sorting.png"
+                    alt="BioRush 卡片分类研究结果"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Card Sorting Results
+            </figcaption>
+
+        </figure>
+
+        <figure>
+
+            <div class="image-frame contain">
+                <img
+                    src="biorush-similarity-matrix.png"
+                    alt="BioRush 卡片分类相似度矩阵"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Similarity Matrix
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <h3 class="subheading">最终信息架构</h3>
+
+    <div class="ia-diagram">
+
+        <div class="ia-inner">
+
+            <div class="ia-root">
+                BioRush Platform
+            </div>
+
+            <div class="ia-level">
+
+                <div class="ia-column">
+                    <div class="ia-node">Home</div>
+                </div>
+
+                <div class="ia-column">
+                    <div class="ia-node core">Technology</div>
+                </div>
+
+                <div class="ia-column">
+
+                    <div class="ia-node core">Evidence</div>
+
+                    <div class="ia-children">
+                        <div class="ia-child">
+                            Publications
+                        </div>
+                        <div class="ia-child">
+                            Experimental Results
+                        </div>
+                        <div class="ia-child">
+                            Pilot Programs
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="ia-column">
+                    <div class="ia-node core">Applications</div>
+                </div>
+
+                <div class="ia-column">
+                    <div class="ia-node">About</div>
+                </div>
+
+                <div class="ia-column">
+                    <div class="ia-node">Contact</div>
+                </div>
+
+            </div>
+
+            <div class="ia-legend">
+                <span></span>
+                重点参与规划与设计的核心模块
+            </div>
+
+        </div>
+
+    </div>
+
+    <figure style="margin-top:20px">
+
+        <div class="image-frame contain">
+            <img
+                src="biorush-sitemap.png"
+                alt="BioRush 原始网站地图"
+                data-zoom
+                loading="lazy"
+            >
+        </div>
+
+        <figcaption>
+            原始 Sitemap 与信息架构设计成果
+        </figcaption>
+
+    </figure>
+
+    <h3 class="subheading">核心页面功能定位</h3>
+
+    <div class="table-wrap">
+
+        <table class="research-table">
+
+            <thead>
+                <tr>
+                    <th>页面模块</th>
+                    <th>核心功能</th>
+                    <th>支持的用户目标</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>Home</td>
+                    <td>价值主张与核心信息概览</td>
+                    <td>快速理解企业与技术定位</td>
+                </tr>
+
+                <tr>
+                    <td>Technology</td>
+                    <td>技术模块与自动化流程介绍</td>
+                    <td>理解技术原理与核心能力</td>
+                </tr>
+
+                <tr>
+                    <td>Evidence</td>
+                    <td>实验结果、论文及试点合作信息</td>
+                    <td>获取科学证据并评估可信度</td>
+                </tr>
+
+                <tr>
+                    <td>Applications</td>
+                    <td>业务场景与工作流程对比</td>
+                    <td>理解技术适用范围与业务价值</td>
+                </tr>
+
+                <tr>
+                    <td>About</td>
+                    <td>企业背景、团队与科研合作</td>
+                    <td>了解企业及组织可信度</td>
+                </tr>
+
+                <tr>
+                    <td>Contact</td>
+                    <td>业务咨询与联系入口</td>
+                    <td>发起进一步沟通</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="conclusion">
+
+        <div class="small-label">
+            Architecture Decision
+        </div>
+
+        <h3>
+            将技术、科学证据及应用场景设置为独立核心模块。
+        </h3>
+
+        <p>
+            在统一导航体系下明确各页面职责，
+            支持用户按照自身信息需求自主探索，
+            避免复杂科学信息集中堆叠于单一页面。
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ==============================
+     07 CORE PRODUCT SOLUTIONS
+================================ -->
+
+<section id="solutions">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            07 / Core Product Solutions
+        </div>
+
+        <h2>核心产品方案</h2>
+
+        <div class="section-en">
+            Technology, Evidence & Applications
+        </div>
+
+    </div>
+
+    <p class="lead">
+        将行业研究、用户需求及产品策略落实为三个核心功能模块。
+        在团队协作设计中，
+        重点参与 Technology、Evidence 与 Applications 的规划与设计，
+        分别支持技术理解、科学可信度评估与业务应用探索。
+    </p>
+
+    <!-- MODULE 01 TECHNOLOGY -->
+
+    <article class="product-module" id="technology">
+
+        <div class="module-header">
+
+            <div class="eyebrow">
+                Module 01 / Technology
+            </div>
+
+            <h3>复杂技术的产品化表达</h3>
+
+            <div class="module-subtitle">
+                Technology Communication & Modular Information Design
+            </div>
+
+        </div>
+
+        <div class="module-body">
+
+            <div class="module-intro">
+
+                <div>
+
+                    <div class="decision-block">
+
+                        <div class="small-label">
+                            Product Problem
+                        </div>
+
+                        <h4>技术信息复杂，理解成本较高</h4>
+
+                        <p>
+                            数字微流控与自动化 DNA 样本处理
+                            涉及多个专业技术环节。
+                            不同专业背景的用户需要不同深度的技术信息，
+                            单一长篇介绍难以同时满足这些需求。
+                        </p>
+
+                    </div>
+
+                    <div class="decision-block">
+
+                        <div class="small-label">
+                            Product Decision
+                        </div>
+
+                        <h4>模块化技术内容与渐进式信息展示</h4>
+
+                        <p>
+                            将技术能力拆分为独立内容模块，
+                            通过可展开卡片及分步骤流程交互，
+                            支持用户先理解整体技术价值，
+                            再自主探索具体技术细节。
+                        </p>
+
+                    </div>
+
+                    <ul class="feature-points">
+                        <li>核心技术模块化组织</li>
+                        <li>可展开的技术信息卡片</li>
+                        <li>分步骤自动化流程展示</li>
+                        <li>技术能力与产品价值关联</li>
+                    </ul>
+
+                </div>
+
+                <figure>
+
+                    <div class="figure-label">
+                        Technology 页面
+                        <span class="zoom-hint">
+                            点击放大
+                        </span>
+                    </div>
+
+                    <div class="image-frame screen">
+                        <img
+                            src="biorush-technology.jpg"
+                            alt="BioRush Technology 高保真页面"
+                            data-zoom
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <figcaption>
+                        Technology · 最终高保真原型
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+            <div class="module-detail">
+
+                <div class="small-label">
+                    Feature 01
+                </div>
+
+                <h4>核心技术模块与信息展开机制</h4>
+
+                <p>
+                    通过统一的技术卡片结构，
+                    将核心技术名称、简要说明及进一步阅读入口进行组织，
+                    减少初次访问时的信息负担，
+                    同时保留专业用户获取详细技术信息的能力。
+                </p>
+
+                <div class="module-gallery">
+
+                    <figure>
+
+                        <div class="image-frame">
+                            <img
+                                src="biorush-technology-cards.png"
+                                alt="核心技术模块卡片"
+                                data-zoom
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <figcaption>
+                            核心技术卡片 · 默认状态
+                        </figcaption>
+
+                    </figure>
+
+                    <figure>
+
+                        <div class="image-frame">
+                            <img
+                                src="biorush-technology-expanded.png"
+                                alt="技术卡片展开交互状态"
+                                data-zoom
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <figcaption>
+                            核心技术卡片 · 展开状态
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+            </div>
+
+            <div class="module-detail">
+
+                <div class="small-label">
+                    Feature 02
+                </div>
+
+                <h4>分步骤自动化技术流程</h4>
+
+                <p>
+                    将连续的科学处理过程拆解为具有明确顺序的步骤，
+                    通过可选择的流程节点与对应说明，
+                    帮助用户理解技术处理逻辑及各环节之间的关系。
+                </p>
+
+                <figure style="margin-top:20px">
+
+                    <div class="image-frame">
+                        <img
+                            src="biorush-technology-workflow.png"
+                            alt="自动化 DNA 处理流程交互"
+                            data-zoom
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <figcaption>
+                        自动化技术流程 · 原始产品设计
+                    </figcaption>
+
+                </figure>
+
+                <div class="tech-preview">
+
+                    <h4>Interactive Workflow</h4>
+
+                    <p>
+                        交互机制演示 · 非原始产品界面
+                    </p>
+
+                    <div class="tech-cards">
+
+                        <div class="tech-card">
+
+                            <h5>Digital Microfluidics</h5>
+
+                            <p>
+                                数字微流控技术与液滴操作。
+                            </p>
+
+                            <div class="tech-more" hidden>
+                                <p>
+                                    通过进一步展开的信息，
+                                    帮助用户理解技术能力与处理方式。
+                                </p>
+                            </div>
+
+                            <button
+                                class="expand-button"
+                                aria-expanded="false"
+                            >
+                                Read More +
+                            </button>
+
+                        </div>
+
+                        <div class="tech-card">
+
+                            <h5>Automated DNA Preparation</h5>
+
+                            <p>
+                                自动化 DNA 样本处理流程。
+                            </p>
+
+                            <div class="tech-more" hidden>
+                                <p>
+                                    通过模块化说明展示技术在
+                                    样本处理过程中的作用。
+                                </p>
+                            </div>
+
+                            <button
+                                class="expand-button"
+                                aria-expanded="false"
+                            >
+                                Read More +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="workflow-preview">
+
+                        <h4>Explore the Workflow</h4>
+
+                        <div class="workflow-tabs">
+
+                            <button
+                                class="workflow-tab active"
+                                data-step="0"
+                                aria-pressed="true"
+                            >
+                                01 Sample
+                            </button>
+
+                            <button
+                                class="workflow-tab"
+                                data-step="1"
+                                aria-pressed="false"
+                            >
+                                02 Processing
+                            </button>
+
+                            <button
+                                class="workflow-tab"
+                                data-step="2"
+                                aria-pressed="false"
+                            >
+                                03 Separation
+                            </button>
+
+                            <button
+                                class="workflow-tab"
+                                data-step="3"
+                                aria-pressed="false"
+                            >
+                                04 Output
+                            </button>
+
+                        </div>
+
+                        <div
+                            class="workflow-content"
+                            id="workflowContent"
+                            aria-live="polite"
+                        >
+
+                            <strong id="workflowTitle">
+                                Sample Preparation
+                            </strong>
+
+                            <p id="workflowDescription">
+                                展示样本输入与处理前准备的信息，
+                                帮助用户理解技术流程的起点。
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="module-value">
+
+                <div class="small-label">
+                    Product Value
+                </div>
+
+                <h4>降低技术理解成本</h4>
+
+                <p>
+                    通过模块化内容、渐进式信息展开及流程可视化，
+                    支持非技术背景用户建立整体认知，
+                    同时为专业用户提供进一步探索技术细节的路径。
+                </p>
+
+            </div>
+
+            <div class="document-links">
+
+                <a
+                    href="biorush-spec-technology.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Technology 功能设计规范 ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- MODULE 02 EVIDENCE -->
+
+    <article class="product-module" id="evidence">
+
+        <div class="module-header">
+
+            <div class="eyebrow">
+                Module 02 / Evidence
+            </div>
+
+            <h3>科学证据与可信度建设</h3>
+
+            <div class="module-subtitle">
+                Scientific Evidence & Information Architecture
+            </div>
+
+        </div>
+
+        <div class="module-body">
+
+            <div class="module-intro">
+
+                <div>
+
+                    <div class="decision-block">
+
+                        <div class="small-label">
+                            Product Problem
+                        </div>
+
+                        <h4>科学证据分散，技术评估成本较高</h4>
+
+                        <p>
+                            潜在投资者与专业用户需要了解
+                            技术验证程度、实验研究方法及结果。
+                            如果科学信息分散在多个页面或文档中，
+                            将增加用户的信息查找与技术评估成本。
+                        </p>
+
+                    </div>
+
+                    <div class="decision-block">
+
+                        <div class="small-label">
+                            Product Decision
+                        </div>
+
+                        <h4>建立独立的科学证据体系</h4>
+
+                        <p>
+                            将 Evidence 设置为一级导航，
+                            通过研究概览、实验结果、学术论文
+                            及试点合作信息形成分层结构，
+                            支持不同用户按照自身需求获取信息。
+                        </p>
+
+                    </div>
+
+                    <ul class="feature-points">
+                        <li>独立科学证据入口</li>
+                        <li>实验结果与数据结构化</li>
+                        <li>原始研究与论文资源</li>
+                        <li>试点合作及进一步验证信息</li>
+                    </ul>
+
+                </div>
+
+                <figure>
+
+                    <div class="figure-label">
+                        Evidence 页面
+                        <span class="zoom-hint">
+                            点击放大
+                        </span>
+                    </div>
+
+                    <div class="image-frame screen">
+                        <img
+                            src="biorush-evidence.jpg"
+                            alt="BioRush Evidence 高保真页面"
+                            data-zoom
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <figcaption>
+                        Evidence · 科学证据概览
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+            <div class="module-detail">
+
+                <div class="small-label">
+                    Feature 01
+                </div>
+
+                <h4>科学证据的信息分层</h4>
+
+                <div class="grid-3" style="margin-top:18px">
+
+                    <div class="card">
+
+                        <div class="card-number">01</div>
+
+                        <h4>Evidence Overview</h4>
+
+                        <p>
+                            介绍研究背景、核心发现及技术验证概览，
+                            帮助用户快速理解科学证据的整体结构。
+                        </p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <div class="card-number">02</div>
+
+                        <h4>Experimental Results</h4>
+
+                        <p>
+                            组织研究方法、实验数据与技术验证信息，
+                            支持用户进一步了解研究结果。
+                        </p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <div class="card-number">03</div>
+
+                        <h4>Publications</h4>
+
+                        <p>
+                            提供原始学术研究及论文信息入口，
+                            支持专业用户进一步查阅科学资料。
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="module-detail">
+
+                <div class="small-label">
+                    Feature 02
+                </div>
+
+                <h4>实验数据与科学研究结构化</h4>
+
+                <p>
+                    将专业研究中的实验背景、研究方法、
+                    核心数据与验证结果按照不同信息层级组织，
+                    通过关键指标、研究说明及数据表格，
+                    提升复杂科学信息的可读性与可查找性。
+                </p>
+
+                <figure style="margin-top:20px">
+
+                    <div class="image-frame">
+                        <img
+                            src="biorush-experimental-results.jpg"
+                            alt="Experimental Results 实验结果页面"
+                            data-zoom
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <figcaption>
+                        Experimental Results · 实验数据与科学验证信息
+                    </figcaption>
+
+                </figure>
+
+                <div class="module-gallery">
+
+                    <figure>
+
+                        <div class="image-frame">
+                            <img
+                                src="biorush-evidence-metrics.png"
+                                alt="实验研究关键指标展示"
+                                data-zoom
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <figcaption>
+                            核心实验指标的信息提炼
+                        </figcaption>
+
+                    </figure>
+
+                    <figure>
+
+                        <div class="image-frame">
+                            <img
+                                src="biorush-evidence-data.png"
+                                alt="实验研究数据结构化展示"
+                                data-zoom
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <figcaption>
+                            实验结果与数据表格
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+                <p class="muted" style="margin-top:15px">
+                    页面中的实验指标属于 BioRush 技术研究信息，
+                    不代表本数字化产品项目产生的运营成果。
+                </p>
+
+            </div>
+
+            <div class="module-detail">
+
+                <div class="small-label">
+                    Feature 03
+                </div>
+
+                <h4>学术资源与潜在试点合作</h4>
+
+                <p>
+                    通过 Publications 与 Pilot Programs 子页面，
+                    为学术研究查阅及潜在试点合作建立独立信息入口，
+                    支持科学证据体系的后续内容扩展。
+                </p>
+
+                <div class="module-gallery">
+
+                    <figure>
+
+                        <div class="image-frame screen">
+                            <img
+                                src="biorush-publications.jpg"
+                                alt="Publications 学术论文页面"
+                                data-zoom
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <figcaption>
+                            Publications · 学术研究资源
+                        </figcaption>
+
+                    </figure>
+
+                    <figure>
+
+                        <div class="image-frame screen">
+                            <img
+                                src="biorush-pilot-programs.jpg"
+                                alt="Pilot Programs 试点合作页面"
+                                data-zoom
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <figcaption>
+                            Pilot Programs · 潜在合作信息
+                        </figcaption>
+
+                    </figure>
+
+                </div>
+
+            </div>
+
+            <div class="module-value">
+
+                <div class="small-label">
+                    Product Value
+                </div>
+
+                <h4>降低科学信息查找与技术评估成本</h4>
+
+                <p>
+                    建立从研究概览到实验结果及原始学术资料的
+                    分层信息体系，
+                    支持用户自主理解科学证据，
+                    为技术可信度判断及潜在合作决策提供信息支持。
+                </p>
+
+            </div>
+
+            <div class="document-links">
+
+                <a
+                    href="biorush-spec-evidence.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Evidence 设计规范 ↗
+                </a>
+
+                <a
+                    href="biorush-spec-results.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Experimental Results ↗
+                </a>
+
+                <a
+                    href="biorush-spec-publication.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Publications ↗
+                </a>
+
+                <a
+                    href="biorush-spec-pilot.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Pilot Programs ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <!-- MODULE 03 APPLICATIONS -->
+
+    <article class="product-module" id="applications">
+
+        <div class="module-header">
+
+            <div class="eyebrow">
+                Module 03 / Applications
+            </div>
+
+            <h3>业务场景与技术应用价值</h3>
+
+            <div class="module-subtitle">
+                Business Applications & Workflow Analysis
+            </div>
+
+        </div>
+
+        <div class="module-body">
+
+            <div class="module-intro">
+
+                <div>
+
+                    <div class="decision-block">
+
+                        <div class="small-label">
+                            Product Problem
+                        </div>
+
+                        <h4>技术能力与实际业务场景之间缺乏关联</h4>
+
+                        <p>
+                            潜在客户及合作机构不仅需要了解技术如何运行，
+                            还需要判断技术能否融入现有业务流程，
+                            以及能够在哪些环节创造实际价值。
+                        </p>
+
+                    </div>
+
+                    <div class="decision-block">
+
+                        <div class="small-label">
+                            Product Decision
+                        </div>
+
+                        <h4>以业务流程与应用场景组织技术价值</h4>
+
+                        <p>
+                            通过传统与自动化工作流程的对比，
+                            明确技术介入环节与潜在业务价值，
+                            并结合实际行业需求组织应用信息，
+                            支持用户进行初步业务适配判断。
+                        </p>
+
+                    </div>
+
+                    <ul class="feature-points">
+                        <li>行业应用场景规划</li>
+                        <li>传统业务流程梳理</li>
+                        <li>自动化技术介入环节</li>
+                        <li>业务效率与应用价值表达</li>
+                    </ul>
+
+                </div>
+
+                <figure>
+
+                    <div class="figure-label">
+                        Applications 页面
+                        <span class="zoom-hint">
+                            点击放大
+                        </span>
+                    </div>
+
+                    <div class="image-frame screen">
+                        <img
+                            src="biorush-applications.jpg"
+                            alt="BioRush Applications 高保真页面"
+                            data-zoom
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <figcaption>
+                        Applications · 业务应用场景
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+            <div class="module-detail">
+
+                <div class="small-label">
+                    Feature 01
+                </div>
+
+                <h4>行业应用场景与案例信息结构</h4>
+
+                <p>
+                    将技术应用信息按照业务场景进行组织，
+                    帮助潜在用户理解技术能力与实际需求之间的关联。
+                    同时采用可扩展的案例信息结构，
+                    为后续真实应用案例及验证信息提供展示空间。
+                </p>
+
+                <figure style="margin-top:20px">
+
+                    <div class="image-frame">
+                        <img
+                            src="biorush-application-scenarios.png"
+                            alt="BioRush 技术应用场景与案例模块"
+                            data-zoom
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <figcaption>
+                        应用场景与案例内容模块
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+            <div class="module-detail">
+
+                <div class="small-label">
+                    Feature 02
+                </div>
+
+                <h4>传统与自动化业务流程对比</h4>
+
+                <p>
+                    通过流程对比明确传统人工处理环节
+                    与自动化技术介入位置，
+                    将抽象技术能力转化为具有业务语境的产品信息，
+                    帮助用户理解潜在流程优化价值。
+                </p>
+
+                <figure style="margin-top:20px">
+
+                    <div class="image-frame">
+                        <img
+                            src="biorush-application-workflow.png"
+                            alt="传统与自动化法医 DNA 工作流程对比"
+                            data-zoom
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <figcaption>
+                        原始产品设计 · 业务流程对比
+                    </figcaption>
+
+                </figure>
+
+                <div class="comparison">
+
+                    <h4>
+                        Forensic Workflow Comparison
+                    </h4>
+
+                    <div class="comparison-columns">
+
+                        <div class="comparison-column">
+
+                            <div class="comparison-title">
+                                Traditional Workflow
+                            </div>
+
+                            <div class="flow-node">
+                                Sample Preparation
+                            </div>
+
+                            <div class="flow-arrow">↓</div>
+
+                            <div class="flow-node bottleneck">
+                                Manual Sample Processing
+                            </div>
+
+                            <div class="flow-arrow">↓</div>
+
+                            <div class="flow-node">
+                                DNA Separation
+                            </div>
+
+                            <div class="flow-arrow">↓</div>
+
+                            <div class="flow-node">
+                                Downstream Analysis
+                            </div>
+
+                        </div>
+
+                        <div class="comparison-column">
+
+                            <div class="comparison-title">
+                                Automated Workflow
+                            </div>
+
+                            <div class="flow-node">
+                                Sample Preparation
+                            </div>
+
+                            <div class="flow-arrow">↓</div>
+
+                            <div class="flow-node highlight">
+                                Automated Sample Processing
+                            </div>
+
+                            <div class="flow-arrow">↓</div>
+
+                            <div class="flow-node">
+                                Downstream Analysis
+                            </div>
+
+                            <div class="flow-note">
+                                Potential Reduction in Manual Processing
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="muted" style="margin-top:12px">
+                    上图为产品信息表达逻辑的简化示意，
+                    不作为完整实验操作流程或实际技术性能验证。
+                </p>
+
+            </div>
+
+            <div class="module-value">
+
+                <div class="small-label">
+                    Product Value
+                </div>
+
+                <h4>将技术能力转化为可理解的业务价值</h4>
+
+                <p>
+                    通过业务场景、流程对比及技术介入环节的表达，
+                    帮助潜在客户与合作伙伴理解技术适用范围，
+                    为进一步业务沟通及技术评估提供信息支持。
+                </p>
+
+            </div>
+
+            <div class="document-links">
+
+                <a
+                    href="biorush-spec-applications.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Applications 功能设计规范 ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <h3 class="subheading">完整产品方案</h3>
+
+    <p class="lead">
+        三大核心模块与首页、企业信息及业务联系入口
+        共同构成完整的团队产品方案。
+    </p>
+
+    <div class="grid-3">
+
+        <figure>
+
+            <div class="image-frame screen">
+                <img
+                    src="biorush-home.jpg"
+                    alt="BioRush Homepage"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Homepage · 产品价值主张
+            </figcaption>
+
+        </figure>
+
+        <figure>
+
+            <div class="image-frame screen">
+                <img
+                    src="biorush-about.jpg"
+                    alt="BioRush About"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                About · 企业与组织信息
+            </figcaption>
+
+        </figure>
+
+        <figure>
+
+            <div class="image-frame screen">
+                <img
+                    src="biorush-contact.jpg"
+                    alt="BioRush Contact"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Contact · 业务联系入口
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <div class="hero-actions">
+
+        <a
+            href="https://www.figma.com/proto/tuwSDeiyWfKcPLuEmc7ZXA/BioRush?node-id=0-1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+        >
+            查看完整 Figma 原型 ↗
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ==============================
+     08 VALIDATION
+================================ -->
+
+<section id="validation">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            08 / Product Validation & Iteration
+        </div>
+
+        <h2>产品验证与方案迭代</h2>
+
+        <div class="section-en">
+            Usability Testing & Design Refinement
+        </div>
+
+    </div>
+
+    <p class="lead">
+        通过可用性测试与设计反馈，
+        检查用户在技术理解、科学信息查找、
+        页面导航及潜在联系路径中的使用体验，
+        并结合研究结果对产品方案进行迭代。
+    </p>
+
+    <div class="feature">
+
+        <div>
+
+            <div class="small-label">
+                Usability Testing
+            </div>
+
+            <h3>产品验证与任务设计</h3>
+
+            <p>
+                围绕用户的核心信息需求设计测试任务，
+                观察用户在不同页面中的探索方式、
+                信息理解过程及任务完成情况。
+            </p>
+
+            <ul class="feature-points">
+                <li>理解企业定位及核心技术价值</li>
+                <li>查找专业技术信息与科学证据</li>
+                <li>探索技术应用及业务场景</li>
+                <li>识别进一步沟通与联系入口</li>
+            </ul>
+
+        </div>
+
+        <figure>
+
+            <div class="image-frame contain">
+                <img
+                    src="biorush-usability-testing.png"
+                    alt="BioRush 可用性测试研究材料"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Usability Testing & Research Materials
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <h3 class="subheading">重点迭代方向</h3>
+
+    <article class="iteration-card">
+
+        <div class="small-label">
+            Iteration 01
+        </div>
+
+        <h3>产品定位与首页信息表达</h3>
+
+        <div class="iteration-grid">
+
+            <div class="iteration-before">
+
+                <div class="state-label">
+                    BEFORE
+                </div>
+
+                <p>
+                    初期方案需要进一步明确
+                    首页价值主张与各页面功能之间的关系。
+                </p>
+
+                <div class="image-frame">
+                    <img
+                        src="biorush-home-before.png"
+                        alt="首页早期设计方案"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
+
+            </div>
+
+            <div class="iteration-after">
+
+                <div class="state-label">
+                    AFTER
+                </div>
+
+                <p>
+                    强化企业定位、技术价值及核心页面入口，
+                    建立更清晰的产品信息层级。
+                </p>
+
+                <div class="image-frame">
+                    <img
+                        src="biorush-home-after.png"
+                        alt="首页最终设计方案"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <article class="iteration-card">
+
+        <div class="small-label">
+            Iteration 02
+        </div>
+
+        <h3>复杂技术信息的理解路径</h3>
+
+        <div class="iteration-grid">
+
+            <div class="iteration-before">
+
+                <div class="state-label">
+                    BEFORE
+                </div>
+
+                <p>
+                    技术信息需要进一步优化组织方式，
+                    以兼顾整体理解与专业细节。
+                </p>
+
+                <div class="image-frame">
+                    <img
+                        src="biorush-technology-before.png"
+                        alt="Technology 早期设计方案"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
+
+            </div>
+
+            <div class="iteration-after">
+
+                <div class="state-label">
+                    AFTER
+                </div>
+
+                <p>
+                    通过技术卡片、信息展开及分步骤流程，
+                    建立渐进式技术理解机制。
+                </p>
+
+                <div class="image-frame">
+                    <img
+                        src="biorush-technology-after.png"
+                        alt="Technology 最终设计方案"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <article class="iteration-card">
+
+        <div class="small-label">
+            Iteration 03
+        </div>
+
+        <h3>科学证据的可发现性与信息分层</h3>
+
+        <div class="iteration-grid">
+
+            <div class="iteration-before">
+
+                <div class="state-label">
+                    BEFORE
+                </div>
+
+                <p>
+                    科学研究内容需要建立更明确的分类结构
+                    与进一步阅读入口。
+                </p>
+
+                <div class="image-frame">
+                    <img
+                        src="biorush-evidence-before.png"
+                        alt="Evidence 早期设计方案"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
+
+            </div>
+
+            <div class="iteration-after">
+
+                <div class="state-label">
+                    AFTER
+                </div>
+
+                <p>
+                    建立 Evidence 独立导航及子页面体系，
+                    优化实验结果与学术研究信息的获取路径。
+                </p>
+
+                <div class="image-frame">
+                    <img
+                        src="biorush-evidence-after.png"
+                        alt="Evidence 最终设计方案"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <div class="conclusion">
+
+        <div class="small-label">
+            Iteration Conclusion
+        </div>
+
+        <h3>
+            以信息理解、科学可信度及业务决策需求为迭代方向。
+        </h3>
+
+        <p>
+            产品验证不仅关注页面操作体验，
+            也关注用户是否能够理解技术价值、
+            获取所需科学信息并完成进一步探索。
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ==============================
+     09 DESIGN SYSTEM
+================================ -->
+
+<section id="design-system">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            09 / Product Standardization & Design System
+        </div>
+
+        <h2>产品标准化与设计系统</h2>
+
+        <div class="section-en">
+            Visual System, Components & Accessibility
+        </div>
+
+    </div>
+
+    <p class="lead">
+        为保持各产品模块的一致性与后续扩展能力，
+        团队建立统一的视觉语言、布局规范、
+        可复用组件、交互状态及无障碍设计要求，
+        为后续开发实施与产品维护提供结构化参考。
+    </p>
+
+    <div class="feature">
+
+        <div>
+
+            <div class="small-label">
+                01 / Visual Direction
+            </div>
+
+            <h3>视觉定位与品牌表达</h3>
+
+            <p>
+                以科学可信度、专业性及信息清晰度为核心，
+                采用克制、简洁的视觉语言，
+                平衡科技企业品牌表达与专业信息阅读需求。
+            </p>
+
+            <ul class="feature-points">
+                <li>Scientific Credibility</li>
+                <li>Operational Clarity</li>
+                <li>Institutional Trust</li>
+            </ul>
+
+        </div>
+
+        <figure>
+
+            <div class="image-frame contain">
+                <img
+                    src="biorush-visual-tone.png"
+                    alt="BioRush Visual Tone 视觉定位"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Visual Tone & Mood Board
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <div class="feature">
+
+        <div>
+
+            <div class="small-label">
+                02 / Color System
+            </div>
+
+            <h3>色彩系统与语义规范</h3>
+
+            <p>
+                采用青绿色作为产品主色，
+                结合中性色及语义状态色，
+                建立统一的视觉识别、信息层级及状态反馈规范。
+            </p>
+
+            <div class="design-swatches">
+
+                <div>
+                    <div class="swatch-color"
+                         style="background:#0F7377"></div>
+                    <div class="swatch-label">900</div>
+                </div>
+
+                <div>
+                    <div class="swatch-color"
+                         style="background:#147C80"></div>
+                    <div class="swatch-label">700</div>
+                </div>
+
+                <div>
+                    <div class="swatch-color"
+                         style="background:#1FA4A9"></div>
+                    <div class="swatch-label">500</div>
+                </div>
+
+                <div>
+                    <div class="swatch-color"
+                         style="background:#6FD1D4"></div>
+                    <div class="swatch-label">300</div>
+                </div>
+
+                <div>
+                    <div class="swatch-color"
+                         style="background:#A8E3E5"></div>
+                    <div class="swatch-label">200</div>
+                </div>
+
+                <div>
+                    <div class="swatch-color"
+                         style="background:#DDF6F7"></div>
+                    <div class="swatch-label">100</div>
+                </div>
+
+                <div>
+                    <div class="swatch-color"
+                         style="background:#F1FCFC"></div>
+                    <div class="swatch-label">50</div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <figure>
+
+            <div class="image-frame contain">
+                <img
+                    src="biorush-color-system.png"
+                    alt="BioRush 完整色彩系统"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Primary, Neutral, Warning & Danger Colors
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <div class="feature">
+
+        <div>
+
+            <div class="small-label">
+                03 / Typography
+            </div>
+
+            <h3>字体与信息层级</h3>
+
+            <p>
+                采用 Roboto 字体，
+                通过标题、正文、辅助信息及按钮文本的统一规范，
+                建立清晰的信息阅读层级，
+                支持专业科学内容的结构化表达。
+            </p>
+
+            <ul class="feature-points">
+                <li>H1：56px / 65px</li>
+                <li>H2：36px / 42px</li>
+                <li>H3：32px / 38px</li>
+                <li>Body：16px / 24px</li>
+            </ul>
+
+        </div>
+
+        <figure>
+
+            <div class="image-frame contain">
+                <img
+                    src="biorush-typography.png"
+                    alt="BioRush Typography 字体规范"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Typography System
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <div class="feature">
+
+        <div>
+
+            <div class="small-label">
+                04 / Layout & Spacing
+            </div>
+
+            <h3>布局、栅格与间距规范</h3>
+
+            <p>
+                建立统一的页面布局及间距系统，
+                明确全局边距、内容模块间距及组件内部间距，
+                支持不同页面之间的一致性及内容扩展。
+            </p>
+
+            <ul class="feature-points">
+                <li>Global Padding：36px</li>
+                <li>Global Gap：24px</li>
+                <li>Large Gap：48px</li>
+                <li>XL Gap：80px</li>
+            </ul>
+
+        </div>
+
+        <figure>
+
+            <div class="image-frame contain">
+                <img
+                    src="biorush-layout-spacing.png"
+                    alt="BioRush 页面布局与间距规范"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Layout Grid & Spacing Tokens
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <div class="feature">
+
+        <div>
+
+            <div class="small-label">
+                05 / UI Components
+            </div>
+
+            <h3>可复用组件与交互状态</h3>
+
+            <p>
+                统一导航、按钮、技术卡片、
+                内容模块及页脚等组件的结构与状态，
+                为页面功能复用及后续维护提供规范。
+            </p>
+
+            <ul class="feature-points">
+                <li>Primary / Secondary / Tertiary Buttons</li>
+                <li>Default / Hover / Click States</li>
+                <li>Expandable Technology Cards</li>
+                <li>Navigation & Workflow Components</li>
+            </ul>
+
+        </div>
+
+        <figure>
+
+            <div class="image-frame contain">
+                <img
+                    src="biorush-ui-components.png"
+                    alt="BioRush UI 组件及交互状态规范"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                UI Component Specifications
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <div class="feature">
+
+        <div>
+
+            <div class="small-label">
+                06 / Accessibility
+            </div>
+
+            <h3>无障碍与信息可读性</h3>
+
+            <p>
+                在产品设计中考虑文本对比度、
+                信息层级、交互状态、表单标签及反馈信息，
+                提升不同用户获取专业信息时的可读性与操作清晰度。
+            </p>
+
+            <ul class="feature-points">
+                <li>文本与背景色对比度</li>
+                <li>可识别的导航及交互状态</li>
+                <li>明确的表单标签与反馈</li>
+                <li>一致的信息层级与内容间距</li>
+            </ul>
+
+        </div>
+
+        <figure>
+
+            <div class="image-frame contain">
+                <img
+                    src="biorush-accessibility.png"
+                    alt="BioRush 无障碍设计与色彩对比度检查"
+                    data-zoom
+                    loading="lazy"
+                >
+            </div>
+
+            <figcaption>
+                Accessibility Considerations
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <div class="document-links">
+
+        <a
+            href="biorush-spec-visual-tone.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Visual Tone ↗
+        </a>
+
+        <a
+            href="biorush-spec-color.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Color System ↗
+        </a>
+
+        <a
+            href="biorush-spec-typography.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Typography ↗
+        </a>
+
+        <a
+            href="biorush-spec-layout.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Layout & Spacing ↗
+        </a>
+
+        <a
+            href="biorush-spec-effects.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Visual Effects ↗
+        </a>
+
+        <a
+            href="biorush-spec-components.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            UI Components ↗
+        </a>
+
+        <a
+            href="biorush-spec-accessibility.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Accessibility ↗
+        </a>
+
+    </div>
+
+    <div class="conclusion">
+
+        <div class="small-label">
+            Standardization Value
+        </div>
+
+        <h3>
+            从单一页面设计转向统一、可复用的产品规范。
+        </h3>
+
+        <p>
+            通过统一视觉系统、组件结构与交互规范，
+            为后续开发沟通、内容维护及功能扩展提供结构化参考。
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ==============================
+     10 DELIVERY
+================================ -->
+
+<section id="delivery">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            10 / Project Delivery & Reflection
+        </div>
+
+        <h2>项目交付与总结</h2>
+
+        <div class="section-en">
+            Deliverables, Product Value & Reflection
+        </div>
+
+    </div>
+
+    <p class="lead">
+        项目形成了覆盖行业研究、用户需求、
+        产品定位、功能规划、信息架构、
+        高保真交互原型及产品验证的完整产品方案，
+        为 BioRush 后续数字化信息平台建设提供参考。
+    </p>
+
+    <div class="grid-2">
+
+        <div class="card">
+
+            <div class="small-label">
+                Research & Strategy
+            </div>
+
+            <h3>研究与产品策划交付</h3>
+
+            <div class="deliverable">
+                <div class="deliverable-check">✓</div>
+                <span>行业与商业背景研究</span>
+            </div>
+
+            <div class="deliverable">
+                <div class="deliverable-check">✓</div>
+                <span>竞品研究与分析</span>
+            </div>
+
+            <div class="deliverable">
+                <div class="deliverable-check">✓</div>
+                <span>利益相关者与用户需求分析</span>
+            </div>
+
+            <div class="deliverable">
+                <div class="deliverable-check">✓</div>
+                <span>用户画像与研究洞察</span>
+            </div>
+
+            <div class="deliverable">
+                <div class="deliverable-check">✓</div>
+                <span>产品定位与核心功能规划</span>
+            </div>
+
+            <div class="deliverable">
+                <div class="deliverable-check">✓</div>
+                <span>信息架构与导航结构</span>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <div class="small-label">
+                Design & Handoff
+            </div>
+
+            <h3>产品方案与设计交付</h3>
+
+            <div class="deliverable">
+                <div class="deliverable-check">✓</div>
+                <span>核心页面高保真设计</span>
+            </div>
+
+            <div class="deliverable">
+                <div class="deliverable-check">✓</div>
+                <span>交互原型与功能状态</span>
+            </div>
+
+            <div class="deliverable">
+                <div class="deliverable-check">✓</div>
+                <span>可用性测试与迭代方案</span>
+            </div>
+
+            <div class="deliverable">
+                <div class="deliverable-check">✓</div>
+                <span>视觉系统与组件规范</span>
+            </div>
+
+            <div class="deliverable">
+                <div class="deliverable-check">✓</div>
+                <span>页面功能设计说明</span>
+            </div>
+
+            <div class="deliverable">
+                <div class="deliverable-check">✓</div>
+                <span>设计交付与后续开发参考</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <h3 class="subheading">项目预期产品价值</h3>
+
+    <div class="grid-3">
+
+        <div class="card">
+
+            <div class="card-number">01</div>
+
+            <h4>技术理解</h4>
+
+            <p>
+                通过结构化技术信息与流程展示，
+                帮助不同专业背景的用户理解核心技术价值。
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-number">02</div>
+
+            <h4>科学可信度</h4>
+
+            <p>
+                通过独立科学证据体系，
+                支持用户获取研究信息并进行技术评估。
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="card-number">03</div>
+
+            <h4>商业应用</h4>
+
+            <p>
+                通过业务场景及流程信息，
+                为潜在客户与合作机构提供进一步沟通的依据。
+            </p>
+
+        </div>
+
+    </div>
+
+    <h3 class="subheading">项目总结与个人思考</h3>
+
+    <div class="conclusion">
+
+        <div class="small-label">
+            Business Understanding
+        </div>
+
+        <h3>理解行业与商业目标是产品规划的基础。</h3>
+
+        <p>
+            科技企业的数字化产品不仅承担信息展示职责，
+            还需要理解行业环境、技术发展阶段及不同利益相关者的决策需求，
+            将商业目标转化为具体产品策略。
+        </p>
+
+    </div>
+
+    <div class="conclusion">
+
+        <div class="small-label">
+            Product Strategy
+        </div>
+
+        <h3>复杂技术需要通过产品结构建立理解路径。</h3>
+
+        <p>
+            产品策划的价值不仅体现在页面功能设计，
+            也体现在如何将复杂技术、专业数据及业务场景
+            转化为具有明确层级与决策逻辑的信息体系。
+        </p>
+
+    </div>
+
+    <div class="conclusion">
+
+        <div class="small-label">
+            Evidence-Based Design
+        </div>
+
+        <h3>科学可信度需要建立在清晰、可验证的信息之上。</h3>
+
+        <p>
+            对于专业科技产品，
+            科学证据与技术验证信息是重要的产品内容。
+            信息表达需要准确区分研究成果、
+            已验证能力及未来潜在应用。
+        </p>
+
+    </div>
+
+    <div class="conclusion">
+
+        <div class="small-label">
+            Product Delivery
+        </div>
+
+        <h3>产品交付需要兼顾方案完整性与后续扩展能力。</h3>
+
+        <p>
+            通过跨成员协作、统一功能结构、
+            设计规范与交互原型，
+            将研究洞察转化为具有实施参考价值的完整产品方案。
+        </p>
+
+    </div>
+
+    <div class="document-links">
+
+        <a
+            href="biorush-spec-handoff.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Handoff Notes ↗
+        </a>
+
+        <a
+            href="biorush-spec-references.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Project References ↗
+        </a>
+
+        <a
+            href="https://www.figma.com/proto/tuwSDeiyWfKcPLuEmc7ZXA/BioRush?node-id=0-1"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Figma Prototype ↗
+        </a>
+
+    </div>
+
+    <div class="hero-actions" style="margin-top:35px">
+
+        <a href="index.html" class="btn">
+            ← 返回作品集
+        </a>
+
+        <a href="mcmaster.html" class="btn btn-outline">
+            查看 McMaster 项目 →
+        </a>
+
+    </div>
+
+</section>
+
+    </main>
+
+</div>
+
+<!-- ==============================
+     FOOTER
+================================ -->
+
+<footer class="footer">
+
+    <div class="footer-inner">
+
+        <p>
+            © 2026 YUANYA SONG · PRODUCT PLANNING PORTFOLIO
+        </p>
+
+        <a href="#top">返回顶部 ↑</a>
+
+    </div>
+
+</footer>
+
+<!-- ==============================
+     LIGHTBOX
+================================ -->
+
+<div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="项目图片预览"
+    aria-hidden="true"
+>
+
+    <button
+        class="lightbox-close"
+        id="lightboxClose"
+        aria-label="关闭图片预览"
+    >
+        ×
+    </button>
+
+    <img id="lightboxImage" src="" alt="">
+
+    <div
+        class="lightbox-caption"
+        id="lightboxCaption"
+    ></div>
+
+</div>
+
+<script>
+
+/* ==============================
+   MISSING IMAGE FALLBACK
+================================ */
+
+document.querySelectorAll('.image-frame img')
+    .forEach(function(img) {
+
+        function showPlaceholder() {
+
+            if (img.dataset.failed === 'true') {
+                return;
+            }
+
+            img.dataset.failed = 'true';
+
+            const frame = img.closest('.image-frame');
+
+            if (!frame) return;
+
+            frame.classList.add('is-missing');
+
+            const placeholder = document.createElement('div');
+
+            placeholder.className = 'image-placeholder';
+
+            const title = document.createElement('strong');
+
+            title.textContent =
+                img.alt || '项目研究图片';
+
+            const filename = document.createElement('span');
+
+            filename.textContent =
+                '待上传：' + img.getAttribute('src');
+
+            placeholder.appendChild(title);
+            placeholder.appendChild(filename);
+
+            img.style.display = 'none';
+
+            frame.appendChild(placeholder);
+        }
+
+        img.addEventListener('error', showPlaceholder);
+
+        if (img.complete && img.naturalWidth === 0) {
+            showPlaceholder();
+        }
+
+    });
+
+/* ==============================
+   IMAGE LIGHTBOX
+================================ */
+
+const lightbox = document.getElementById('lightbox');
+
+const lightboxImage =
+    document.getElementById('lightboxImage');
+
+const lightboxCaption =
+    document.getElementById('lightboxCaption');
+
+const lightboxClose =
+    document.getElementById('lightboxClose');
+
+let lastFocusedImage = null;
+
+function openLightbox(img) {
+
+    if (
+        img.dataset.failed === 'true' ||
+        img.naturalWidth === 0
+    ) {
+        return;
+    }
+
+    lastFocusedImage = img;
+
+    lightboxImage.src = img.currentSrc || img.src;
+
+    lightboxImage.alt = img.alt;
+
+    lightboxImage.classList.remove('zoomed');
+
+    lightboxCaption.textContent =
+        img.alt + ' · 点击图片进一步放大';
+
+    lightbox.classList.add('open');
+
+    lightbox.setAttribute('aria-hidden', 'false');
+
+    document.body.classList.add('modal-open');
+
+    lightbox.scrollTop = 0;
+
+    lightboxClose.focus();
+}
+
+function closeLightbox() {
+
+    lightbox.classList.remove('open');
+
+    lightbox.setAttribute('aria-hidden', 'true');
+
+    document.body.classList.remove('modal-open');
+
+    lightboxImage.classList.remove('zoomed');
+
+    lightboxImage.removeAttribute('src');
+
+    if (lastFocusedImage) {
+        lastFocusedImage.focus();
+    }
+}
+
+document.querySelectorAll('img[data-zoom]')
+    .forEach(function(img) {
+
+        img.setAttribute('tabindex', '0');
+
+        img.addEventListener('click', function() {
+            openLightbox(img);
+        });
+
+        img.addEventListener('keydown', function(event) {
+
+            if (
+                event.key === 'Enter' ||
+                event.key === ' '
+            ) {
+                event.preventDefault();
+                openLightbox(img);
+            }
+
+        });
+
+    });
+
+lightboxClose.addEventListener('click', closeLightbox);
+
+lightbox.addEventListener('click', function(event) {
+
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+
+});
+
+lightboxImage.addEventListener('click', function() {
+
+    lightboxImage.classList.toggle('zoomed');
+
+});
+
+document.addEventListener('keydown', function(event) {
+
+    if (!lightbox.classList.contains('open')) {
+        return;
+    }
+
+    if (event.key === 'Escape') {
+        closeLightbox();
+    }
+
+    if (event.key === 'Tab') {
+        event.preventDefault();
+        lightboxClose.focus();
+    }
+
+});
+
+/* ==============================
+   SIDEBAR ACTIVE CHAPTER
+================================ */
+
+const sections =
+    Array.from(document.querySelectorAll('main > section'));
+
+const navLinks =
+    document.querySelectorAll('.chapter-nav a');
+
+function updateNavigation() {
+
+    let current = sections[0]
+        ? sections[0].id
+        : '';
+
+    sections.forEach(function(section) {
+
+        const top = section.getBoundingClientRect().top;
+
+        if (top <= 160) {
+            current = section.id;
+        }
+
+    });
+
+    navLinks.forEach(function(link) {
+
+        const active =
+            link.getAttribute('href') === '#' + current;
+
+        link.classList.toggle('active', active);
+
+        if (active) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+
+    });
+
+}
+
+/* ==============================
+   SCROLL PROGRESS
+================================ */
+
+function updateProgress() {
+
+    const scrollTop =
+        window.scrollY ||
+        document.documentElement.scrollTop;
+
+    const height =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const progress =
+        height > 0
+            ? (scrollTop / height) * 100
+            : 0;
+
+    document.getElementById('progressBar')
+        .style.width =
+        Math.min(100, Math.max(0, progress)) + '%';
+
+}
+
+let scrollScheduled = false;
+
+window.addEventListener('scroll', function() {
+
+    if (!scrollScheduled) {
+
+        window.requestAnimationFrame(function() {
+
+            updateNavigation();
+            updateProgress();
+
+            scrollScheduled = false;
+
+        });
+
+        scrollScheduled = true;
+    }
+
+}, { passive: true });
+
+window.addEventListener('resize', function() {
+
+    updateNavigation();
+    updateProgress();
+
+});
+
+updateNavigation();
+updateProgress();
+
+/* ==============================
+   EXPANDABLE TECHNOLOGY CARDS
+================================ */
+
+document.querySelectorAll('.expand-button')
+    .forEach(function(button) {
+
+        button.addEventListener('click', function() {
+
+            const card = button.closest('.tech-card');
+
+            const more = card.querySelector('.tech-more');
+
+            const expanded =
+                button.getAttribute('aria-expanded') === 'true';
+
+            more.hidden = expanded;
+
+            button.setAttribute(
+                'aria-expanded',
+                String(!expanded)
+            );
+
+            button.textContent =
+                expanded
+                    ? 'Read More +'
+                    : 'Show Less −';
+
+        });
+
+    });
+
+/* ==============================
+   INTERACTIVE WORKFLOW
+================================ */
+
+const workflowSteps = [
+
+    {
+        title: 'Sample Preparation',
+        description:
+            '展示样本输入与处理前准备的信息，帮助用户理解技术流程的起点。'
+    },
+
+    {
+        title: 'Automated Processing',
+        description:
+            '通过结构化技术信息，说明自动化处理在整体流程中的作用。'
+    },
+
+    {
+        title: 'DNA Separation',
+        description:
+            '展示样本分离相关的技术信息，帮助用户理解不同处理环节之间的关系。'
+    },
+
+    {
+        title: 'Processing Output',
+        description:
+            '说明处理结果与后续分析之间的关系，建立完整的技术理解路径。'
+    }
+
+];
+
+const workflowTabs =
+    document.querySelectorAll('.workflow-tab');
+
+workflowTabs.forEach(function(tab) {
+
+    tab.addEventListener('click', function() {
+
+        const index = Number(tab.dataset.step);
+
+        const step = workflowSteps[index];
+
+        if (!step) return;
+
+        workflowTabs.forEach(function(item) {
+
+            item.classList.remove('active');
+
+            item.setAttribute('aria-pressed', 'false');
+
+        });
+
+        tab.classList.add('active');
+
+        tab.setAttribute('aria-pressed', 'true');
+
+        document.getElementById('workflowTitle')
+            .textContent = step.title;
+
+        document.getElementById('workflowDescription')
+            .textContent = step.description;
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
