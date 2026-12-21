@@ -1799,6 +1799,82 @@ figcaption {
     }
 }
 
+/* Final Hero Layout Alignment */
+
+.topbar-inner {
+    width: 100%;
+    max-width: 1480px;
+    padding-left: 48px;
+    padding-right: 48px;
+    margin: 0 auto;
+}
+
+.hero-inner {
+    width: 100%;
+    max-width: 1480px;
+    padding: 72px 48px 40px;
+    margin: 0 auto;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6.3vw, 77px);
+}
+
+.hero-overlay {
+    background: linear-gradient(
+        90deg,
+        rgba(8,12,18,0.98) 0%,
+        rgba(8,12,18,0.95) 25%,
+        rgba(8,12,18,0.86) 42%,
+        rgba(8,12,18,0.58) 58%,
+        rgba(8,12,18,0.22) 78%,
+        rgba(8,12,18,0.10) 100%
+    );
+}
+
+@media (max-width: 1150px) {
+    .topbar-inner {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .hero-inner {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+}
+
+@media (max-width: 850px) {
+    .topbar-inner {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .hero-inner {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(8,12,18,0.97),
+            rgba(8,12,18,0.65)
+        );
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-inner {
+        padding-top: 55px;
+        padding-bottom: 40px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+}
+
 </style>
 </head>
 
