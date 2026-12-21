@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -237,7 +236,7 @@ button, a {
     padding: 10px 19px;
     border: 1px solid #3b4553;
     border-radius: 8px;
-    background: #18212d;
+    background: transparent;
     color: var(--text);
     font-size: 13px;
     font-weight: 500;
@@ -246,12 +245,12 @@ button, a {
 }
 
 .btn:hover {
-    background: #222e3d;
+    background: rgba(255,255,255,.07);
     border-color: #637084;
 }
 
 .btn-outline {
-    background: rgba(8,12,18,.4);
+    background: transparent;
 }
 
 /* ==============================
@@ -276,9 +275,10 @@ button, a {
 }
 
 .sidebar-label {
-    font-size: 10px;
+    font-size: 12px;
+    font-weight: 600;
     letter-spacing: 2px;
-    color: var(--muted);
+    color: var(--accent);
     margin-bottom: 20px;
 }
 
@@ -290,12 +290,12 @@ button, a {
 .chapter-nav a {
     display: flex;
     align-items: baseline;
-    gap: 11px;
-    padding: 11px 12px 11px 17px;
+    gap: 4px;
+    padding: 13px 12px 13px 14px;
     margin-left: -1px;
     border-left: 2px solid transparent;
-    color: var(--muted);
-    font-size: 12px;
+    color: var(--text);
+    font-size: 14px;
     line-height: 1.6;
     transition: color .2s, background .2s;
 }
@@ -307,27 +307,11 @@ button, a {
 .chapter-nav a.active {
     border-left-color: var(--accent);
     color: var(--accent);
-    background: rgba(228,90,188,.045);
 }
 
 .chapter-number {
-    font-size: 10px;
+    font-size: inherit;
     font-variant-numeric: tabular-nums;
-}
-
-.sidebar-bottom {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-}
-
-.sidebar-bottom a {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.sidebar-bottom a:hover {
-    color: var(--accent);
 }
 
 main {
@@ -342,6 +326,8 @@ section {
 
 section:last-child {
     margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
 }
 
 .section-heading {
@@ -1687,6 +1673,37 @@ figcaption {
         transition: none !important;
     }
 }
+/* Confirmed BioRush interface refinements */
+.competitor-insight {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+.competitor-insight .muted { margin-top: 8px; }
+.return-works {
+    border-radius: 999px;
+    border-color: rgba(255,255,255,.18);
+    background: transparent;
+    font-weight: 600;
+}
+.btn:focus-visible, .document-links a:focus-visible, .footer-top-link a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+.footer-top-link {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 0 48px 16px;
+    text-align: right;
+    font-size: 13px;
+    color: var(--secondary);
+}
+.footer-top-link a:hover { color: var(--accent); }
+.footer-inner { justify-content: center; align-items: center; text-align: center; }
+.footer p { color: #a0a0a0; letter-spacing: 0; }
+@media (max-width: 600px) {
+    .footer-top-link { padding: 0 22px 16px; }
+}
 </style>
 </head>
 
@@ -1787,7 +1804,7 @@ figcaption {
     <aside class="sidebar">
 
         <div class="sidebar-label">
-            PROJECT CONTENTS
+            CONTENTS
         </div>
 
         <nav aria-label="项目章节导航">
@@ -1865,10 +1882,6 @@ figcaption {
 
             </ul>
         </nav>
-
-        <div class="sidebar-bottom">
-            <a href="#top">↑ 返回顶部</a>
-        </div>
 
     </aside>
 
@@ -2215,15 +2228,11 @@ figcaption {
                 分析如何建立技术能力与业务需求之间的关联。
             </p>
 
-            <a
-                href="https://www.aurorabiomed.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn"
-                style="margin-top:20px"
-            >
-                官方网站 ↗
-            </a>
+            <div class="competitor-insight">
+                <div class="small-label">产品策略启示</div>
+                <p>建立技术功能与业务场景之间的关联，降低专业技术的理解门槛。</p>
+                <div class="muted">对应模块：Technology</div>
+            </div>
 
         </div>
 
@@ -2241,15 +2250,11 @@ figcaption {
                 分析科学证据在技术可信度建设中的作用。
             </p>
 
-            <a
-                href="https://cybgen.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn"
-                style="margin-top:20px"
-            >
-                官方网站 ↗
-            </a>
+            <div class="competitor-insight">
+                <div class="small-label">产品策略启示</div>
+                <p>通过科学研究成果与实验数据强化技术可信度。</p>
+                <div class="muted">对应模块：Evidence</div>
+            </div>
 
         </div>
 
@@ -2267,15 +2272,11 @@ figcaption {
                 分析复杂技术如何面向不同用户进行信息传递。
             </p>
 
-            <a
-                href="https://www.ande.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn"
-                style="margin-top:20px"
-            >
-                官方网站 ↗
-            </a>
+            <div class="competitor-insight">
+                <div class="small-label">产品策略启示</div>
+                <p>突出技术差异化价值，结合实际应用场景呈现产品能力。</p>
+                <div class="muted">对应模块：Applications</div>
+            </div>
 
         </div>
 
@@ -5130,44 +5131,10 @@ figcaption {
 
     </div>
 
-    <div class="document-links">
-
-        <a
-            href="biorush-spec-handoff.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Handoff Notes ↗
+    <div class="hero-actions" style="margin-top:12px">
+        <a href="index.html" class="btn return-works">
+            ← 返回全部作品
         </a>
-
-        <a
-            href="biorush-spec-references.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Project References ↗
-        </a>
-
-        <a
-            href="https://www.figma.com/proto/tuwSDeiyWfKcPLuEmc7ZXA/BioRush?node-id=0-1"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Figma Prototype ↗
-        </a>
-
-    </div>
-
-    <div class="hero-actions" style="margin-top:35px">
-
-        <a href="index.html" class="btn">
-            ← 返回作品集
-        </a>
-
-        <a href="mcmaster.html" class="btn btn-outline">
-            查看 McMaster 项目 →
-        </a>
-
     </div>
 
 </section>
@@ -5180,18 +5147,13 @@ figcaption {
      FOOTER
 ================================ -->
 
+<div class="footer-top-link">
+    <a href="#top">返回顶部 ↑</a>
+</div>
 <footer class="footer">
-
     <div class="footer-inner">
-
-        <p>
-            © 2026 YUANYA SONG · PRODUCT PLANNING PORTFOLIO
-        </p>
-
-        <a href="#top">返回顶部 ↑</a>
-
+        <p>© 2026 Yuanya Song. All Rights Reserved.</p>
     </div>
-
 </footer>
 
 <!-- ==============================
