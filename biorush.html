@@ -2018,6 +2018,41 @@ figcaption {
     }
 
 }
+    /* BioRush — Section Separation */
+
+.page-layout {
+    margin-top: 48px;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    padding-top: 56px;
+}
+
+/* Chapter Separation */
+
+.page-layout main > section:not(:last-child) {
+    padding-bottom: 56px;
+    margin-bottom: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+/* Body Text Readability */
+
+.page-layout main p {
+    color: #c8cdd5;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+    .page-layout {
+        margin-top: 32px;
+        padding-top: 32px;
+    }
+
+    .page-layout main > section:not(:last-child) {
+        padding-bottom: 32px;
+        margin-bottom: 32px;
+    }
+}
 </style>
 </head>
 
