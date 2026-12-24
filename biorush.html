@@ -2670,302 +2670,451 @@ figcaption {
 
 <section id="research">
 
+    <style>
+        #research .research-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        #research .research-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 30px;
+        }
+
+        #research .research-card h3 {
+            margin: 14px 0 16px;
+        }
+
+        #research .research-card p {
+            color: var(--secondary);
+            line-height: 1.9;
+        }
+
+        #research .research-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        #research .research-stat {
+            padding: 22px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+        }
+
+        #research .research-stat strong {
+            display: block;
+            color: var(--text);
+            font-size: 30px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        #research .research-stat span {
+            color: var(--secondary);
+            font-size: 13px;
+        }
+
+        #research .research-method {
+            margin-top: 18px;
+            color: var(--secondary);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        #research .decision-block {
+            border-top: 1px solid var(--border);
+            margin-top: 22px;
+            padding-top: 20px;
+        }
+
+        #research .decision-block h4 {
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        #research .affinity-figure {
+            margin: 24px 0 0;
+            width: 100%;
+        }
+
+        #research .affinity-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        #research .affinity-figure figcaption {
+            margin-top: 12px;
+            text-align: left;
+        }
+
+        @media (max-width: 760px) {
+            #research .research-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #research .research-stats {
+                grid-template-columns: 1fr;
+            }
+
+            #research .research-card {
+                padding: 22px;
+            }
+        }
+    </style>
+
     <div class="section-heading">
+
         <div class="eyebrow">
-            04 / Stakeholder & User Research
+            04 / Stakeholder &amp; User Research
         </div>
 
         <h2>利益相关者与用户需求</h2>
 
         <div class="section-en">
-            Stakeholder Mapping, Interviews & Research Insights
+            Stakeholder Mapping, Interviews &amp; Research Insights
         </div>
+
     </div>
 
     <p class="lead">
-        围绕科技企业的商业化目标，
-        通过利益相关者分析、用户访谈与亲和图归纳，
-        识别不同用户群体在技术理解、科学验证及商业决策中的核心需求。
+        围绕 BioRush 的商业化目标，通过利益相关者分析、
+        半结构化访谈及研究信息归纳，识别不同用户群体在技术理解、
+        科学验证与商业决策中的核心需求，为产品定位及功能规划提供依据。
     </p>
 
-    <div class="feature">
 
-        <div>
+    <!-- 利益相关者分析 -->
+
+    <h3 class="subheading">利益相关者分析</h3>
+
+    <div class="table-wrap">
+
+        <table class="research-table">
+
+            <thead>
+                <tr>
+                    <th>利益相关者</th>
+                    <th>核心目标</th>
+                    <th>关键信息需求</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>潜在投资者</td>
+                    <td>评估投资价值与商业化潜力</td>
+                    <td>市场机会、技术差异化、科学证据及发展阶段</td>
+                </tr>
+
+                <tr>
+                    <td>法医实验室管理者</td>
+                    <td>评估技术采用的可行性</td>
+                    <td>业务流程、实验验证、技术可靠性及适用条件</td>
+                </tr>
+
+                <tr>
+                    <td>科研人员</td>
+                    <td>评估技术原理与科学严谨性</td>
+                    <td>研究方法、实验数据、学术成果及技术局限性</td>
+                </tr>
+
+                <tr>
+                    <td>潜在合作机构</td>
+                    <td>识别技术合作与业务应用机会</td>
+                    <td>应用场景、合作方向及联系渠道</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- 用户访谈 -->
+
+    <h3 class="subheading">用户访谈与需求研究</h3>
+
+    <p class="lead">
+        通过半结构化访谈，了解具有商业、咨询及战略等背景的
+        受访者如何理解复杂科学技术、判断企业可信度，
+        并评估早期科技企业的商业化潜力。
+    </p>
+
+    <div class="research-stats">
+
+        <div class="research-stat">
+            <strong>6</strong>
+            <span>团队访谈参与者</span>
+        </div>
+
+        <div class="research-stat">
+            <strong>15–20 min</strong>
+            <span>单次访谈时长</span>
+        </div>
+
+        <div class="research-stat">
+            <strong>4</strong>
+            <span>核心研究洞察</span>
+        </div>
+
+    </div>
+
+    <div class="research-grid">
+
+        <div class="research-card">
 
             <div class="small-label">
-                Stakeholder Mapping
+                Research Questions
             </div>
 
-            <h3>利益相关者分析</h3>
-
-            <p>
-                从企业商业目标与用户决策场景出发，
-                识别潜在投资者、法医实验室管理者、
-                科研人员及合作机构等相关群体。
-            </p>
+            <h3>核心研究问题</h3>
 
             <ul class="feature-points">
-                <li>明确不同群体与企业之间的关系</li>
-                <li>分析各群体的核心目标及信息需求</li>
-                <li>识别产品需要支持的关键决策场景</li>
+                <li>用户如何判断早期科技企业的可信度？</li>
+                <li>如何降低非技术背景用户的理解成本？</li>
+                <li>哪些信息能够支持商业价值与合作潜力评估？</li>
             </ul>
 
         </div>
 
-        <figure>
-
-            <div class="image-frame contain">
-                <img
-                    src="biorush-stakeholder-map.png"
-                    alt="BioRush 利益相关者分析图"
-                    data-zoom
-                    loading="lazy"
-                >
-            </div>
-
-            <figcaption>
-                Stakeholder Map
-            </figcaption>
-
-        </figure>
-
-    </div>
-
-    <div class="feature">
-
-        <div>
+        <div class="research-card">
 
             <div class="small-label">
-                User Interviews
+                Research Method
             </div>
 
-            <h3>用户访谈与需求研究</h3>
-
-            <p>
-                通过半结构化访谈了解目标用户对科技企业、
-                专业技术及科学证据的理解方式，
-                分析影响信息获取与技术评估的关键因素。
-            </p>
+            <h3>研究方法</h3>
 
             <ul class="feature-points">
-                <li>技术理解与信息获取习惯</li>
-                <li>科学证据及可信度判断依据</li>
-                <li>潜在合作与技术采用的决策需求</li>
+                <li>通过 Microsoft Teams 开展半结构化访谈</li>
+                <li>记录并整理受访者反馈与信息获取需求</li>
+                <li>通过 FigJam 进行主题聚类与共性需求提炼</li>
             </ul>
 
         </div>
 
-        <figure>
-
-            <div class="image-frame contain">
-                <img
-                    src="biorush-interviews.png"
-                    alt="BioRush 用户访谈研究材料"
-                    data-zoom
-                    loading="lazy"
-                >
-            </div>
-
-            <figcaption>
-                Interview Research
-            </figcaption>
-
-        </figure>
-
     </div>
 
-    <div class="feature">
 
-        <div>
+    <!-- 亲和图 -->
 
-            <div class="small-label">
-                Affinity Mapping
-            </div>
+    <h3 class="subheading">研究信息归纳与需求提炼</h3>
 
-            <h3>研究信息归纳与需求提炼</h3>
+    <p class="lead">
+        对访谈记录进行主题聚类，识别用户在技术理解、
+        价值判断、科学可信度及信息透明度方面的共性需求，
+        将分散的定性反馈转化为可支持产品规划的研究洞察。
+    </p>
 
-            <p>
-                将访谈内容按照技术理解、信息可信度、
-                应用价值与用户决策等主题进行整理，
-                识别重复出现的需求与问题，
-                为后续产品策略提供依据。
-            </p>
+    <figure class="affinity-figure">
+
+        <div class="image-frame contain">
+
+            <img
+                src="biorush-affinity-map.png"
+                alt="BioRush 用户访谈研究亲和图"
+                data-zoom
+                loading="lazy"
+            >
 
         </div>
 
-        <figure>
+        <figcaption>
+            团队原始用户研究材料 · 访谈记录与主题归纳 · 点击查看大图
+        </figcaption>
 
-            <div class="image-frame contain">
-                <img
-                    src="biorush-affinity-map.png"
-                    alt="BioRush 用户研究亲和图"
-                    data-zoom
-                    loading="lazy"
-                >
-            </div>
+    </figure>
 
-            <figcaption>
-                Affinity Map
-            </figcaption>
 
-        </figure>
-
-    </div>
+    <!-- 核心用户 -->
 
     <h3 class="subheading">核心用户与决策逻辑</h3>
 
-    <div class="grid-2">
+    <p class="lead">
+        结合利益相关者分析与研究发现，将潜在投资者和
+        法医实验室管理者定义为两类核心目标用户，
+        分别围绕商业价值评估与技术采用评估建立需求模型。
+    </p>
 
-        <article class="card persona">
+    <div class="research-grid">
 
-            <figure>
-                <div class="image-frame">
-                    <img
-                        src="biorush-persona-investor.png"
-                        alt="潜在投资者用户画像"
-                        data-zoom
-                        loading="lazy"
-                    >
-                </div>
-            </figure>
+        <div class="research-card">
 
-            <div class="persona-body">
+            <div class="small-label">
+                Primary User
+            </div>
 
-                <div class="persona-type">
-                    Investor Persona
-                </div>
+            <h3>潜在投资者</h3>
 
-                <h3>潜在投资者</h3>
+            <div class="muted">
+                Early-Stage Deep-Tech Investor
+            </div>
 
-                <div class="muted">
-                    Investment Decision
-                </div>
+            <div class="decision-block">
 
-                <div class="persona-goal">
+                <h4>核心目标</h4>
 
-                    <strong>核心决策目标</strong>
+                <p>
+                    快速判断企业的技术价值、商业化潜力及投资可行性。
+                </p>
 
-                    <p>
-                        降低投资评估中的信息不确定性，
-                        理解企业的技术价值与发展潜力。
-                    </p>
+            </div>
 
-                </div>
+            <div class="decision-block">
 
-                <ul>
-                    <li>技术是否具有差异化优势？</li>
-                    <li>技术目前处于什么发展阶段？</li>
-                    <li>是否具备可信的科学验证？</li>
-                    <li>技术具有哪些商业应用潜力？</li>
+                <h4>主要痛点</h4>
+
+                <ul class="feature-points">
+                    <li>技术介绍复杂，商业价值不明确</li>
+                    <li>缺乏可验证的科学证据</li>
+                    <li>技术成熟度与发展阶段不清晰</li>
+                    <li>风险及局限性缺乏透明说明</li>
                 </ul>
 
             </div>
 
-        </article>
+            <div class="decision-block">
 
-        <article class="card persona">
+                <h4>产品需求</h4>
 
-            <figure>
-                <div class="image-frame">
-                    <img
-                        src="biorush-persona-lab.png"
-                        alt="法医实验室管理者用户画像"
-                        data-zoom
-                        loading="lazy"
-                    >
-                </div>
-            </figure>
+                <p>
+                    清晰的价值主张、技术差异化介绍、
+                    科学验证成果及商业应用信息。
+                </p>
 
-            <div class="persona-body">
+            </div>
 
-                <div class="persona-type">
-                    Laboratory Persona
-                </div>
+        </div>
 
-                <h3>法医实验室管理者</h3>
 
-                <div class="muted">
-                    Technology Adoption Decision
-                </div>
+        <div class="research-card">
 
-                <div class="persona-goal">
+            <div class="small-label">
+                Secondary User
+            </div>
 
-                    <strong>核心决策目标</strong>
+            <h3>法医实验室管理者</h3>
 
-                    <p>
-                        降低技术采用与运营风险，
-                        评估技术与实际实验室业务的适配性。
-                    </p>
+            <div class="muted">
+                Forensic Laboratory Manager
+            </div>
 
-                </div>
+            <div class="decision-block">
 
-                <ul>
-                    <li>技术能否融入现有工作流程？</li>
-                    <li>实验结果是否具有可信度？</li>
-                    <li>技术能够解决哪些业务问题？</li>
-                    <li>技术的适用范围与限制是什么？</li>
+                <h4>核心目标</h4>
+
+                <p>
+                    评估技术与现有实验室工作流程的适配性及采用可行性。
+                </p>
+
+            </div>
+
+            <div class="decision-block">
+
+                <h4>主要痛点</h4>
+
+                <ul class="feature-points">
+                    <li>技术原理与操作流程缺乏详细说明</li>
+                    <li>实验验证条件及数据不充分</li>
+                    <li>实施要求与技术适用范围不明确</li>
+                    <li>可靠性及合规相关信息不足</li>
                 </ul>
 
             </div>
 
-        </article>
+            <div class="decision-block">
 
-    </div>
+                <h4>产品需求</h4>
 
-    <h3 class="subheading">核心需求与研究洞察</h3>
+                <p>
+                    结构化技术流程、实验验证数据、
+                    实际业务场景及技术适用条件。
+                </p>
 
-    <div class="grid-2">
+            </div>
 
-        <div class="card">
-            <div class="small-label">Insight 01</div>
-            <h4>技术信息理解门槛</h4>
-            <p>
-                用户需要首先理解技术解决的实际问题，
-                再进一步探索专业技术原理与功能细节。
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="small-label">Insight 02</div>
-            <h4>科学证据影响信任判断</h4>
-            <p>
-                实验结果、研究方法与原始论文
-                是支持专业用户评估技术的重要信息。
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="small-label">Insight 03</div>
-            <h4>技术价值需要关联业务场景</h4>
-            <p>
-                用户不仅关注技术参数，
-                还需要理解技术如何融入现有业务流程。
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="small-label">Insight 04</div>
-            <h4>技术发展阶段与边界</h4>
-            <p>
-                产品需要清晰区分已验证的技术能力、
-                当前发展进展及未来潜在应用。
-            </p>
         </div>
 
     </div>
+
+
+    <!-- 研究洞察与产品策略 -->
+
+    <h3 class="subheading">核心研究洞察与产品策略</h3>
+
+    <div class="table-wrap">
+
+        <table class="research-table">
+
+            <thead>
+
+                <tr>
+                    <th>研究洞察</th>
+                    <th>用户需求</th>
+                    <th>产品策略</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>价值优先于技术细节</td>
+                    <td>快速理解技术解决的业务问题</td>
+                    <td>优先呈现核心价值，再逐步展开技术原理</td>
+                </tr>
+
+                <tr>
+                    <td>科学证据影响可信度</td>
+                    <td>获取可验证的研究与实验信息</td>
+                    <td>建立独立的 Evidence 科学证据模块</td>
+                </tr>
+
+                <tr>
+                    <td>应用场景支持价值判断</td>
+                    <td>理解技术在实际业务中的作用</td>
+                    <td>通过 Applications 展示技术与业务流程的关联</td>
+                </tr>
+
+                <tr>
+                    <td>信息透明度影响信任</td>
+                    <td>明确技术阶段、验证条件与局限性</td>
+                    <td>强化技术说明与科学证据的透明度</td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
 
     <div class="conclusion">
 
         <div class="small-label">
-            Research Conclusion
+            Research Implications
         </div>
 
-        <h3>不同用户具有不同的决策目标，但共享对可信信息的需求。</h3>
+        <h3>从信息获取需求转向用户决策支持</h3>
 
         <p>
-            投资者更关注技术价值与发展潜力，
-            专业用户更关注科学验证与实际业务适配。
-            产品需要通过统一的信息架构支持差异化决策需求。
+            研究表明，产品不仅需要帮助用户理解复杂技术，
+            更需要支持用户判断科学可信度、评估实际应用价值及识别合作机会。
+            因此，将技术介绍、科学证据与应用场景作为核心产品模块，
+            为后续产品定位、功能规划及信息架构建立统一依据。
         </p>
 
     </div>
