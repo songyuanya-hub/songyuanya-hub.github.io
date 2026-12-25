@@ -2100,13 +2100,46 @@ figcaption {
 }
 
 .card-sorting-grid .card-sorting-insights {
+    display: flex;
+    flex-direction: column;
     justify-content: flex-start !important;
-    padding-bottom: 0 !important;
-    gap: 16px;
+    padding: 0 !important;
+    gap: 0;
+    min-width: 0;
 }
 
 .card-sorting-grid .card-sorting-insights h3 {
-    margin: 0 0 8px !important;
+    margin: 0 0 24px !important;
+}
+
+.card-sorting-insights .sorting-insight {
+    display: block;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-sorting-insights .sorting-insight:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.card-sorting-insights .sorting-number {
+    color: var(--accent);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.card-sorting-insights .sorting-insight p {
+    color: var(--secondary);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.card-sorting-insights .sorting-insight strong {
+    color: var(--text);
+    font-weight: 600;
 }
 
 .card-sorting-grid > figure {
@@ -2123,35 +2156,6 @@ figcaption {
         justify-self: center !important;
     }
 }
-   <div class="card-sorting-insights" style="min-width:0;">
-
-    <h3 class="subheading">卡片分类研究</h3>
-
-    <div class="sorting-insight">
-        <div class="sorting-number">01</div>
-        <p>
-            技术概述与现有方法对比多被归入 Technology，<br>
-            支持<strong>技术信息集中呈现</strong>。
-        </p>
-    </div>
-
-    <div class="sorting-insight">
-        <div class="sorting-number">02</div>
-        <p>
-            实验结果与案例信息呈现明显的归类倾向，<br>
-            为<strong>独立设置 Evidence 模块</strong>提供依据。
-        </p>
-    </div>
-
-    <div class="sorting-insight">
-        <div class="sorting-number">03</div>
-        <p>
-            8位参与者均将联系表单归入 Contact，<br>
-            支持<strong>保留独立联系入口</strong>。
-        </p>
-    </div>
-
-</div>
 </style>
 </head>
 
