@@ -2092,12 +2092,27 @@ figcaption {
         margin-bottom: 32px;
     }
 }
-    @media (max-width: 768px) {
+    /* Card Sorting Research Layout */
+
+.card-sorting-grid .card-sorting-insights {
+    padding-bottom: 36px !important;
+}
+
+.card-sorting-grid > figure {
+    align-self: start;
+}
+
+@media (max-width: 768px) {
     .card-sorting-grid {
         grid-template-columns: 1fr !important;
     }
 
-    .card-sorting-grid figure {
+    .card-sorting-grid .card-sorting-insights {
+        padding-bottom: 0 !important;
+        gap: 16px;
+    }
+
+    .card-sorting-grid > figure {
         justify-self: center !important;
     }
 }
