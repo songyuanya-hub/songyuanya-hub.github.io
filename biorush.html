@@ -856,7 +856,7 @@ figcaption {
 }
 
 .ia-inner {
-    min-width: 640px;
+    min-width: 760px;
 }
 
 .ia-root {
@@ -864,26 +864,28 @@ figcaption {
     margin: 0 auto 30px;
     padding: 14px;
     text-align: center;
-    border: 1px solid rgba(228,90,188,.6);
-    background: rgba(228,90,188,.08);
+    border: 1px solid #394656;
+    background: #1b2532;
     border-radius: 8px;
-    font-weight: 550;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
     position: relative;
 }
 
 .ia-root::after {
     content: "";
     position: absolute;
-    height: 30px;
+    height: 32px;
     width: 1px;
     background: #536070;
     left: 50%;
-    bottom: -30px;
+    bottom: -31px;
 }
 
 .ia-level {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0,1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 10px;
     position: relative;
 }
@@ -893,20 +895,21 @@ figcaption {
     height: 1px;
     background: #536070;
     position: absolute;
-    left: 8.33%;
-    right: 8.33%;
+    left: calc((100% - 50px) / 12);
+    right: calc((100% - 50px) / 12);
     top: 0;
 }
 
 .ia-column {
     padding-top: 22px;
     position: relative;
+    min-width: 0;
 }
 
 .ia-column::before {
     content: "";
     width: 1px;
-    height: 22px;
+    height: 23px;
     background: #536070;
     position: absolute;
     top: 0;
@@ -918,7 +921,9 @@ figcaption {
     border: 1px solid #394656;
     border-radius: 7px;
     text-align: center;
-    font-size: 11px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
     background: #1b2532;
 }
 
@@ -932,21 +937,55 @@ figcaption {
     flex-direction: column;
     gap: 10px;
     padding-top: 16px;
+    padding-left: 18px;
+    position: relative;
 }
 
 .ia-child {
-    font-size: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
     border: 1px solid #394656;
     background: #17212e;
     border-radius: 6px;
     text-align: center;
     padding: 9px 5px;
+    position: relative;
+}
+
+.ia-child::before {
+    content: "";
+    position: absolute;
+    left: -19px;
+    top: 50%;
+    width: 18px;
+    height: 1px;
+    background: #536070;
+}
+
+.ia-child::after {
+    content: "";
+    position: absolute;
+    left: -19px;
+    top: -12px;
+    bottom: -12px;
+    width: 1px;
+    background: #536070;
+}
+
+.ia-child:first-child::after {
+    top: -17px;
+}
+
+.ia-child:last-child::after {
+    bottom: 50%;
 }
 
 .ia-legend {
     margin-top: 24px;
-    font-size: 11px;
-    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--secondary);
     text-align: center;
 }
 
