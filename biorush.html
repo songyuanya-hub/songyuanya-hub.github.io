@@ -2092,10 +2092,21 @@ figcaption {
         margin-bottom: 32px;
     }
 }
-    /* Card Sorting Research Layout */
+/* Card Sorting Research Layout */
+
+.card-sorting-grid {
+    margin-top: 38px;
+    align-items: start !important;
+}
 
 .card-sorting-grid .card-sorting-insights {
-    padding-bottom: 36px !important;
+    justify-content: flex-start !important;
+    padding-bottom: 0 !important;
+    gap: 16px;
+}
+
+.card-sorting-grid .card-sorting-insights h3 {
+    margin: 0 0 8px !important;
 }
 
 .card-sorting-grid > figure {
@@ -2105,11 +2116,7 @@ figcaption {
 @media (max-width: 768px) {
     .card-sorting-grid {
         grid-template-columns: 1fr !important;
-    }
-
-    .card-sorting-grid .card-sorting-insights {
-        padding-bottom: 0 !important;
-        gap: 16px;
+        gap: 24px !important;
     }
 
     .card-sorting-grid > figure {
