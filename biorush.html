@@ -3775,7 +3775,174 @@ figcaption {
      07 CORE PRODUCT SOLUTIONS
 ================================ -->
 
+
 <section id="solutions">
+
+    <style>
+        /* 07 Core Product Solutions */
+
+        #solutions .compact-module {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 24px;
+        }
+
+        #solutions .compact-module-header {
+            margin-bottom: 28px;
+        }
+
+        #solutions .compact-module-header .eyebrow {
+            margin-bottom: 14px;
+        }
+
+        #solutions .compact-module-header h3 {
+            color: var(--text);
+            font-size: 24px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        #solutions .compact-module-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+            gap: 32px;
+            align-items: center;
+        }
+
+        #solutions .compact-module-content {
+            min-width: 0;
+        }
+
+        #solutions .compact-block {
+            margin-bottom: 26px;
+        }
+
+        #solutions .compact-block .small-label,
+        #solutions .compact-value .small-label {
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        #solutions .compact-block p,
+        #solutions .compact-value p {
+            color: var(--secondary);
+            font-size: 15px;
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        #solutions .compact-points {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #solutions .compact-points li {
+            position: relative;
+            padding-left: 17px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        #solutions .compact-points li:last-child {
+            margin-bottom: 0;
+        }
+
+        #solutions .compact-points li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 11px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        #solutions .compact-value {
+            border-top: 1px solid var(--border);
+            padding-top: 22px;
+            margin-top: 26px;
+        }
+
+        #solutions .compact-value p {
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        #solutions .compact-preview {
+            min-width: 0;
+            width: 100%;
+            margin: 0;
+            text-align: center;
+        }
+
+        #solutions .compact-preview-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            padding: 0;
+            border: none;
+        }
+
+        #solutions .compact-preview-image img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 440px;
+            object-fit: contain;
+            border-radius: 6px;
+            cursor: zoom-in;
+            margin: 0 auto;
+        }
+
+        #solutions .compact-preview figcaption {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            text-align: center;
+            margin-top: 14px;
+        }
+
+        #solutions .compact-preview .preview-hint {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        @media (max-width: 768px) {
+
+            #solutions .compact-module {
+                padding: 24px;
+            }
+
+            #solutions .compact-module-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+
+            #solutions .compact-module-header h3 {
+                font-size: 21px;
+            }
+
+            #solutions .compact-preview-image img {
+                max-height: 400px;
+            }
+
+        }
+    </style>
 
     <div class="section-heading">
 
@@ -3786,1027 +3953,270 @@ figcaption {
         <h2>核心产品方案</h2>
 
         <div class="section-en">
-            Technology, Evidence & Applications
+            Technology, Evidence &amp; Applications
         </div>
 
     </div>
 
     <p class="lead">
-        将行业研究、用户需求及产品策略落实为三个核心功能模块。
-        在团队协作设计中，
-        重点参与 Technology、Evidence 与 Applications 的规划与设计，
-        分别支持技术理解、科学可信度评估与业务应用探索。
+        基于市场研究与用户需求，在团队协作中重点参与三个核心功能模块的规划与设计，
+        支持潜在投资者及合作机构完成技术理解、可信度评估与业务适配判断。
     </p>
 
-    <!-- MODULE 01 TECHNOLOGY -->
 
-    <article class="product-module" id="technology">
+    <!-- MODULE 01 / TECHNOLOGY -->
 
-        <div class="module-header">
+    <article class="compact-module" id="technology">
+
+        <div class="compact-module-header">
 
             <div class="eyebrow">
                 Module 01 / Technology
             </div>
 
-            <h3>复杂技术的产品化表达</h3>
-
-            <div class="module-subtitle">
-                Technology Communication & Modular Information Design
-            </div>
+            <h3>技术信息模块化</h3>
 
         </div>
 
-        <div class="module-body">
+        <div class="compact-module-grid">
 
-            <div class="module-intro">
+            <div class="compact-module-content">
 
-                <div>
+                <div class="compact-block">
 
-                    <div class="decision-block">
-
-                        <div class="small-label">
-                            Product Problem
-                        </div>
-
-                        <h4>技术信息复杂，理解成本较高</h4>
-
-                        <p>
-                            数字微流控与自动化 DNA 样本处理
-                            涉及多个专业技术环节。
-                            不同专业背景的用户需要不同深度的技术信息，
-                            单一长篇介绍难以同时满足这些需求。
-                        </p>
-
+                    <div class="small-label">
+                        Product Problem
                     </div>
 
-                    <div class="decision-block">
+                    <p>
+                        专业技术复杂，不同用户的信息需求存在差异。
+                    </p>
 
-                        <div class="small-label">
-                            Product Decision
-                        </div>
+                </div>
 
-                        <h4>模块化技术内容与渐进式信息展示</h4>
+                <div class="compact-block">
 
-                        <p>
-                            将技术能力拆分为独立内容模块，
-                            通过可展开卡片及分步骤流程交互，
-                            支持用户先理解整体技术价值，
-                            再自主探索具体技术细节。
-                        </p>
-
+                    <div class="small-label">
+                        Product Solution
                     </div>
 
-                    <ul class="feature-points">
-                        <li>核心技术模块化组织</li>
-                        <li>可展开的技术信息卡片</li>
-                        <li>分步骤自动化流程展示</li>
-                        <li>技术能力与产品价值关联</li>
+                    <ul class="compact-points">
+                        <li>核心技术模块划分</li>
+                        <li>渐进式信息展示与卡片展开</li>
+                        <li>自动化处理流程可视化</li>
                     </ul>
 
                 </div>
 
-                <figure>
+                <div class="compact-value">
 
-                    <div class="figure-label">
-                        Technology 页面
-                        <span class="zoom-hint">
-                            点击放大
-                        </span>
+                    <div class="small-label">
+                        Product Value
                     </div>
-
-                    <div class="image-frame screen">
-                        <img
-                            src="biorush-technology.jpg"
-                            alt="BioRush Technology 高保真页面"
-                            data-zoom
-                            loading="lazy"
-                        >
-                    </div>
-
-                    <figcaption>
-                        Technology · 最终高保真原型
-                    </figcaption>
-
-                </figure>
-
-            </div>
-
-            <div class="module-detail">
-
-                <div class="small-label">
-                    Feature 01
-                </div>
-
-                <h4>核心技术模块与信息展开机制</h4>
-
-                <p>
-                    通过统一的技术卡片结构，
-                    将核心技术名称、简要说明及进一步阅读入口进行组织，
-                    减少初次访问时的信息负担，
-                    同时保留专业用户获取详细技术信息的能力。
-                </p>
-
-                <div class="module-gallery">
-
-                    <figure>
-
-                        <div class="image-frame">
-                            <img
-                                src="biorush-technology-cards.png"
-                                alt="核心技术模块卡片"
-                                data-zoom
-                                loading="lazy"
-                            >
-                        </div>
-
-                        <figcaption>
-                            核心技术卡片 · 默认状态
-                        </figcaption>
-
-                    </figure>
-
-                    <figure>
-
-                        <div class="image-frame">
-                            <img
-                                src="biorush-technology-expanded.png"
-                                alt="技术卡片展开交互状态"
-                                data-zoom
-                                loading="lazy"
-                            >
-                        </div>
-
-                        <figcaption>
-                            核心技术卡片 · 展开状态
-                        </figcaption>
-
-                    </figure>
-
-                </div>
-
-            </div>
-
-            <div class="module-detail">
-
-                <div class="small-label">
-                    Feature 02
-                </div>
-
-                <h4>分步骤自动化技术流程</h4>
-
-                <p>
-                    将连续的科学处理过程拆解为具有明确顺序的步骤，
-                    通过可选择的流程节点与对应说明，
-                    帮助用户理解技术处理逻辑及各环节之间的关系。
-                </p>
-
-                <figure style="margin-top:20px">
-
-                    <div class="image-frame">
-                        <img
-                            src="biorush-technology-workflow.png"
-                            alt="自动化 DNA 处理流程交互"
-                            data-zoom
-                            loading="lazy"
-                        >
-                    </div>
-
-                    <figcaption>
-                        自动化技术流程 · 原始产品设计
-                    </figcaption>
-
-                </figure>
-
-                <div class="tech-preview">
-
-                    <h4>Interactive Workflow</h4>
 
                     <p>
-                        交互机制演示 · 非原始产品界面
+                        降低技术理解门槛，支持不同专业背景的用户获取所需信息。
                     </p>
 
-                    <div class="tech-cards">
-
-                        <div class="tech-card">
-
-                            <h5>Digital Microfluidics</h5>
-
-                            <p>
-                                数字微流控技术与液滴操作。
-                            </p>
-
-                            <div class="tech-more" hidden>
-                                <p>
-                                    通过进一步展开的信息，
-                                    帮助用户理解技术能力与处理方式。
-                                </p>
-                            </div>
-
-                            <button
-                                class="expand-button"
-                                aria-expanded="false"
-                            >
-                                Read More +
-                            </button>
-
-                        </div>
-
-                        <div class="tech-card">
-
-                            <h5>Automated DNA Preparation</h5>
-
-                            <p>
-                                自动化 DNA 样本处理流程。
-                            </p>
-
-                            <div class="tech-more" hidden>
-                                <p>
-                                    通过模块化说明展示技术在
-                                    样本处理过程中的作用。
-                                </p>
-                            </div>
-
-                            <button
-                                class="expand-button"
-                                aria-expanded="false"
-                            >
-                                Read More +
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                    <div class="workflow-preview">
-
-                        <h4>Explore the Workflow</h4>
-
-                        <div class="workflow-tabs">
-
-                            <button
-                                class="workflow-tab active"
-                                data-step="0"
-                                aria-pressed="true"
-                            >
-                                01 Sample
-                            </button>
-
-                            <button
-                                class="workflow-tab"
-                                data-step="1"
-                                aria-pressed="false"
-                            >
-                                02 Processing
-                            </button>
-
-                            <button
-                                class="workflow-tab"
-                                data-step="2"
-                                aria-pressed="false"
-                            >
-                                03 Separation
-                            </button>
-
-                            <button
-                                class="workflow-tab"
-                                data-step="3"
-                                aria-pressed="false"
-                            >
-                                04 Output
-                            </button>
-
-                        </div>
-
-                        <div
-                            class="workflow-content"
-                            id="workflowContent"
-                            aria-live="polite"
-                        >
-
-                            <strong id="workflowTitle">
-                                Sample Preparation
-                            </strong>
-
-                            <p id="workflowDescription">
-                                展示样本输入与处理前准备的信息，
-                                帮助用户理解技术流程的起点。
-                            </p>
-
-                        </div>
-
-                    </div>
-
                 </div>
 
             </div>
 
-            <div class="module-value">
+            <figure class="compact-preview">
 
-                <div class="small-label">
-                    Product Value
+                <div class="compact-preview-image">
+
+                    <img
+                        src="biorush-technology.jpg"
+                        alt="BioRush Technology 高保真原型"
+                        data-zoom
+                        loading="lazy"
+                    >
+
                 </div>
 
-                <h4>降低技术理解成本</h4>
+                <figcaption>
+                    Technology · 高保真原型
+                    <span class="preview-hint">
+                        点击查看完整页面 ↗
+                    </span>
+                </figcaption>
 
-                <p>
-                    通过模块化内容、渐进式信息展开及流程可视化，
-                    支持非技术背景用户建立整体认知，
-                    同时为专业用户提供进一步探索技术细节的路径。
-                </p>
-
-            </div>
-
-            <div class="document-links">
-
-                <a
-                    href="biorush-spec-technology.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Technology 功能设计规范 ↗
-                </a>
-
-            </div>
+            </figure>
 
         </div>
 
     </article>
 
-    <!-- MODULE 02 EVIDENCE -->
 
-    <article class="product-module" id="evidence">
+    <!-- MODULE 02 / EVIDENCE -->
 
-        <div class="module-header">
+    <article class="compact-module" id="evidence">
+
+        <div class="compact-module-header">
 
             <div class="eyebrow">
                 Module 02 / Evidence
             </div>
 
-            <h3>科学证据与可信度建设</h3>
-
-            <div class="module-subtitle">
-                Scientific Evidence & Information Architecture
-            </div>
+            <h3>科学证据体系建设</h3>
 
         </div>
 
-        <div class="module-body">
+        <div class="compact-module-grid">
 
-            <div class="module-intro">
+            <div class="compact-module-content">
 
-                <div>
+                <div class="compact-block">
 
-                    <div class="decision-block">
-
-                        <div class="small-label">
-                            Product Problem
-                        </div>
-
-                        <h4>科学证据分散，技术评估成本较高</h4>
-
-                        <p>
-                            潜在投资者与专业用户需要了解
-                            技术验证程度、实验研究方法及结果。
-                            如果科学信息分散在多个页面或文档中，
-                            将增加用户的信息查找与技术评估成本。
-                        </p>
-
+                    <div class="small-label">
+                        Product Problem
                     </div>
 
-                    <div class="decision-block">
+                    <p>
+                        科学研究与实验数据分散，技术可信度评估成本较高。
+                    </p>
 
-                        <div class="small-label">
-                            Product Decision
-                        </div>
+                </div>
 
-                        <h4>建立独立的科学证据体系</h4>
+                <div class="compact-block">
 
-                        <p>
-                            将 Evidence 设置为一级导航，
-                            通过研究概览、实验结果、学术论文
-                            及试点合作信息形成分层结构，
-                            支持不同用户按照自身需求获取信息。
-                        </p>
-
+                    <div class="small-label">
+                        Product Solution
                     </div>
 
-                    <ul class="feature-points">
+                    <ul class="compact-points">
                         <li>独立科学证据入口</li>
-                        <li>实验结果与数据结构化</li>
-                        <li>原始研究与论文资源</li>
-                        <li>试点合作及进一步验证信息</li>
+                        <li>实验结果与关键指标结构化</li>
+                        <li>学术资源与潜在试点合作入口</li>
                     </ul>
 
                 </div>
 
-                <figure>
+                <div class="compact-value">
 
-                    <div class="figure-label">
-                        Evidence 页面
-                        <span class="zoom-hint">
-                            点击放大
-                        </span>
+                    <div class="small-label">
+                        Product Value
                     </div>
 
-                    <div class="image-frame screen">
-                        <img
-                            src="biorush-evidence.jpg"
-                            alt="BioRush Evidence 高保真页面"
-                            data-zoom
-                            loading="lazy"
-                        >
-                    </div>
-
-                    <figcaption>
-                        Evidence · 科学证据概览
-                    </figcaption>
-
-                </figure>
-
-            </div>
-
-            <div class="module-detail">
-
-                <div class="small-label">
-                    Feature 01
-                </div>
-
-                <h4>科学证据的信息分层</h4>
-
-                <div class="grid-3" style="margin-top:18px">
-
-                    <div class="card">
-
-                        <div class="card-number">01</div>
-
-                        <h4>Evidence Overview</h4>
-
-                        <p>
-                            介绍研究背景、核心发现及技术验证概览，
-                            帮助用户快速理解科学证据的整体结构。
-                        </p>
-
-                    </div>
-
-                    <div class="card">
-
-                        <div class="card-number">02</div>
-
-                        <h4>Experimental Results</h4>
-
-                        <p>
-                            组织研究方法、实验数据与技术验证信息，
-                            支持用户进一步了解研究结果。
-                        </p>
-
-                    </div>
-
-                    <div class="card">
-
-                        <div class="card-number">03</div>
-
-                        <h4>Publications</h4>
-
-                        <p>
-                            提供原始学术研究及论文信息入口，
-                            支持专业用户进一步查阅科学资料。
-                        </p>
-
-                    </div>
+                    <p>
+                        支持投资者与专业机构进行技术可信度评估。
+                    </p>
 
                 </div>
 
             </div>
 
-            <div class="module-detail">
+            <figure class="compact-preview">
 
-                <div class="small-label">
-                    Feature 02
-                </div>
+                <div class="compact-preview-image">
 
-                <h4>实验数据与科学研究结构化</h4>
-
-                <p>
-                    将专业研究中的实验背景、研究方法、
-                    核心数据与验证结果按照不同信息层级组织，
-                    通过关键指标、研究说明及数据表格，
-                    提升复杂科学信息的可读性与可查找性。
-                </p>
-
-                <figure style="margin-top:20px">
-
-                    <div class="image-frame">
-                        <img
-                            src="biorush-experimental-results.jpg"
-                            alt="Experimental Results 实验结果页面"
-                            data-zoom
-                            loading="lazy"
-                        >
-                    </div>
-
-                    <figcaption>
-                        Experimental Results · 实验数据与科学验证信息
-                    </figcaption>
-
-                </figure>
-
-                <div class="module-gallery">
-
-                    <figure>
-
-                        <div class="image-frame">
-                            <img
-                                src="biorush-evidence-metrics.png"
-                                alt="实验研究关键指标展示"
-                                data-zoom
-                                loading="lazy"
-                            >
-                        </div>
-
-                        <figcaption>
-                            核心实验指标的信息提炼
-                        </figcaption>
-
-                    </figure>
-
-                    <figure>
-
-                        <div class="image-frame">
-                            <img
-                                src="biorush-evidence-data.png"
-                                alt="实验研究数据结构化展示"
-                                data-zoom
-                                loading="lazy"
-                            >
-                        </div>
-
-                        <figcaption>
-                            实验结果与数据表格
-                        </figcaption>
-
-                    </figure>
+                    <img
+                        src="biorush-evidence.jpg"
+                        alt="BioRush Evidence 高保真原型"
+                        data-zoom
+                        loading="lazy"
+                    >
 
                 </div>
 
-                <p class="muted" style="margin-top:15px">
-                    页面中的实验指标属于 BioRush 技术研究信息，
-                    不代表本数字化产品项目产生的运营成果。
-                </p>
+                <figcaption>
+                    Evidence · 高保真原型
+                    <span class="preview-hint">
+                        点击查看完整页面 ↗
+                    </span>
+                </figcaption>
 
-            </div>
-
-            <div class="module-detail">
-
-                <div class="small-label">
-                    Feature 03
-                </div>
-
-                <h4>学术资源与潜在试点合作</h4>
-
-                <p>
-                    通过 Publications 与 Pilot Programs 子页面，
-                    为学术研究查阅及潜在试点合作建立独立信息入口，
-                    支持科学证据体系的后续内容扩展。
-                </p>
-
-                <div class="module-gallery">
-
-                    <figure>
-
-                        <div class="image-frame screen">
-                            <img
-                                src="biorush-publications.jpg"
-                                alt="Publications 学术论文页面"
-                                data-zoom
-                                loading="lazy"
-                            >
-                        </div>
-
-                        <figcaption>
-                            Publications · 学术研究资源
-                        </figcaption>
-
-                    </figure>
-
-                    <figure>
-
-                        <div class="image-frame screen">
-                            <img
-                                src="biorush-pilot-programs.jpg"
-                                alt="Pilot Programs 试点合作页面"
-                                data-zoom
-                                loading="lazy"
-                            >
-                        </div>
-
-                        <figcaption>
-                            Pilot Programs · 潜在合作信息
-                        </figcaption>
-
-                    </figure>
-
-                </div>
-
-            </div>
-
-            <div class="module-value">
-
-                <div class="small-label">
-                    Product Value
-                </div>
-
-                <h4>降低科学信息查找与技术评估成本</h4>
-
-                <p>
-                    建立从研究概览到实验结果及原始学术资料的
-                    分层信息体系，
-                    支持用户自主理解科学证据，
-                    为技术可信度判断及潜在合作决策提供信息支持。
-                </p>
-
-            </div>
-
-            <div class="document-links">
-
-                <a
-                    href="biorush-spec-evidence.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Evidence 设计规范 ↗
-                </a>
-
-                <a
-                    href="biorush-spec-results.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Experimental Results ↗
-                </a>
-
-                <a
-                    href="biorush-spec-publication.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Publications ↗
-                </a>
-
-                <a
-                    href="biorush-spec-pilot.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Pilot Programs ↗
-                </a>
-
-            </div>
+            </figure>
 
         </div>
 
     </article>
 
-    <!-- MODULE 03 APPLICATIONS -->
 
-    <article class="product-module" id="applications">
+    <!-- MODULE 03 / APPLICATIONS -->
 
-        <div class="module-header">
+    <article class="compact-module" id="applications">
+
+        <div class="compact-module-header">
 
             <div class="eyebrow">
                 Module 03 / Applications
             </div>
 
-            <h3>业务场景与技术应用价值</h3>
-
-            <div class="module-subtitle">
-                Business Applications & Workflow Analysis
-            </div>
+            <h3>业务场景与流程规划</h3>
 
         </div>
 
-        <div class="module-body">
+        <div class="compact-module-grid">
 
-            <div class="module-intro">
+            <div class="compact-module-content">
 
-                <div>
+                <div class="compact-block">
 
-                    <div class="decision-block">
-
-                        <div class="small-label">
-                            Product Problem
-                        </div>
-
-                        <h4>技术能力与实际业务场景之间缺乏关联</h4>
-
-                        <p>
-                            潜在客户及合作机构不仅需要了解技术如何运行，
-                            还需要判断技术能否融入现有业务流程，
-                            以及能够在哪些环节创造实际价值。
-                        </p>
-
+                    <div class="small-label">
+                        Product Problem
                     </div>
 
-                    <div class="decision-block">
+                    <p>
+                        技术能力与实际业务需求之间缺少清晰关联。
+                    </p>
 
-                        <div class="small-label">
-                            Product Decision
-                        </div>
+                </div>
 
-                        <h4>以业务流程与应用场景组织技术价值</h4>
+                <div class="compact-block">
 
-                        <p>
-                            通过传统与自动化工作流程的对比，
-                            明确技术介入环节与潜在业务价值，
-                            并结合实际行业需求组织应用信息，
-                            支持用户进行初步业务适配判断。
-                        </p>
-
+                    <div class="small-label">
+                        Product Solution
                     </div>
 
-                    <ul class="feature-points">
-                        <li>行业应用场景规划</li>
-                        <li>传统业务流程梳理</li>
-                        <li>自动化技术介入环节</li>
-                        <li>业务效率与应用价值表达</li>
+                    <ul class="compact-points">
+                        <li>行业应用场景与案例结构规划</li>
+                        <li>传统与自动化业务流程对比</li>
+                        <li>技术介入环节与业务价值呈现</li>
                     </ul>
 
                 </div>
 
-                <figure>
+                <div class="compact-value">
 
-                    <div class="figure-label">
-                        Applications 页面
-                        <span class="zoom-hint">
-                            点击放大
-                        </span>
+                    <div class="small-label">
+                        Product Value
                     </div>
 
-                    <div class="image-frame screen">
-                        <img
-                            src="biorush-applications.jpg"
-                            alt="BioRush Applications 高保真页面"
-                            data-zoom
-                            loading="lazy"
-                        >
-                    </div>
-
-                    <figcaption>
-                        Applications · 业务应用场景
-                    </figcaption>
-
-                </figure>
-
-            </div>
-
-            <div class="module-detail">
-
-                <div class="small-label">
-                    Feature 01
-                </div>
-
-                <h4>行业应用场景与案例信息结构</h4>
-
-                <p>
-                    将技术应用信息按照业务场景进行组织，
-                    帮助潜在用户理解技术能力与实际需求之间的关联。
-                    同时采用可扩展的案例信息结构，
-                    为后续真实应用案例及验证信息提供展示空间。
-                </p>
-
-                <figure style="margin-top:20px">
-
-                    <div class="image-frame">
-                        <img
-                            src="biorush-application-scenarios.png"
-                            alt="BioRush 技术应用场景与案例模块"
-                            data-zoom
-                            loading="lazy"
-                        >
-                    </div>
-
-                    <figcaption>
-                        应用场景与案例内容模块
-                    </figcaption>
-
-                </figure>
-
-            </div>
-
-            <div class="module-detail">
-
-                <div class="small-label">
-                    Feature 02
-                </div>
-
-                <h4>传统与自动化业务流程对比</h4>
-
-                <p>
-                    通过流程对比明确传统人工处理环节
-                    与自动化技术介入位置，
-                    将抽象技术能力转化为具有业务语境的产品信息，
-                    帮助用户理解潜在流程优化价值。
-                </p>
-
-                <figure style="margin-top:20px">
-
-                    <div class="image-frame">
-                        <img
-                            src="biorush-application-workflow.png"
-                            alt="传统与自动化法医 DNA 工作流程对比"
-                            data-zoom
-                            loading="lazy"
-                        >
-                    </div>
-
-                    <figcaption>
-                        原始产品设计 · 业务流程对比
-                    </figcaption>
-
-                </figure>
-
-                <div class="comparison">
-
-                    <h4>
-                        Forensic Workflow Comparison
-                    </h4>
-
-                    <div class="comparison-columns">
-
-                        <div class="comparison-column">
-
-                            <div class="comparison-title">
-                                Traditional Workflow
-                            </div>
-
-                            <div class="flow-node">
-                                Sample Preparation
-                            </div>
-
-                            <div class="flow-arrow">↓</div>
-
-                            <div class="flow-node bottleneck">
-                                Manual Sample Processing
-                            </div>
-
-                            <div class="flow-arrow">↓</div>
-
-                            <div class="flow-node">
-                                DNA Separation
-                            </div>
-
-                            <div class="flow-arrow">↓</div>
-
-                            <div class="flow-node">
-                                Downstream Analysis
-                            </div>
-
-                        </div>
-
-                        <div class="comparison-column">
-
-                            <div class="comparison-title">
-                                Automated Workflow
-                            </div>
-
-                            <div class="flow-node">
-                                Sample Preparation
-                            </div>
-
-                            <div class="flow-arrow">↓</div>
-
-                            <div class="flow-node highlight">
-                                Automated Sample Processing
-                            </div>
-
-                            <div class="flow-arrow">↓</div>
-
-                            <div class="flow-node">
-                                Downstream Analysis
-                            </div>
-
-                            <div class="flow-note">
-                                Potential Reduction in Manual Processing
-                            </div>
-
-                        </div>
-
-                    </div>
+                    <p>
+                        帮助潜在客户判断技术适用范围及流程优化价值。
+                    </p>
 
                 </div>
 
-                <p class="muted" style="margin-top:12px">
-                    上图为产品信息表达逻辑的简化示意，
-                    不作为完整实验操作流程或实际技术性能验证。
-                </p>
-
             </div>
 
-            <div class="module-value">
+            <figure class="compact-preview">
 
-                <div class="small-label">
-                    Product Value
+                <div class="compact-preview-image">
+
+                    <img
+                        src="biorush-applications.jpg"
+                        alt="BioRush Applications 高保真原型"
+                        data-zoom
+                        loading="lazy"
+                    >
+
                 </div>
 
-                <h4>将技术能力转化为可理解的业务价值</h4>
+                <figcaption>
+                    Applications · 高保真原型
+                    <span class="preview-hint">
+                        点击查看完整页面 ↗
+                    </span>
+                </figcaption>
 
-                <p>
-                    通过业务场景、流程对比及技术介入环节的表达，
-                    帮助潜在客户与合作伙伴理解技术适用范围，
-                    为进一步业务沟通及技术评估提供信息支持。
-                </p>
-
-            </div>
-
-            <div class="document-links">
-
-                <a
-                    href="biorush-spec-applications.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Applications 功能设计规范 ↗
-                </a>
-
-            </div>
+            </figure>
 
         </div>
 
     </article>
-
-    <h3 class="subheading">完整产品方案</h3>
-
-    <p class="lead">
-        三大核心模块与首页、企业信息及业务联系入口
-        共同构成完整的团队产品方案。
-    </p>
-
-    <div class="grid-3">
-
-        <figure>
-
-            <div class="image-frame screen">
-                <img
-                    src="biorush-home.jpg"
-                    alt="BioRush Homepage"
-                    data-zoom
-                    loading="lazy"
-                >
-            </div>
-
-            <figcaption>
-                Homepage · 产品价值主张
-            </figcaption>
-
-        </figure>
-
-        <figure>
-
-            <div class="image-frame screen">
-                <img
-                    src="biorush-about.jpg"
-                    alt="BioRush About"
-                    data-zoom
-                    loading="lazy"
-                >
-            </div>
-
-            <figcaption>
-                About · 企业与组织信息
-            </figcaption>
-
-        </figure>
-
-        <figure>
-
-            <div class="image-frame screen">
-                <img
-                    src="biorush-contact.jpg"
-                    alt="BioRush Contact"
-                    data-zoom
-                    loading="lazy"
-                >
-            </div>
-
-            <figcaption>
-                Contact · 业务联系入口
-            </figcaption>
-
-        </figure>
-
-    </div>
-
-    <div class="hero-actions">
-
-        <a
-            href="https://www.figma.com/proto/tuwSDeiyWfKcPLuEmc7ZXA/BioRush?node-id=0-1"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn"
-        >
-            查看完整 Figma 原型 ↗
-        </a>
-
-    </div>
 
 </section>
 
