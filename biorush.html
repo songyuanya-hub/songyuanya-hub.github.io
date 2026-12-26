@@ -3777,92 +3777,87 @@ figcaption {
 
 
 
+
 <section id="solutions">
 
     <style>
-        /* ========================================
-           07 Core Product Solutions
-        ======================================== */
+        /* 07 Core Product Solutions */
 
-        #solutions .core-module {
-            background: #111823;
-            border: 1px solid #26303d;
-            border-radius: 20px;
-            padding: 36px;
-            margin-top: 28px;
+        #solutions .compact-module {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            margin-top: 24px;
         }
 
-        #solutions .core-module-heading {
-            margin-bottom: 30px;
+        #solutions .compact-module-header {
+            margin-bottom: 28px;
         }
 
-        #solutions .core-module-label {
-            color: #e45abc;
-            font-size: 12px;
+        #solutions .compact-module-header .eyebrow {
+            margin-bottom: 14px;
+        }
+
+        #solutions .compact-module-header h3 {
+            color: var(--text);
+            font-size: 24px;
             font-weight: 600;
-            letter-spacing: 2.4px;
-            line-height: 1.6;
-            text-transform: uppercase;
-            margin-bottom: 16px;
-        }
-
-        #solutions .core-module-heading h3 {
-            color: #f1f3f6;
-            font-size: 26px;
-            font-weight: 600;
-            line-height: 1.5;
+            line-height: 1.4;
             margin: 0;
         }
 
-        #solutions .core-module-grid {
+        #solutions .compact-module-grid {
             display: grid;
-            grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-            gap: 36px;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 32px;
             align-items: center;
         }
 
-        #solutions .core-module-content {
+        #solutions .compact-module-content {
             min-width: 0;
         }
 
-        #solutions .core-content-block {
+        #solutions .compact-block {
             margin-bottom: 24px;
         }
 
-        #solutions .core-content-label {
-            color: #e45abc;
+        #solutions .compact-label {
+            color: var(--accent);
             font-size: 11px;
             font-weight: 600;
             letter-spacing: 2px;
             line-height: 1.6;
             text-transform: uppercase;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
-        #solutions .core-content-block p {
-            color: #b2bac7;
+        #solutions .compact-block p {
+            color: var(--secondary);
             font-size: 15px;
-            font-weight: 400;
             line-height: 1.85;
             margin: 0;
         }
 
-        #solutions .core-solution-list {
+        #solutions .compact-list {
             list-style: none;
             padding: 0;
             margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
-        #solutions .core-solution-list li {
+        #solutions .compact-list li {
             position: relative;
-            padding-left: 18px;
-            margin: 0 0 10px;
-            color: #b2bac7;
+            color: var(--secondary);
             font-size: 15px;
             line-height: 1.8;
+            padding-left: 17px;
+            margin: 0;
         }
 
-        #solutions .core-solution-list li::before {
+        #solutions .compact-list li::before {
             content: "";
             position: absolute;
             left: 0;
@@ -3870,147 +3865,93 @@ figcaption {
             width: 4px;
             height: 4px;
             border-radius: 50%;
-            background: #e45abc;
+            background: var(--accent);
         }
 
-        #solutions .core-solution-list li:last-child {
-            margin-bottom: 0;
-        }
-
-        #solutions .core-product-value {
-            border-top: 1px solid #26303d;
-            padding-top: 22px;
+        #solutions .compact-value {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
             margin-top: 24px;
         }
 
-        #solutions .core-product-value p {
-            color: #f1f3f6;
+        #solutions .compact-value p {
+            color: var(--text);
             font-size: 15px;
             font-weight: 600;
             line-height: 1.85;
             margin: 0;
         }
 
-        /* Image Preview */
-
-        #solutions .core-module-figure {
+        #solutions .compact-preview {
             width: 100%;
             min-width: 0;
             margin: 0;
+            padding: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
         }
 
-        #solutions .core-image-preview {
-            display: block;
-            position: relative;
+        #solutions .compact-preview-image {
             width: 100%;
             aspect-ratio: 16 / 10;
             overflow: hidden;
-            border: 1px solid #26303d;
-            border-radius: 12px;
+            border-radius: 10px;
             background: #ffffff;
+            border: 1px solid var(--border);
             cursor: zoom-in;
-            text-decoration: none;
         }
 
-        #solutions .core-image-preview img {
+        #solutions .compact-preview-image img {
             display: block;
-            width: 100%;
-            height: 100%;
-            max-width: none;
-            max-height: none;
-            object-fit: cover;
-            object-position: center top;
-            border: none;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: cover !important;
+            object-position: center top !important;
             border-radius: 0;
-            margin: 0;
-            transition: transform 0.25s ease;
+            cursor: zoom-in;
         }
 
-        #solutions .core-image-preview:hover img {
-            transform: scale(1.025);
-            transform-origin: center top;
-        }
-
-        #solutions .core-module-figure figcaption {
-            color: #818c9d;
+        #solutions .compact-preview figcaption {
+            color: var(--muted);
             font-size: 12px;
             line-height: 1.7;
             text-align: center;
             margin-top: 12px;
         }
 
-        #solutions .core-image-link {
+        #solutions .preview-hint {
             display: block;
-            width: fit-content;
-            margin: 5px auto 0;
-            color: #818c9d;
-            font-size: 12px;
-            line-height: 1.7;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        #solutions .core-image-link:hover {
-            color: #f1f3f6;
-        }
-
-        #solutions .core-image-preview:focus-visible,
-        #solutions .core-image-link:focus-visible {
-            outline: 2px solid #e45abc;
-            outline-offset: 4px;
-        }
-
-        /* Responsive Layout */
-
-        @media (max-width: 1000px) {
-            #solutions .core-module {
-                padding: 28px;
-            }
-
-            #solutions .core-module-grid {
-                gap: 28px;
-                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            }
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px;
         }
 
         @media (max-width: 768px) {
-            #solutions .core-module {
+
+            #solutions .compact-module {
                 padding: 24px;
-                margin-top: 20px;
-                border-radius: 16px;
             }
 
-            #solutions .core-module-heading {
+            #solutions .compact-module-header {
                 margin-bottom: 24px;
             }
 
-            #solutions .core-module-heading h3 {
-                font-size: 22px;
+            #solutions .compact-module-header h3 {
+                font-size: 21px;
             }
 
-            #solutions .core-module-grid {
-                grid-template-columns: minmax(0, 1fr);
+            #solutions .compact-module-grid {
+                grid-template-columns: 1fr;
                 gap: 28px;
             }
 
-            #solutions .core-module-label {
-                font-size: 11px;
-                letter-spacing: 1.8px;
+            #solutions .compact-preview {
+                width: 100%;
             }
 
-            #solutions .core-image-preview {
-                border-radius: 10px;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            #solutions .core-image-preview img {
-                transition: none;
-            }
-
-            #solutions .core-image-preview:hover img {
-                transform: none;
-            }
         }
     </style>
 
@@ -4032,106 +3973,102 @@ figcaption {
     </div>
 
     <p class="lead">
-        基于市场研究与用户需求，重点参与 Technology、Evidence 和 Applications
-        三大核心模块的产品规划与设计，解决潜在投资者及合作机构在技术理解、
-        可信度评估与业务适配判断中的信息障碍。
+        基于市场研究与用户需求，独立负责 Technology、Evidence 和 Applications 三大核心模块的产品规划与设计，围绕技术理解、可信度评估及业务适配三类决策需求，构建从技术认知到商业价值评估的产品路径。
     </p>
 
 
-    <!-- ========================================
+    <!-- =====================================
          MODULE 01 / TECHNOLOGY
-    ========================================= -->
+    ====================================== -->
 
-    <article class="core-module">
+    <article class="compact-module">
 
-        <div class="core-module-heading">
+        <div class="compact-module-header">
 
-            <div class="core-module-label">
+            <div class="eyebrow">
                 Module 01 / Technology
             </div>
 
-            <h3>复杂技术信息的产品化表达</h3>
+            <h3>技术信息架构与功能规划</h3>
 
         </div>
 
-        <div class="core-module-grid">
+        <div class="compact-module-grid">
 
-            <div class="core-module-content">
+            <div class="compact-module-content">
 
-                <div class="core-content-block">
+                <div class="compact-block">
 
-                    <div class="core-content-label">
+                    <div class="compact-label">
                         Product Problem
                     </div>
 
                     <p>
-                        技术信息专业性强，投资者与专业用户难以快速获取所需信息。
+                        专业技术信息复杂，不同用户难以快速定位与自身决策相关的信息。
                     </p>
 
                 </div>
 
-                <div class="core-content-block">
+                <div class="compact-block">
 
-                    <div class="core-content-label">
+                    <div class="compact-label">
                         Product Solution
                     </div>
 
-                    <ul class="core-solution-list">
+                    <ul class="compact-list">
 
-                        <li>核心技术模块化拆分</li>
+                        <li>
+                            按技术能力划分核心功能模块
+                        </li>
 
-                        <li>可展开卡片与分层信息展示</li>
+                        <li>
+                            基于用户需求设计分层信息与卡片展开机制
+                        </li>
 
-                        <li>自动化处理流程可视化</li>
+                        <li>
+                            可视化自动化 DNA 处理流程
+                        </li>
 
                     </ul>
 
                 </div>
 
-                <div class="core-product-value">
+                <div class="compact-value">
 
-                    <div class="core-content-label">
+                    <div class="compact-label">
                         Product Value
                     </div>
 
                     <p>
-                        降低技术理解成本，支持不同用户快速获取关键信息。
+                        降低技术理解门槛，帮助用户快速识别核心技术能力及差异化优势。
                     </p>
 
                 </div>
 
             </div>
 
-            <figure class="core-module-figure">
+            <figure class="compact-preview">
 
-                <a
-                    href="./biorush-technology.jpg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="core-image-preview"
-                    aria-label="查看 Technology 完整高保真原型"
-                >
+                <div class="compact-preview-image">
 
                     <img
-                        src="./biorush-technology.jpg"
-                        alt="BioRush Technology 技术模块高保真原型"
+                        src="biorush-technology.jpg"
+                        alt="BioRush Technology 高保真原型"
+                        data-zoom
                         loading="lazy"
                     >
 
-                </a>
+                </div>
 
                 <figcaption>
-                    Technology · 高保真原型
-                </figcaption>
 
-                <a
-                    href="./biorush-technology.jpg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="core-image-link"
-                >
-                    点击查看完整页面 ↗
-                </a>
+                    Technology · 高保真原型
+
+                    <span class="preview-hint">
+                        点击查看完整页面 ↗
+                    </span>
+
+                </figcaption>
 
             </figure>
 
@@ -4140,100 +4077,98 @@ figcaption {
     </article>
 
 
-    <!-- ========================================
+    <!-- =====================================
          MODULE 02 / EVIDENCE
-    ========================================= -->
+    ====================================== -->
 
-    <article class="core-module">
+    <article class="compact-module">
 
-        <div class="core-module-heading">
+        <div class="compact-module-header">
 
-            <div class="core-module-label">
+            <div class="eyebrow">
                 Module 02 / Evidence
             </div>
 
-            <h3>科学证据与技术可信度建设</h3>
+            <h3>科学证据体系与信任机制</h3>
 
         </div>
 
-        <div class="core-module-grid">
+        <div class="compact-module-grid">
 
-            <div class="core-module-content">
+            <div class="compact-module-content">
 
-                <div class="core-content-block">
+                <div class="compact-block">
 
-                    <div class="core-content-label">
+                    <div class="compact-label">
                         Product Problem
                     </div>
 
                     <p>
-                        研究成果与实验数据分散，潜在投资者及合作机构缺乏系统的技术评估依据。
+                        研究成果与实验数据分散，投资者及合作机构缺乏系统的技术验证依据。
                     </p>
 
                 </div>
 
-                <div class="core-content-block">
+                <div class="compact-block">
 
-                    <div class="core-content-label">
+                    <div class="compact-label">
                         Product Solution
                     </div>
 
-                    <ul class="core-solution-list">
+                    <ul class="compact-list">
 
-                        <li>独立科学证据模块与分层导航</li>
+                        <li>
+                            规划独立证据模块，划分学术论文、实验结果与试点合作入口
+                        </li>
 
-                        <li>核心实验指标与研究数据结构化</li>
+                        <li>
+                            提炼关键实验指标，建立结构化数据展示机制
+                        </li>
 
-                        <li>学术论文与潜在试点合作入口</li>
+                        <li>
+                            建立研究成果查阅与潜在合作路径
+                        </li>
 
                     </ul>
 
                 </div>
 
-                <div class="core-product-value">
+                <div class="compact-value">
 
-                    <div class="core-content-label">
+                    <div class="compact-label">
                         Product Value
                     </div>
 
                     <p>
-                        降低科学信息查找与技术评估成本，为潜在合作决策提供依据。
+                        降低技术验证与评估成本，为投资及机构合作决策提供科学依据。
                     </p>
 
                 </div>
 
             </div>
 
-            <figure class="core-module-figure">
+            <figure class="compact-preview">
 
-                <a
-                    href="./biorush-evidence.jpg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="core-image-preview"
-                    aria-label="查看 Evidence 完整高保真原型"
-                >
+                <div class="compact-preview-image">
 
                     <img
-                        src="./biorush-evidence.jpg"
-                        alt="BioRush Evidence 科学证据模块高保真原型"
+                        src="biorush-evidence.jpg"
+                        alt="BioRush Evidence 高保真原型"
+                        data-zoom
                         loading="lazy"
                     >
 
-                </a>
+                </div>
 
                 <figcaption>
-                    Evidence · 高保真原型
-                </figcaption>
 
-                <a
-                    href="./biorush-evidence.jpg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="core-image-link"
-                >
-                    点击查看完整页面 ↗
-                </a>
+                    Evidence · 高保真原型
+
+                    <span class="preview-hint">
+                        点击查看完整页面 ↗
+                    </span>
+
+                </figcaption>
 
             </figure>
 
@@ -4242,101 +4177,98 @@ figcaption {
     </article>
 
 
-    <!-- ========================================
+    <!-- =====================================
          MODULE 03 / APPLICATIONS
-    ========================================= -->
+    ====================================== -->
 
-    <article class="core-module">
+    <article class="compact-module">
 
-        <div class="core-module-heading">
+        <div class="compact-module-header">
 
-            <div class="core-module-label">
+            <div class="eyebrow">
                 Module 03 / Applications
             </div>
 
-            <h3>业务场景与技术应用价值</h3>
+            <h3>业务场景与商业价值评估</h3>
 
         </div>
 
-        <div class="core-module-grid">
+        <div class="compact-module-grid">
 
-            <div class="core-module-content">
+            <div class="compact-module-content">
 
-                <div class="core-content-block">
+                <div class="compact-block">
 
-                    <div class="core-content-label">
+                    <div class="compact-label">
                         Product Problem
                     </div>
 
                     <p>
-                        潜在客户难以判断自动化技术如何融入现有法医工作流程，
-                        以及能够创造哪些业务价值。
+                        潜在客户难以判断技术与现有业务流程的适配性及引入价值。
                     </p>
 
                 </div>
 
-                <div class="core-content-block">
+                <div class="compact-block">
 
-                    <div class="core-content-label">
+                    <div class="compact-label">
                         Product Solution
                     </div>
 
-                    <ul class="core-solution-list">
+                    <ul class="compact-list">
 
-                        <li>行业应用场景与案例结构规划</li>
+                        <li>
+                            梳理目标应用场景，规划行业案例展示结构
+                        </li>
 
-                        <li>传统与自动化业务流程对比</li>
+                        <li>
+                            对比传统与自动化 DNA 处理流程
+                        </li>
 
-                        <li>技术介入环节与潜在效率收益展示</li>
+                        <li>
+                            明确技术介入环节及潜在效率收益
+                        </li>
 
                     </ul>
 
                 </div>
 
-                <div class="core-product-value">
+                <div class="compact-value">
 
-                    <div class="core-content-label">
+                    <div class="compact-label">
                         Product Value
                     </div>
 
                     <p>
-                        帮助潜在客户判断技术适用性及业务流程优化价值。
+                        支持潜在客户评估技术适用性、流程优化空间及商业应用价值。
                     </p>
 
                 </div>
 
             </div>
 
-            <figure class="core-module-figure">
+            <figure class="compact-preview">
 
-                <a
-                    href="./biorush-applications.jpg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="core-image-preview"
-                    aria-label="查看 Applications 完整高保真原型"
-                >
+                <div class="compact-preview-image">
 
                     <img
-                        src="./biorush-applications.jpg"
-                        alt="BioRush Applications 业务应用模块高保真原型"
+                        src="biorush-applications.jpg"
+                        alt="BioRush Applications 高保真原型"
+                        data-zoom
                         loading="lazy"
                     >
 
-                </a>
+                </div>
 
                 <figcaption>
-                    Applications · 高保真原型
-                </figcaption>
 
-                <a
-                    href="./biorush-applications.jpg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="core-image-link"
-                >
-                    点击查看完整页面 ↗
-                </a>
+                    Applications · 高保真原型
+
+                    <span class="preview-hint">
+                        点击查看完整页面 ↗
+                    </span>
+
+                </figcaption>
 
             </figure>
 
