@@ -2120,7 +2120,18 @@ figcaption {
 .card-sorting-insights .sorting-insight {
     display: block;
     padding: 30px 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: none;
+    position: relative;
+}
+
+.card-sorting-insights .sorting-insight:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 75%;
+    height: 1px;
+    background: var(--border);
 }
 .card-sorting-insights .sorting-insight:first-of-type {
     padding-top: 0;
