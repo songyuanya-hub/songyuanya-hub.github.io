@@ -4531,15 +4531,36 @@ figcaption {
         }
 
         #validation .iteration-image-frame img {
-            display: block;
-            width: auto;
-            height: auto;
-            max-width: 100%;
-            max-height: 320px;
-            object-fit: contain;
-            border-radius: 6px;
-            cursor: zoom-in;
-        }
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 6px;
+    cursor: zoom-in;
+}
+
+/* Technology 图片 */
+#validation .iteration-image-frame img[src*="iteration-technology"] {
+    width: 620px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Evidence 图片 */
+#validation .iteration-image-frame img[src*="iteration-evidence"] {
+    width: 760px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Applications 图片 */
+#validation .iteration-image-frame img[src*="iteration-applications"] {
+    width: 560px;
+    max-width: 100%;
+    height: auto;
+}
 
         #validation .iteration-figure figcaption {
             color: #818c9d;
