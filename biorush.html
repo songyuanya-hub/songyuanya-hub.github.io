@@ -4328,6 +4328,7 @@ figcaption {
 ================================ -->
 
 
+
 <section id="validation">
 
     <style>
@@ -4335,200 +4336,201 @@ figcaption {
            08 Product Validation & Iteration
         ======================================== */
 
-        #validation .validation-intro {
-            color: #b2bac7;
-            font-size: 16px;
-            line-height: 1.9;
-            margin-bottom: 28px;
-        }
-
-        /* 核心验证任务 */
-
-        #validation .validation-task-panel {
+        #validation .validation-panel {
             background: #111823;
             border: 1px solid #26303d;
-            border-radius: 16px;
-            padding: 32px;
-            margin-top: 24px;
+            border-radius: 18px;
+            padding: 36px;
+            margin-top: 28px;
         }
 
         #validation .validation-label {
             color: #e45abc;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
-            letter-spacing: 2px;
+            letter-spacing: 2.4px;
             line-height: 1.6;
             text-transform: uppercase;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
-        #validation .validation-task-panel h3 {
+        #validation .validation-panel h3 {
             color: #f1f3f6;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 600;
             line-height: 1.5;
-            margin: 0 0 24px;
+            margin: 0;
         }
+
+        /* Core Validation Tasks */
 
         #validation .validation-task-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 16px;
+            margin-top: 26px;
         }
 
         #validation .validation-task {
-            background: #0d131c;
+            background: #0f141c;
             border: 1px solid #26303d;
             border-radius: 10px;
-            padding: 20px;
+            padding: 22px;
             min-width: 0;
         }
 
         #validation .validation-task-number {
             color: #e45abc;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
-            line-height: 1.5;
+            line-height: 1.6;
             margin-bottom: 12px;
         }
 
         #validation .validation-task h4 {
             color: #f1f3f6;
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 600;
             line-height: 1.5;
-            margin: 0 0 8px;
+            margin: 0 0 10px;
         }
 
         #validation .validation-task p {
-            color: #a5aebb;
-            font-size: 13px;
+            color: #a3adba;
+            font-size: 14px;
+            font-weight: 400;
             line-height: 1.8;
             margin: 0;
         }
 
-        /* 关键问题与迭代决策 */
+        /* Iteration Section Heading */
 
         #validation .validation-subheading {
             color: #f1f3f6;
-            font-size: 22px;
+            font-size: 24px;
             font-weight: 600;
             line-height: 1.5;
-            margin: 40px 0 24px;
+            margin: 44px 0 24px;
         }
 
-        #validation .validation-iteration {
+        /* Iteration Cards */
+
+        #validation .iteration-card {
             background: #111823;
             border: 1px solid #26303d;
-            border-radius: 16px;
-            padding: 32px;
-            margin-bottom: 24px;
+            border-radius: 18px;
+            padding: 36px;
+            margin-top: 24px;
         }
 
-        #validation .validation-iteration-header {
-            margin-bottom: 24px;
+        #validation .iteration-heading {
+            padding-bottom: 24px;
+            border-bottom: 1px solid #26303d;
         }
 
-        #validation .validation-iteration-header h3 {
+        #validation .iteration-heading h3 {
             color: #f1f3f6;
-            font-size: 23px;
+            font-size: 24px;
             font-weight: 600;
             line-height: 1.5;
             margin: 0;
         }
 
-        /* 问题与决策双列布局 */
+        /* Key Challenge & Design Decision */
 
-        #validation .validation-decision-grid {
+        #validation .iteration-decision-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            border-top: 1px solid #26303d;
-            padding-top: 24px;
-            margin-bottom: 28px;
+            margin: 26px 0 28px;
         }
 
-        #validation .validation-decision-item {
+        #validation .iteration-decision-item {
             min-width: 0;
         }
 
-        #validation .validation-decision-item:first-child {
-            padding-right: 28px;
+        #validation .iteration-decision-item:first-child {
+            padding-right: 30px;
         }
 
-        #validation .validation-decision-item:last-child {
+        #validation .iteration-decision-item:last-child {
+            padding-left: 30px;
             border-left: 1px solid #26303d;
-            padding-left: 28px;
         }
 
-        /* 红色与青色状态圆点 */
-
-        #validation .validation-decision-label {
+        #validation .iteration-item-label {
             display: flex;
             align-items: center;
             gap: 9px;
-            color: #929dad;
-            font-size: 12px;
+            color: #a3adba;
+            font-size: 13px;
             font-weight: 500;
-            line-height: 1.5;
+            line-height: 1.6;
             margin-bottom: 12px;
         }
 
-        #validation .validation-dot {
+        #validation .iteration-dot {
             display: inline-block;
             width: 7px;
             height: 7px;
-            min-width: 7px;
             border-radius: 50%;
             flex-shrink: 0;
         }
 
-        #validation .validation-dot-challenge {
-            background: #d88b8b;
+        #validation .iteration-dot.problem {
+            background: #e39195;
         }
 
-        #validation .validation-dot-decision {
-            background: #65bdbb;
+        #validation .iteration-dot.decision {
+            background: #69bfc1;
         }
 
-        /* 核心观点 */
-
-        #validation .validation-decision-title {
+        #validation .iteration-decision-item h4 {
             color: #f1f3f6;
-            font-size: 17px;
+            font-size: 18px;
             font-weight: 600;
-            line-height: 1.6;
-            margin: 0 0 8px;
+            line-height: 1.5;
+            margin: 0 0 10px;
         }
 
-        /* 补充说明 */
-
-        #validation .validation-decision-description {
-            color: #929dad;
-            font-size: 14px;
+        #validation .iteration-decision-item p {
+            color: #a3adba;
+            font-size: 15px;
             font-weight: 400;
-            line-height: 1.85;
+            line-height: 1.8;
             margin: 0;
         }
 
-        /* 局部高保真截图 */
+        /* Iteration Design Images */
 
-        #validation .validation-figure {
+        #validation .iteration-figure {
             margin: 0;
             padding: 0;
+            text-align: center;
         }
 
-        #validation .validation-image-frame {
+        #validation .iteration-image-frame {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #0d131c;
+            width: 100%;
+            box-sizing: border-box;
+            background: #0f141c;
             border: 1px solid #26303d;
             border-radius: 10px;
             padding: 20px;
             overflow: hidden;
         }
 
-        #validation .validation-image-frame img {
+        #validation .iteration-image-frame a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            text-decoration: none;
+            cursor: zoom-in;
+        }
+
+        #validation .iteration-image-frame img {
             display: block;
             width: auto;
             height: auto;
@@ -4539,48 +4541,57 @@ figcaption {
             cursor: zoom-in;
         }
 
-        #validation .validation-figure figcaption {
+        #validation .iteration-figure figcaption {
+            color: #818c9d;
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.7;
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        #validation .iteration-image-link {
+            display: inline-block;
             color: #818c9d;
             font-size: 12px;
+            font-weight: 400;
             line-height: 1.7;
-            text-align: center;
-            margin-top: 14px;
+            margin-top: 6px;
+            text-decoration: none;
+            transition: color 0.2s ease;
         }
 
-        #validation .validation-image-hint {
-            display: block;
-            color: #818c9d;
-            font-size: 11px;
-            margin-top: 5px;
+        #validation .iteration-image-link:hover {
+            color: #f1f3f6;
         }
 
-        /* 章节总结 */
+        /* Iteration Conclusion */
 
         #validation .validation-conclusion {
             background: #111823;
             border: none;
             border-left: 3px solid #e45abc;
             border-radius: 10px;
-            padding: 28px 30px;
+            padding: 32px 36px;
             margin-top: 28px;
         }
 
         #validation .validation-conclusion h3 {
             color: #f1f3f6;
-            font-size: 21px;
+            font-size: 24px;
             font-weight: 600;
-            line-height: 1.6;
-            margin: 0 0 12px;
+            line-height: 1.5;
+            margin: 0 0 14px;
         }
 
         #validation .validation-conclusion p {
             color: #b2bac7;
-            font-size: 14px;
-            line-height: 1.85;
+            font-size: 15px;
+            line-height: 1.8;
             margin: 0;
         }
 
-        /* 平板端适配 */
+        /* Responsive Layout */
 
         @media (max-width: 1100px) {
 
@@ -4590,17 +4601,18 @@ figcaption {
 
         }
 
-        /* 移动端适配 */
-
         @media (max-width: 768px) {
 
-            #validation .validation-task-panel,
-            #validation .validation-iteration {
-                padding: 22px;
+            #validation .validation-panel,
+            #validation .iteration-card {
+                padding: 24px;
+                border-radius: 14px;
             }
 
             #validation .validation-task-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 12px;
+                margin-top: 20px;
             }
 
             #validation .validation-task {
@@ -4611,40 +4623,48 @@ figcaption {
                 font-size: 16px;
             }
 
-            #validation .validation-iteration-header h3 {
-                font-size: 20px;
+            #validation .validation-task p {
+                font-size: 13px;
             }
 
-            #validation .validation-decision-grid {
+            #validation .validation-panel h3,
+            #validation .iteration-heading h3,
+            #validation .validation-subheading,
+            #validation .validation-conclusion h3 {
+                font-size: 21px;
+            }
+
+            #validation .validation-subheading {
+                margin-top: 36px;
+            }
+
+            #validation .iteration-decision-grid {
                 grid-template-columns: 1fr;
                 gap: 20px;
+                margin: 22px 0 24px;
             }
 
-            #validation .validation-decision-item:first-child {
+            #validation .iteration-decision-item:first-child {
                 padding-right: 0;
+                padding-bottom: 20px;
+                border-bottom: 1px solid #26303d;
             }
 
-            #validation .validation-decision-item:last-child {
-                border-left: none;
-                border-top: 1px solid #26303d;
+            #validation .iteration-decision-item:last-child {
                 padding-left: 0;
-                padding-top: 20px;
+                border-left: none;
             }
 
-            #validation .validation-image-frame {
+            #validation .iteration-image-frame {
                 padding: 12px;
             }
 
-            #validation .validation-image-frame img {
-                max-height: 260px;
+            #validation .iteration-image-frame img {
+                max-height: 280px;
             }
 
             #validation .validation-conclusion {
-                padding: 22px;
-            }
-
-            #validation .validation-conclusion h3 {
-                font-size: 19px;
+                padding: 24px;
             }
 
         }
@@ -4662,7 +4682,7 @@ figcaption {
 
     <!-- ========================================
          SECTION HEADING
-    ======================================== -->
+    ========================================= -->
 
     <div class="section-heading">
 
@@ -4678,16 +4698,17 @@ figcaption {
 
     </div>
 
-    <p class="validation-intro">
-        围绕技术理解、科学证据获取及业务价值评估开展产品验证，优化核心信息架构、交互机制与用户决策路径。
+    <p class="lead">
+        围绕技术认知、科学证据获取及业务价值评估开展可用性验证，
+        识别关键决策障碍，并针对信息架构、交互机制与业务评估路径进行优化。
     </p>
 
 
     <!-- ========================================
-         USABILITY TESTING
-    ======================================== -->
+         CORE VALIDATION TASKS
+    ========================================= -->
 
-    <div class="validation-task-panel">
+    <div class="validation-panel">
 
         <div class="validation-label">
             Usability Testing
@@ -4703,10 +4724,10 @@ figcaption {
                     01
                 </div>
 
-                <h4>价值认知</h4>
+                <h4>技术认知</h4>
 
                 <p>
-                    理解技术定位与差异化价值
+                    理解核心技术及差异化价值
                 </p>
 
             </div>
@@ -4717,10 +4738,10 @@ figcaption {
                     02
                 </div>
 
-                <h4>信息获取</h4>
+                <h4>证据获取</h4>
 
                 <p>
-                    定位科学证据与实验数据
+                    定位关键结论与科学依据
                 </p>
 
             </div>
@@ -4734,7 +4755,7 @@ figcaption {
                 <h4>业务评估</h4>
 
                 <p>
-                    判断技术与现有业务的适配性
+                    判断技术与现有流程的适配性
                 </p>
 
             </div>
@@ -4748,7 +4769,7 @@ figcaption {
                 <h4>合作路径</h4>
 
                 <p>
-                    识别进一步沟通与合作入口
+                    定位进一步沟通与合作入口
                 </p>
 
             </div>
@@ -4760,7 +4781,7 @@ figcaption {
 
     <!-- ========================================
          KEY CHALLENGES & DESIGN DECISIONS
-    ======================================== -->
+    ========================================= -->
 
     <h3 class="validation-subheading">
         关键问题与迭代决策
@@ -4769,96 +4790,98 @@ figcaption {
 
     <!-- ========================================
          ITERATION 01 / TECHNOLOGY
-    ======================================== -->
+    ========================================= -->
 
-    <article class="validation-iteration">
+    <article class="iteration-card">
 
-        <div class="validation-iteration-header">
+        <div class="iteration-heading">
 
             <div class="validation-label">
                 01 / Technology
             </div>
 
-            <h3>降低复杂技术的理解门槛</h3>
+            <h3>
+                降低复杂技术的理解门槛
+            </h3>
 
         </div>
 
-        <div class="validation-decision-grid">
+        <div class="iteration-decision-grid">
 
-            <!-- 核心问题 -->
+            <div class="iteration-decision-item">
 
-            <div class="validation-decision-item">
+                <div class="iteration-item-label">
 
-                <div class="validation-decision-label">
-
-                    <span
-                        class="validation-dot validation-dot-challenge"
-                        aria-hidden="true"
-                    ></span>
+                    <span class="iteration-dot problem"></span>
 
                     核心问题
 
                 </div>
 
-                <h4 class="validation-decision-title">
+                <h4>
                     技术信息理解成本高
                 </h4>
 
-                <p class="validation-decision-description">
-                    专业内容密集，难以兼顾不同用户的阅读需求。
+                <p>
+                    专业信息密集，用户难以快速识别核心技术能力。
                 </p>
 
             </div>
 
-            <!-- 产品决策 -->
+            <div class="iteration-decision-item">
 
-            <div class="validation-decision-item">
+                <div class="iteration-item-label">
 
-                <div class="validation-decision-label">
-
-                    <span
-                        class="validation-dot validation-dot-decision"
-                        aria-hidden="true"
-                    ></span>
+                    <span class="iteration-dot decision"></span>
 
                     产品决策
 
                 </div>
 
-                <h4 class="validation-decision-title">
-                    模块化呈现与渐进式展开
+                <h4>
+                    模块化呈现与渐进式披露
                 </h4>
 
-                <p class="validation-decision-description">
-                    拆解核心技术能力，按需提供深层技术信息。
+                <p>
+                    按技术能力拆分信息，通过可展开卡片提供专业细节。
                 </p>
 
             </div>
 
         </div>
 
-        <figure class="validation-figure">
+        <figure class="iteration-figure">
 
-            <div class="validation-image-frame">
+            <div class="iteration-image-frame">
 
-                <img
-                    src="./biorush-iteration-technology.png"
-                    alt="Technology 核心技术卡片与渐进式信息展开设计"
-                    data-zoom
-                    loading="lazy"
+                <a
+                    href="./biorush-iteration-technology.png"
+                    target="_blank"
+                    rel="noopener noreferrer"
                 >
+
+                    <img
+                        src="./biorush-iteration-technology.png"
+                        alt="Technology 核心技术卡片与渐进式信息展开设计"
+                        loading="lazy"
+                    >
+
+                </a>
 
             </div>
 
             <figcaption>
-
-                Technology · 技术卡片与渐进式信息展开
-
-                <span class="validation-image-hint">
-                    点击查看设计细节 ↗
-                </span>
-
+                Technology · 技术卡片与渐进式信息披露
             </figcaption>
+
+            <a
+                href="./biorush-iteration-technology.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="iteration-image-link"
+            >
+                点击查看设计细节 ↗
+            </a>
 
         </figure>
 
@@ -4867,96 +4890,98 @@ figcaption {
 
     <!-- ========================================
          ITERATION 02 / EVIDENCE
-    ======================================== -->
+    ========================================= -->
 
-    <article class="validation-iteration">
+    <article class="iteration-card">
 
-        <div class="validation-iteration-header">
+        <div class="iteration-heading">
 
             <div class="validation-label">
                 02 / Evidence
             </div>
 
-            <h3>建立可追溯的科学信任机制</h3>
+            <h3>
+                建立可追溯的科学信任机制
+            </h3>
 
         </div>
 
-        <div class="validation-decision-grid">
+        <div class="iteration-decision-grid">
 
-            <!-- 核心问题 -->
+            <div class="iteration-decision-item">
 
-            <div class="validation-decision-item">
+                <div class="iteration-item-label">
 
-                <div class="validation-decision-label">
-
-                    <span
-                        class="validation-dot validation-dot-challenge"
-                        aria-hidden="true"
-                    ></span>
+                    <span class="iteration-dot problem"></span>
 
                     核心问题
 
                 </div>
 
-                <h4 class="validation-decision-title">
-                    核心证据提取困难
+                <h4>
+                    关键科学证据难以定位
                 </h4>
 
-                <p class="validation-decision-description">
-                    研究内容专业性强，关键结论不易快速获取。
+                <p>
+                    研究内容专业性强，核心结论与原始依据不易快速获取。
                 </p>
 
             </div>
 
-            <!-- 产品决策 -->
+            <div class="iteration-decision-item">
 
-            <div class="validation-decision-item">
+                <div class="iteration-item-label">
 
-                <div class="validation-decision-label">
-
-                    <span
-                        class="validation-dot validation-dot-decision"
-                        aria-hidden="true"
-                    ></span>
+                    <span class="iteration-dot decision"></span>
 
                     产品决策
 
                 </div>
 
-                <h4 class="validation-decision-title">
+                <h4>
                     构建分层证据体系
                 </h4>
 
-                <p class="validation-decision-description">
-                    串联核心结论、实验数据与原始论文。
+                <p>
+                    建立从核心研究结论到实验数据及原始论文的访问路径。
                 </p>
 
             </div>
 
         </div>
 
-        <figure class="validation-figure">
+        <figure class="iteration-figure">
 
-            <div class="validation-image-frame">
+            <div class="iteration-image-frame">
 
-                <img
-                    src="./biorush-iteration-evidence.png"
-                    alt="Evidence 核心研究结论与科学证据访问路径"
-                    data-zoom
-                    loading="lazy"
+                <a
+                    href="./biorush-iteration-evidence.png"
+                    target="_blank"
+                    rel="noopener noreferrer"
                 >
+
+                    <img
+                        src="./biorush-iteration-evidence.png"
+                        alt="Evidence 核心研究结论与科学证据访问路径"
+                        loading="lazy"
+                    >
+
+                </a>
 
             </div>
 
             <figcaption>
-
                 Evidence · 核心结论与科学证据访问路径
-
-                <span class="validation-image-hint">
-                    点击查看设计细节 ↗
-                </span>
-
             </figcaption>
+
+            <a
+                href="./biorush-iteration-evidence.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="iteration-image-link"
+            >
+                点击查看设计细节 ↗
+            </a>
 
         </figure>
 
@@ -4965,96 +4990,99 @@ figcaption {
 
     <!-- ========================================
          ITERATION 03 / APPLICATIONS
-    ======================================== -->
+    ========================================= -->
 
-    <article class="validation-iteration">
+    <article class="iteration-card">
 
-        <div class="validation-iteration-header">
+        <div class="iteration-heading">
 
             <div class="validation-label">
                 03 / Applications
             </div>
 
-            <h3>将技术能力转化为业务价值</h3>
+            <h3>
+                将技术能力转化为业务价值
+            </h3>
 
         </div>
 
-        <div class="validation-decision-grid">
+        <div class="iteration-decision-grid">
 
-            <!-- 核心问题 -->
+            <div class="iteration-decision-item">
 
-            <div class="validation-decision-item">
+                <div class="iteration-item-label">
 
-                <div class="validation-decision-label">
-
-                    <span
-                        class="validation-dot validation-dot-challenge"
-                        aria-hidden="true"
-                    ></span>
+                    <span class="iteration-dot problem"></span>
 
                     核心问题
 
                 </div>
 
-                <h4 class="validation-decision-title">
-                    技术价值难以直接评估
+                <h4>
+                    技术引入价值难以判断
                 </h4>
 
-                <p class="validation-decision-description">
-                    功能描述不足以支撑业务适配性判断。
+                <p>
+                    单纯的功能描述不足以支撑业务适配性与效率评估。
                 </p>
 
             </div>
 
-            <!-- 产品决策 -->
+            <div class="iteration-decision-item">
 
-            <div class="validation-decision-item">
+                <div class="iteration-item-label">
 
-                <div class="validation-decision-label">
-
-                    <span
-                        class="validation-dot validation-dot-decision"
-                        aria-hidden="true"
-                    ></span>
+                    <span class="iteration-dot decision"></span>
 
                     产品决策
 
                 </div>
 
-                <h4 class="validation-decision-title">
+                <h4>
                     可视化业务流程对比
                 </h4>
 
-                <p class="validation-decision-description">
-                    明确业务瓶颈、技术介入环节与潜在效率收益。
+                <p>
+                    对比传统与自动化流程，明确业务瓶颈、
+                    技术介入环节及潜在效率收益。
                 </p>
 
             </div>
 
         </div>
 
-        <figure class="validation-figure">
+        <figure class="iteration-figure">
 
-            <div class="validation-image-frame">
+            <div class="iteration-image-frame">
 
-                <img
-                    src="./biorush-iteration-applications.png"
-                    alt="Applications 传统与自动化 DNA 业务流程对比"
-                    data-zoom
-                    loading="lazy"
+                <a
+                    href="./biorush-iteration-applications.png"
+                    target="_blank"
+                    rel="noopener noreferrer"
                 >
+
+                    <img
+                        src="./biorush-iteration-applications.png"
+                        alt="Applications 传统与自动化 DNA 业务流程对比"
+                        loading="lazy"
+                    >
+
+                </a>
 
             </div>
 
             <figcaption>
-
-                Applications · 传统与自动化业务流程对比
-
-                <span class="validation-image-hint">
-                    点击查看设计细节 ↗
-                </span>
-
+                Applications · 传统与自动化 DNA 业务流程对比
             </figcaption>
+
+            <a
+                href="./biorush-iteration-applications.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="iteration-image-link"
+            >
+                点击查看设计细节 ↗
+            </a>
 
         </figure>
 
@@ -5063,7 +5091,7 @@ figcaption {
 
     <!-- ========================================
          ITERATION CONCLUSION
-    ======================================== -->
+    ========================================= -->
 
     <div class="validation-conclusion">
 
@@ -5076,12 +5104,15 @@ figcaption {
         </h3>
 
         <p>
-            围绕技术认知、科学验证与业务评估，构建清晰、可追溯的产品信息体系，支持潜在合作机构开展技术评估与合作决策。
+            以技术认知、科学验证与业务评估为核心，
+            构建清晰、可追溯的产品信息体系，
+            为潜在合作机构提供决策支持。
         </p>
 
     </div>
 
 </section>
+
 
 
 <!-- ==============================
