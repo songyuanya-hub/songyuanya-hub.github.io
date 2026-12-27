@@ -4736,6 +4736,36 @@ figcaption {
 #validation img[src="biorush-iteration-applications.png"] {
     max-height: 340px;
 }
+        
+/* 08 左右内容对齐优化 */
+
+#validation article:has(.iteration-figure) > div:has(> .iteration-figure) {
+    align-items: start !important;
+    margin-top: 28px !important;
+}
+
+#validation article:has(.iteration-figure) > div:has(> .iteration-figure) > div {
+    align-self: start !important;
+    justify-content: flex-start !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+#validation .iteration-figure {
+    align-self: start !important;
+    margin-top: 0 !important;
+}
+
+#validation article:has(.iteration-figure) h4 {
+    margin-top: 12px !important;
+    margin-bottom: 12px !important;
+}
+
+#validation article:has(.iteration-figure) h4 + p {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+
     </style>
 
 
