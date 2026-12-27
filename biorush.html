@@ -4693,7 +4693,49 @@ figcaption {
             }
 
         }
+/* 08 图片展示优化 */
 
+#validation .iteration-image-frame {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+}
+
+#validation .iteration-image-frame a {
+    width: 100%;
+    height: auto;
+}
+
+#validation .iteration-image-frame img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border: none;
+    border-radius: 6px;
+    margin: 0 auto;
+}
+
+/* Technology */
+#validation img[src="biorush-iteration-technology.png"] {
+    max-height: 280px;
+}
+
+/* Evidence */
+#validation img[src="biorush-iteration-evidence.png"] {
+    max-height: 260px;
+}
+
+/* Applications */
+#validation img[src="biorush-iteration-applications.png"] {
+    max-height: 340px;
+}
     </style>
 
 
