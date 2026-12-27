@@ -4517,7 +4517,7 @@ figcaption {
             margin: 0;
         }
 
-        /* 统一图片预览区域 */
+        /* 图片展示区域 */
 
         #validation .iteration-figure {
             width: 100%;
@@ -4527,13 +4527,14 @@ figcaption {
 
         #validation .iteration-image-frame {
             width: 100%;
-            height: 280px;
-            background: #0f141c;
-            border: 1px solid #26303d;
-            border-radius: 10px;
-            padding: 16px;
+            height: auto;
+            min-height: 0;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 0;
             box-sizing: border-box;
-            overflow: hidden;
+            overflow: visible;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -4544,7 +4545,7 @@ figcaption {
             align-items: center;
             justify-content: center;
             width: 100%;
-            height: 100%;
+            height: auto;
             min-width: 0;
             text-decoration: none;
             cursor: zoom-in;
@@ -4555,11 +4556,31 @@ figcaption {
             width: auto;
             height: auto;
             max-width: 100%;
-            max-height: 100%;
+            max-height: 300px;
             object-fit: contain;
             object-position: center;
-            border-radius: 5px;
+            border: none;
+            border-radius: 6px;
+            margin: 0 auto;
             cursor: zoom-in;
+        }
+
+        /* Technology 图片尺寸 */
+
+        #validation img[src="biorush-iteration-technology.png"] {
+            max-height: 280px;
+        }
+
+        /* Evidence 图片尺寸 */
+
+        #validation img[src="biorush-iteration-evidence.png"] {
+            max-height: 260px;
+        }
+
+        /* Applications 图片尺寸 */
+
+        #validation img[src="biorush-iteration-applications.png"] {
+            max-height: 340px;
         }
 
         #validation .iteration-figure figcaption {
@@ -4625,11 +4646,6 @@ figcaption {
                 gap: 24px;
             }
 
-            #validation .iteration-image-frame {
-                height: 250px;
-                padding: 12px;
-            }
-
         }
 
         /* 移动端 */
@@ -4667,11 +4683,6 @@ figcaption {
                 margin: 20px 0 24px;
             }
 
-            #validation .iteration-image-frame {
-                height: 260px;
-                padding: 12px;
-            }
-
             #validation .validation-conclusion {
                 padding: 24px;
             }
@@ -4688,83 +4699,36 @@ figcaption {
                 grid-template-columns: 1fr;
             }
 
-            #validation .iteration-image-frame {
-                height: 220px;
-            }
-
         }
-/* 08 图片展示优化 */
 
-#validation .iteration-image-frame {
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 0;
-    height: auto;
-    min-height: 0;
-    overflow: visible;
-}
+        /* 左右内容顶部对齐 */
 
-#validation .iteration-image-frame a {
-    width: 100%;
-    height: auto;
-}
+        #validation article:has(.iteration-figure) > div:has(> .iteration-figure) {
+            align-items: start !important;
+            margin-top: 28px !important;
+        }
 
-#validation .iteration-image-frame img {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 300px;
-    object-fit: contain;
-    border: none;
-    border-radius: 6px;
-    margin: 0 auto;
-}
+        #validation article:has(.iteration-figure) > div:has(> .iteration-figure) > div {
+            align-self: start !important;
+            justify-content: flex-start !important;
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
 
-/* Technology */
-#validation img[src="biorush-iteration-technology.png"] {
-    max-height: 280px;
-}
+        #validation .iteration-figure {
+            align-self: start !important;
+            margin-top: 0 !important;
+        }
 
-/* Evidence */
-#validation img[src="biorush-iteration-evidence.png"] {
-    max-height: 260px;
-}
+        #validation article:has(.iteration-figure) h4 {
+            margin-top: 12px !important;
+            margin-bottom: 12px !important;
+        }
 
-/* Applications */
-#validation img[src="biorush-iteration-applications.png"] {
-    max-height: 340px;
-}
-        
-/* 08 左右内容对齐优化 */
-
-#validation article:has(.iteration-figure) > div:has(> .iteration-figure) {
-    align-items: start !important;
-    margin-top: 28px !important;
-}
-
-#validation article:has(.iteration-figure) > div:has(> .iteration-figure) > div {
-    align-self: start !important;
-    justify-content: flex-start !important;
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-}
-
-#validation .iteration-figure {
-    align-self: start !important;
-    margin-top: 0 !important;
-}
-
-#validation article:has(.iteration-figure) h4 {
-    margin-top: 12px !important;
-    margin-bottom: 12px !important;
-}
-
-#validation article:has(.iteration-figure) h4 + p {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-}
+        #validation article:has(.iteration-figure) h4 + p {
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+        }
 
     </style>
 
@@ -4788,8 +4752,8 @@ figcaption {
     </div>
 
     <p class="validation-intro">
-        围绕技术理解、科学证据获取及业务价值评估开展产品验证，
-        优化核心信息架构、交互机制与用户决策路径。
+        围绕技术理解、科学证据获取及业务价值评估开展可用性测试，
+        识别关键决策障碍，优化信息架构、交互机制与用户决策路径。
     </p>
 
 
@@ -4815,7 +4779,7 @@ figcaption {
 
                 <h4>价值认知</h4>
 
-                <p>理解技术定位与差异化价值</p>
+                <p>理解核心技术及差异化价值</p>
 
             </div>
 
@@ -4827,7 +4791,7 @@ figcaption {
 
                 <h4>信息获取</h4>
 
-                <p>定位科学证据与实验数据</p>
+                <p>快速定位科学证据与实验数据</p>
 
             </div>
 
@@ -4839,7 +4803,7 @@ figcaption {
 
                 <h4>业务评估</h4>
 
-                <p>判断技术与现有业务的适配性</p>
+                <p>判断技术与现有业务流程的适配性</p>
 
             </div>
 
@@ -4851,7 +4815,7 @@ figcaption {
 
                 <h4>合作路径</h4>
 
-                <p>识别进一步沟通与合作入口</p>
+                <p>定位业务咨询与合作入口</p>
 
             </div>
 
@@ -4902,7 +4866,7 @@ figcaption {
                     <h4>技术信息理解成本高</h4>
 
                     <p>
-                        专业信息密集，用户难以快速识别核心技术能力。
+                        专业信息密集，用户难以快速识别核心技术及差异化能力。
                     </p>
 
                 </div>
@@ -4920,7 +4884,8 @@ figcaption {
                     <h4>模块化呈现与渐进式披露</h4>
 
                     <p>
-                        按技术能力拆分信息，通过可展开卡片提供专业细节。
+                        按核心技术能力拆分信息，优先呈现关键价值，
+                        通过可展开卡片提供专业细节，兼顾快速理解与深度阅读。
                     </p>
 
                 </div>
@@ -4934,11 +4899,11 @@ figcaption {
                 <div class="iteration-image-frame">
 
                     <img
-    src="biorush-iteration-technology.png"
-    alt="Technology 核心技术卡片与渐进式信息披露"
-    data-zoom
-    loading="lazy"
->
+                        src="biorush-iteration-technology.png"
+                        alt="Technology 核心技术卡片与渐进式信息披露"
+                        data-zoom
+                        loading="lazy"
+                    >
 
                 </div>
 
@@ -4949,12 +4914,13 @@ figcaption {
                     <div>
 
                         <a
-    class="iteration-image-link"
-    href="biorush-iteration-technology.png"
-    onclick="event.preventDefault(); this.closest('figure').querySelector('img[data-zoom]').click();"
->
-    点击查看设计细节 ↗
-</a>
+                            class="iteration-image-link"
+                            href="biorush-iteration-technology.png"
+                            onclick="event.preventDefault(); this.closest('figure').querySelector('img[data-zoom]').click();"
+                        >
+                            点击查看设计细节 ↗
+                        </a>
+
                     </div>
 
                 </figcaption>
@@ -4976,7 +4942,7 @@ figcaption {
             02 / Evidence
         </div>
 
-        <h3>建立可追溯的科学信任机制</h3>
+        <h3>建立可追溯的科学证据体系</h3>
 
         <div class="iteration-divider"></div>
 
@@ -4999,7 +4965,7 @@ figcaption {
                     <h4>关键科学证据难以定位</h4>
 
                     <p>
-                        研究内容专业性强，核心结论与原始依据不易快速获取。
+                        研究信息专业性强，用户难以快速获取核心结论及其科学依据。
                     </p>
 
                 </div>
@@ -5017,7 +4983,8 @@ figcaption {
                     <h4>构建分层证据体系</h4>
 
                     <p>
-                        建立从核心研究结论到实验数据及原始论文的访问路径。
+                        按照核心结论、实验数据、原始论文构建分层访问路径，
+                        支持用户逐级核实技术可靠性。
                     </p>
 
                 </div>
@@ -5026,40 +4993,38 @@ figcaption {
 
             <!-- 右侧：设计方案预览 -->
 
-         
-<figure class="iteration-figure">
+            <figure class="iteration-figure">
 
-    <div class="iteration-image-frame">
+                <div class="iteration-image-frame">
 
-        <img
-            src="biorush-iteration-evidence.png"
-            alt="Evidence 核心结论与科学证据访问路径"
-            data-zoom
-            loading="lazy"
-        >
+                    <img
+                        src="biorush-iteration-evidence.png"
+                        alt="Evidence 核心结论与科学证据访问路径"
+                        data-zoom
+                        loading="lazy"
+                    >
 
-    </div>
+                </div>
 
-    <figcaption>
+                <figcaption>
 
-        Evidence · 核心结论与科学证据访问路径
+                    Evidence · 核心结论与科学证据访问路径
 
-        <div>
+                    <div>
 
-            <a
-                class="iteration-image-link"
-                href="biorush-iteration-evidence.png"
-                onclick="event.preventDefault(); this.closest('figure').querySelector('img[data-zoom]').click();"
-            >
-                点击查看设计细节 ↗
-            </a>
+                        <a
+                            class="iteration-image-link"
+                            href="biorush-iteration-evidence.png"
+                            onclick="event.preventDefault(); this.closest('figure').querySelector('img[data-zoom]').click();"
+                        >
+                            点击查看设计细节 ↗
+                        </a>
 
-        </div>
+                    </div>
 
-    </figcaption>
+                </figcaption>
 
-</figure>
-
+            </figure>
 
         </div>
 
@@ -5099,7 +5064,7 @@ figcaption {
                     <h4>技术引入价值难以判断</h4>
 
                     <p>
-                        单纯的功能描述不足以支撑业务适配性与效率评估。
+                        单纯的功能描述难以帮助用户判断技术与现有业务流程的适配性及潜在效率收益。
                     </p>
 
                 </div>
@@ -5117,7 +5082,8 @@ figcaption {
                     <h4>可视化业务流程对比</h4>
 
                     <p>
-                        对比传统与自动化流程，明确业务瓶颈、技术介入环节及潜在效率收益。
+                        对比传统与自动化业务流程，突出关键业务瓶颈、
+                        技术介入环节及潜在效率收益，为技术引入提供评估依据。
                     </p>
 
                 </div>
@@ -5126,40 +5092,38 @@ figcaption {
 
             <!-- 右侧：设计方案预览 -->
 
-            
-<figure class="iteration-figure">
+            <figure class="iteration-figure">
 
-    <div class="iteration-image-frame">
+                <div class="iteration-image-frame">
 
-        <img
-            src="biorush-iteration-applications.png"
-            alt="Applications 传统与自动化 DNA 业务流程对比"
-            data-zoom
-            loading="lazy"
-        >
+                    <img
+                        src="biorush-iteration-applications.png"
+                        alt="Applications 传统与自动化 DNA 业务流程对比"
+                        data-zoom
+                        loading="lazy"
+                    >
 
-    </div>
+                </div>
 
-    <figcaption>
+                <figcaption>
 
-        Applications · 传统与自动化 DNA 业务流程对比
+                    Applications · 传统与自动化 DNA 业务流程对比
 
-        <div>
+                    <div>
 
-            <a
-                class="iteration-image-link"
-                href="biorush-iteration-applications.png"
-                onclick="event.preventDefault(); this.closest('figure').querySelector('img[data-zoom]').click();"
-            >
-                点击查看设计细节 ↗
-            </a>
+                        <a
+                            class="iteration-image-link"
+                            href="biorush-iteration-applications.png"
+                            onclick="event.preventDefault(); this.closest('figure').querySelector('img[data-zoom]').click();"
+                        >
+                            点击查看设计细节 ↗
+                        </a>
 
-        </div>
+                    </div>
 
-    </figcaption>
+                </figcaption>
 
-</figure>
-
+            </figure>
 
         </div>
 
@@ -5181,9 +5145,8 @@ figcaption {
         </h3>
 
         <p>
-            以技术认知、科学验证与业务评估为核心，
-            构建清晰、可追溯的产品信息体系，
-            为潜在合作机构提供决策支持。
+            围绕技术理解、科学验证与业务评估优化产品信息体系，
+            形成从技术认知、证据核实到合作决策的完整信息路径。
         </p>
 
     </div>
