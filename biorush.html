@@ -1504,12 +1504,57 @@ figcaption {
     right: 25px;
     width: 42px;
     height: 42px;
+    box-sizing: border-box;
     border: 1px solid #46505c;
     border-radius: 50%;
     background: #17202c;
     color: #fff;
-    font-size: 24px;
+    font-size: 0;
+    line-height: 1;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
+    outline: none;
+    box-shadow: none;
+    transition: background 0.2s ease;
+}
+
+.lightbox-close::before,
+.lightbox-close::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+    pointer-events: none;
+}
+
+.lightbox-close::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.lightbox-close::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.lightbox-close:hover {
+    background: #26303d;
+}
+
+.lightbox-close:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.lightbox-close:focus-visible {
+    outline: 2px solid #b2bac7;
+    outline-offset: 3px;
 }
 
 .lightbox-caption {
