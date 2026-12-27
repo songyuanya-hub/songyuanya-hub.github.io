@@ -4903,19 +4903,12 @@ figcaption {
 
                 <div class="iteration-image-frame">
 
-                    <a
-                        href="biorush-iteration-technology.png"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-
-                        <img
-                            src="biorush-iteration-technology.png"
-                            alt="Technology 核心技术卡片与渐进式信息披露"
-                            loading="lazy"
-                        >
-
-                    </a>
+                    <img
+    src="biorush-iteration-technology.png"
+    alt="Technology 核心技术卡片与渐进式信息披露"
+    data-zoom
+    loading="lazy"
+>
 
                 </div>
 
@@ -4926,14 +4919,12 @@ figcaption {
                     <div>
 
                         <a
-                            class="iteration-image-link"
-                            href="biorush-iteration-technology.png"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            点击查看设计细节 ↗
-                        </a>
-
+    class="iteration-image-link"
+    href="biorush-iteration-technology.png"
+    onclick="event.preventDefault(); this.closest('figure').querySelector('img[data-zoom]').click();"
+>
+    点击查看设计细节 ↗
+</a>
                     </div>
 
                 </figcaption>
