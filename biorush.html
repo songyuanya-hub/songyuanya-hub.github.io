@@ -5156,247 +5156,361 @@ figcaption {
 
 
 
+
 <!-- ==============================
      09 DESIGN SYSTEM
 ================================ -->
 
 <section id="design-system">
 
+    <style>
+        /* Section 09 — Design System */
+
+        #design-system .feature {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr)
+                                   minmax(0, 3fr);
+            gap: 28px;
+            align-items: center;
+            padding: 28px;
+            margin-bottom: 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        #design-system .feature h3 {
+            margin-bottom: 12px;
+        }
+
+        #design-system .feature p {
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        #design-system .feature-points {
+            margin-top: 18px;
+        }
+
+        #design-system .feature-points li {
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        #design-system .design-visuals {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-width: 0;
+        }
+
+        #design-system .design-visuals figure {
+            width: 100%;
+            min-width: 0;
+            margin: 0;
+        }
+
+        #design-system .image-frame {
+            padding: 0;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        #design-system .image-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: none;
+            object-fit: contain;
+            cursor: zoom-in;
+        }
+
+        #design-system figcaption {
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        #design-system .conclusion {
+            margin-top: 28px;
+        }
+
+        @media (max-width: 1150px) {
+
+            #design-system .feature {
+                gap: 20px;
+                padding: 22px;
+            }
+
+        }
+
+        @media (max-width: 768px) {
+
+            #design-system .feature {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 24px;
+                padding: 20px;
+            }
+
+            #design-system .design-visuals {
+                gap: 18px;
+            }
+
+        }
+    </style>
+
+
+    <!-- Section Heading -->
+
     <div class="section-heading">
 
         <div class="eyebrow">
-            09 / Product Standardization & Design System
+            09 / Product Standardization &amp; Design System
         </div>
 
         <h2>产品标准化与设计系统</h2>
 
         <div class="section-en">
-            Visual System, Components & Accessibility
+            Visual System, Components &amp; Interaction Standards
         </div>
 
     </div>
 
     <p class="lead">
         为保持各产品模块的一致性与后续扩展能力，
-        团队建立统一的视觉语言、布局规范、
-        可复用组件、交互状态及无障碍设计要求，
-        为后续开发实施与产品维护提供结构化参考。
+        团队建立统一的视觉规范、布局体系与可复用组件，
+        将设计决策沉淀为标准化产品资产，
+        为开发交付、内容维护及功能迭代提供统一依据。
     </p>
 
-    <div class="feature">
 
-        <div>
-
-            <div class="small-label">
-                01 / Visual Direction
-            </div>
-
-            <h3>视觉定位与品牌表达</h3>
-
-            <p>
-                以科学可信度、专业性及信息清晰度为核心，
-                采用克制、简洁的视觉语言，
-                平衡科技企业品牌表达与专业信息阅读需求。
-            </p>
-
-            <ul class="feature-points">
-                <li>Scientific Credibility</li>
-                <li>Operational Clarity</li>
-                <li>Institutional Trust</li>
-            </ul>
-
-        </div>
-
-        <figure>
-
-            <div class="image-frame contain">
-                <img
-                    src="biorush-visual-tone.png"
-                    alt="BioRush Visual Tone 视觉定位"
-                    data-zoom
-                    loading="lazy"
-                >
-            </div>
-
-            <figcaption>
-                Visual Tone & Mood Board
-            </figcaption>
-
-        </figure>
-
-    </div>
+    <!-- 01 Color System -->
 
     <div class="feature">
 
         <div>
 
             <div class="small-label">
-                02 / Color System
+                01 / Color System
             </div>
 
             <h3>色彩系统与语义规范</h3>
 
             <p>
-                采用青绿色作为产品主色，
-                结合中性色及语义状态色，
-                建立统一的视觉识别、信息层级及状态反馈规范。
+                以青绿色为品牌主色，
+                结合中性色、警示色与错误状态色，
+                明确品牌识别、信息强调及操作反馈的使用规则，
+                兼顾专业可信度与信息可读性。
             </p>
 
-            <div class="design-swatches">
-
-                <div>
-                    <div class="swatch-color"
-                         style="background:#0F7377"></div>
-                    <div class="swatch-label">900</div>
-                </div>
-
-                <div>
-                    <div class="swatch-color"
-                         style="background:#147C80"></div>
-                    <div class="swatch-label">700</div>
-                </div>
-
-                <div>
-                    <div class="swatch-color"
-                         style="background:#1FA4A9"></div>
-                    <div class="swatch-label">500</div>
-                </div>
-
-                <div>
-                    <div class="swatch-color"
-                         style="background:#6FD1D4"></div>
-                    <div class="swatch-label">300</div>
-                </div>
-
-                <div>
-                    <div class="swatch-color"
-                         style="background:#A8E3E5"></div>
-                    <div class="swatch-label">200</div>
-                </div>
-
-                <div>
-                    <div class="swatch-color"
-                         style="background:#DDF6F7"></div>
-                    <div class="swatch-label">100</div>
-                </div>
-
-                <div>
-                    <div class="swatch-color"
-                         style="background:#F1FCFC"></div>
-                    <div class="swatch-label">50</div>
-                </div>
-
-            </div>
+            <ul class="feature-points">
+                <li>Primary · 品牌主色</li>
+                <li>Neutral · 基础界面</li>
+                <li>Warning / Danger · 语义状态</li>
+            </ul>
 
         </div>
 
-        <figure>
+        <div class="design-visuals">
 
-            <div class="image-frame contain">
-                <img
-                    src="biorush-color-system.png"
-                    alt="BioRush 完整色彩系统"
-                    data-zoom
-                    loading="lazy"
-                >
-            </div>
+            <figure>
 
-            <figcaption>
-                Primary, Neutral, Warning & Danger Colors
-            </figcaption>
+                <div class="image-frame">
+                    <img
+                        src="biorush-color-system.png"
+                        alt="BioRush 色彩系统与语义状态规范"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
 
-        </figure>
+                <figcaption>
+                    Color System · 点击查看完整规范
+                </figcaption>
+
+            </figure>
+
+        </div>
 
     </div>
+
+
+    <!-- 02 Typography -->
 
     <div class="feature">
 
         <div>
 
             <div class="small-label">
-                03 / Typography
+                02 / Typography
             </div>
 
             <h3>字体与信息层级</h3>
 
             <p>
-                采用 Roboto 字体，
-                通过标题、正文、辅助信息及按钮文本的统一规范，
+                统一标题、正文、辅助信息及按钮文本的
+                字号、字重与行高，
                 建立清晰的信息阅读层级，
-                支持专业科学内容的结构化表达。
+                保障专业科学内容的可读性与结构化表达。
             </p>
 
             <ul class="feature-points">
-                <li>H1：56px / 65px</li>
-                <li>H2：36px / 42px</li>
-                <li>H3：32px / 38px</li>
-                <li>Body：16px / 24px</li>
+                <li>Roboto Typeface · 统一字体</li>
+                <li>Heading &amp; Body · 信息层级</li>
+                <li>Typography Tokens · 字体规范</li>
             </ul>
 
         </div>
 
-        <figure>
+        <div class="design-visuals">
 
-            <div class="image-frame contain">
-                <img
-                    src="biorush-typography.png"
-                    alt="BioRush Typography 字体规范"
-                    data-zoom
-                    loading="lazy"
-                >
-            </div>
+            <figure>
 
-            <figcaption>
-                Typography System
-            </figcaption>
+                <div class="image-frame">
+                    <img
+                        src="biorush-typography.png"
+                        alt="BioRush 字体与信息层级规范"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
 
-        </figure>
+                <figcaption>
+                    Typography System · 点击查看完整规范
+                </figcaption>
+
+            </figure>
+
+        </div>
 
     </div>
+
+
+    <!-- 03 Layout and Spacing -->
 
     <div class="feature">
 
         <div>
 
             <div class="small-label">
-                04 / Layout & Spacing
+                03 / Layout &amp; Spacing
             </div>
 
-            <h3>布局、栅格与间距规范</h3>
+            <h3>布局与间距体系</h3>
 
             <p>
-                建立统一的页面布局及间距系统，
-                明确全局边距、内容模块间距及组件内部间距，
-                支持不同页面之间的一致性及内容扩展。
+                基于 1280px 桌面布局及标准化间距体系，
+                统一页面结构、内容模块与组件之间的对齐规则，
+                支持跨页面内容复用与后续功能扩展。
             </p>
 
             <ul class="feature-points">
-                <li>Global Padding：36px</li>
-                <li>Global Gap：24px</li>
-                <li>Large Gap：48px</li>
-                <li>XL Gap：80px</li>
+                <li>1280px Desktop Grid · 桌面栅格</li>
+                <li>Layout Alignment · 布局对齐</li>
+                <li>Spacing Tokens · 标准化间距</li>
+                <li>8 / 16 / 24 / 36 / 48 / 80px</li>
             </ul>
 
         </div>
 
-        <figure>
+        <div class="design-visuals">
 
-            <div class="image-frame contain">
-                <img
-                    src="biorush-layout-spacing.png"
-                    alt="BioRush 页面布局与间距规范"
-                    data-zoom
-                    loading="lazy"
-                >
-            </div>
+            <figure>
 
-            <figcaption>
-                Layout Grid & Spacing Tokens
-            </figcaption>
+                <div class="image-frame">
+                    <img
+                        src="biorush-layout-spacing.png"
+                        alt="BioRush 桌面栅格与标准化间距体系"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
 
-        </figure>
+                <figcaption>
+                    Layout &amp; Spacing · 点击查看完整规范
+                </figcaption>
+
+            </figure>
+
+        </div>
 
     </div>
+
+
+    <!-- 04 Visual Elements -->
+
+    <div class="feature">
+
+        <div>
+
+            <div class="small-label">
+                04 / Visual Elements
+            </div>
+
+            <h3>图标与视觉层级</h3>
+
+            <p>
+                统一图标尺寸、视觉风格及阴影层级，
+                规范功能识别、方向指引与界面层次，
+                降低用户理解成本，
+                保持不同产品模块之间的视觉一致性。
+            </p>
+
+            <ul class="feature-points">
+                <li>24px Icon System · 图标规范</li>
+                <li>Arrows &amp; Directions · 方向指引</li>
+                <li>User Interface Icons · 功能识别</li>
+                <li>Shadow Tokens · 阴影层级</li>
+            </ul>
+
+        </div>
+
+        <div class="design-visuals">
+
+            <figure>
+
+                <div class="image-frame">
+                    <img
+                        src="biorush-icons.png"
+                        alt="BioRush 图标系统与功能识别规范"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
+
+                <figcaption>
+                    Icon System · 点击查看完整规范
+                </figcaption>
+
+            </figure>
+
+            <figure>
+
+                <div class="image-frame">
+                    <img
+                        src="biorush-effects.png"
+                        alt="BioRush 阴影与视觉层级规范"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
+
+                <figcaption>
+                    Visual Effects · 点击查看完整规范
+                </figcaption>
+
+            </figure>
+
+        </div>
+
+    </div>
+
+
+    <!-- 05 UI Components -->
 
     <div class="feature">
 
@@ -5406,145 +5520,67 @@ figcaption {
                 05 / UI Components
             </div>
 
-            <h3>可复用组件与交互状态</h3>
+            <h3>组件复用与交互规范</h3>
 
             <p>
-                统一导航、按钮、技术卡片、
-                内容模块及页脚等组件的结构与状态，
-                为页面功能复用及后续维护提供规范。
+                建立可复用的导航、按钮、卡片及内容组件，
+                明确组件结构、操作优先级与交互状态，
+                将核心功能沉淀为统一的组件规范，
+                为开发实现、跨页面复用及后续产品迭代提供依据。
             </p>
 
             <ul class="feature-points">
-                <li>Primary / Secondary / Tertiary Buttons</li>
-                <li>Default / Hover / Click States</li>
-                <li>Expandable Technology Cards</li>
-                <li>Navigation & Workflow Components</li>
+                <li>Component Library · 可复用组件库</li>
+                <li>Primary / Secondary / Tertiary · 操作层级</li>
+                <li>Default / Hover / Click · 交互状态</li>
+                <li>Expandable Cards · 可展开卡片</li>
+                <li>Navigation &amp; Workflow · 导航与流程组件</li>
             </ul>
 
         </div>
 
-        <figure>
+        <div class="design-visuals">
 
-            <div class="image-frame contain">
-                <img
-                    src="biorush-ui-components.png"
-                    alt="BioRush UI 组件及交互状态规范"
-                    data-zoom
-                    loading="lazy"
-                >
-            </div>
+            <figure>
 
-            <figcaption>
-                UI Component Specifications
-            </figcaption>
+                <div class="image-frame">
+                    <img
+                        src="biorush-buttons.png"
+                        alt="BioRush 按钮层级、尺寸及交互状态规范"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
 
-        </figure>
+                <figcaption>
+                    Button System · 点击查看完整规范
+                </figcaption>
 
-    </div>
+            </figure>
 
-    <div class="feature">
+            <figure>
 
-        <div>
+                <div class="image-frame">
+                    <img
+                        src="biorush-ui-components.png"
+                        alt="BioRush 可复用界面组件与内容模块规范"
+                        data-zoom
+                        loading="lazy"
+                    >
+                </div>
 
-            <div class="small-label">
-                06 / Accessibility
-            </div>
+                <figcaption>
+                    UI Component Library · 点击查看完整规范
+                </figcaption>
 
-            <h3>无障碍与信息可读性</h3>
-
-            <p>
-                在产品设计中考虑文本对比度、
-                信息层级、交互状态、表单标签及反馈信息，
-                提升不同用户获取专业信息时的可读性与操作清晰度。
-            </p>
-
-            <ul class="feature-points">
-                <li>文本与背景色对比度</li>
-                <li>可识别的导航及交互状态</li>
-                <li>明确的表单标签与反馈</li>
-                <li>一致的信息层级与内容间距</li>
-            </ul>
+            </figure>
 
         </div>
 
-        <figure>
-
-            <div class="image-frame contain">
-                <img
-                    src="biorush-accessibility.png"
-                    alt="BioRush 无障碍设计与色彩对比度检查"
-                    data-zoom
-                    loading="lazy"
-                >
-            </div>
-
-            <figcaption>
-                Accessibility Considerations
-            </figcaption>
-
-        </figure>
-
     </div>
 
-    <div class="document-links">
 
-        <a
-            href="biorush-spec-visual-tone.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Visual Tone ↗
-        </a>
-
-        <a
-            href="biorush-spec-color.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Color System ↗
-        </a>
-
-        <a
-            href="biorush-spec-typography.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Typography ↗
-        </a>
-
-        <a
-            href="biorush-spec-layout.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Layout & Spacing ↗
-        </a>
-
-        <a
-            href="biorush-spec-effects.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Visual Effects ↗
-        </a>
-
-        <a
-            href="biorush-spec-components.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            UI Components ↗
-        </a>
-
-        <a
-            href="biorush-spec-accessibility.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-        >
-            Accessibility ↗
-        </a>
-
-    </div>
+    <!-- Standardization Value -->
 
     <div class="conclusion">
 
@@ -5553,17 +5589,19 @@ figcaption {
         </div>
 
         <h3>
-            从单一页面设计转向统一、可复用的产品规范。
+            从单一页面设计转向可复用的产品体系。
         </h3>
 
         <p>
-            通过统一视觉系统、组件结构与交互规范，
-            为后续开发沟通、内容维护及功能扩展提供结构化参考。
+            将视觉规范、组件结构与交互规则沉淀为可复用的产品资产，
+            减少重复设计与开发沟通成本，
+            为跨页面体验一致性、持续维护及功能扩展建立统一基础。
         </p>
 
     </div>
 
 </section>
+
 
 <!-- ==============================
      10 DELIVERY
