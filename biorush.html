@@ -5162,204 +5162,220 @@ figcaption {
 ================================ -->
 
 
+
 <section id="design-system">
 
     <style>
-        /* ==================================
-           09 / PRODUCT STANDARDIZATION
-        ================================== */
+        /* ========================================
+           09 — PRODUCT STANDARDIZATION
+           ======================================== */
 
-        #design-system .feature {
+        #design-system .ds-card {
             display: grid;
-            grid-template-columns:
-                minmax(0, 45fr)
-                minmax(0, 55fr) !important;
-            align-items: center !important;
+            grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+            align-items: center;
             gap: 32px;
             padding: 28px;
             margin-bottom: 18px;
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: var(--radius);
         }
 
-        #design-system .feature > div {
+        #design-system .ds-copy {
             min-width: 0;
         }
 
-        #design-system .feature .small-label {
+        /* English Label */
+
+        #design-system .ds-label {
             color: var(--accent);
             font-size: 11px;
             font-weight: 600;
             letter-spacing: 1.8px;
+            line-height: 1.5;
             text-transform: uppercase;
-            margin-bottom: 14px;
+            margin: 0 0 14px;
         }
 
-        #design-system .feature h3 {
+        /* Chinese Title */
+
+        #design-system .ds-copy h3 {
             color: var(--text);
-            font-size: 21px;
+            font-size: 22px;
             font-weight: 600;
             line-height: 1.45;
-            margin: 0 0 16px;
+            margin: 0 0 14px;
         }
 
-        #design-system .feature p {
+        /* Description */
+
+        #design-system .ds-copy p {
             color: var(--secondary);
-            font-size: 14px !important;
-            line-height: 1.8;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.85;
             margin: 0 0 20px;
         }
 
-        #design-system .feature-points {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+        /* List — Independent Bullet Style */
 
-        #design-system .feature-points li {
-            position: relative;
-            padding-left: 15px;
-            margin-bottom: 10px;
-            color: var(--secondary);
-            font-size: 13px !important;
-            line-height: 1.7;
-        }
-
-        #design-system .feature-points li::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-        }
-
-        #design-system .feature-points li:last-child {
-            margin-bottom: 0;
-        }
-
-        #design-system .design-visuals {
+        #design-system .ds-list {
             display: flex;
             flex-direction: column;
-            gap: 24px;
-            min-width: 0;
-            width: 100%;
-        }
-
-        #design-system .design-visuals figure {
-            width: 100%;
-            min-width: 0;
-            margin: 0;
-        }
-
-        #design-system .image-frame {
-            width: 100%;
+            gap: 10px;
+            list-style: none !important;
             padding: 0 !important;
-            overflow: hidden;
-            border-radius: 8px;
+            margin: 0 !important;
         }
 
-        /* Single image preview */
+        #design-system .ds-list li {
+            position: relative;
+            display: block;
+            list-style: none !important;
+            padding: 0 0 0 16px !important;
+            margin: 0 !important;
+            color: var(--secondary);
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.65;
+        }
 
-        #design-system .feature img {
+        #design-system .ds-list li::marker {
+            content: "" !important;
+        }
+
+        #design-system .ds-list li::before {
+            content: "" !important;
+            position: absolute;
+            display: block;
+            left: 0;
+            top: 9px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            transform: none !important;
+        }
+
+        #design-system .ds-list li::after {
+            content: none !important;
+            display: none !important;
+        }
+
+        /* Right Visual Area */
+
+        #design-system .ds-visuals {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+            min-width: 0;
+        }
+
+        #design-system .ds-visuals figure {
+            width: 100%;
+            min-width: 0;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        #design-system .ds-image-link {
             display: block;
             width: 100%;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            cursor: zoom-in;
+            text-decoration: none;
+        }
+
+        /* Single Image — Unified Height */
+
+        #design-system .ds-visuals img {
+            display: block;
+            width: 100% !important;
             height: 240px !important;
             max-height: 240px !important;
             object-fit: cover !important;
             object-position: center center !important;
-            border-radius: 8px;
+            border: none;
+            border-radius: 0;
+            margin: 0 !important;
             cursor: zoom-in;
         }
 
-        /* Cards with two images */
+        /* Double Images — Compact Height */
 
-        #design-system .feature:has(
-            .design-visuals figure:nth-of-type(2)
-        ) img {
+        #design-system .ds-card.ds-double .ds-visuals img {
             height: 200px !important;
             max-height: 200px !important;
         }
 
-        #design-system figcaption {
+        /* Image Caption */
+
+        #design-system .ds-visuals figcaption {
             color: var(--muted);
             font-size: 12px;
+            font-weight: 400;
             line-height: 1.6;
             text-align: center;
-            margin-top: 12px;
+            margin: 10px 0 0 !important;
+            padding: 0 !important;
         }
 
-        /* Standardization conclusion */
+        /* Standardization Value */
 
-        #design-system .conclusion {
+        #design-system .ds-conclusion {
             margin-top: 28px;
-            padding: 28px 30px;
-            background: var(--surface);
-            border: none;
-            border-left: 3px solid var(--accent);
-            border-radius: 10px;
         }
 
-        #design-system .conclusion .small-label {
-            color: var(--accent);
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-        }
-
-        #design-system .conclusion h3 {
-            color: var(--text);
-            font-size: 21px;
-            line-height: 1.5;
-            margin: 0 0 14px;
-        }
-
-        #design-system .conclusion p {
-            color: var(--secondary);
-            font-size: 15px;
-            line-height: 1.8;
-            margin: 0;
-        }
-
-        /* Responsive layout */
+        /* Tablet */
 
         @media (max-width: 1100px) {
 
-            #design-system .feature {
+            #design-system .ds-card {
                 gap: 24px;
-                padding: 22px;
+                padding: 24px;
+            }
+
+            #design-system .ds-copy h3 {
+                font-size: 20px;
             }
 
         }
 
+        /* Mobile */
+
         @media (max-width: 768px) {
 
-            #design-system .feature {
-                grid-template-columns:
-                    minmax(0, 1fr) !important;
+            #design-system .ds-card {
+                grid-template-columns: minmax(0, 1fr);
                 gap: 24px;
                 padding: 20px;
             }
 
-            #design-system .design-visuals {
+            #design-system .ds-copy h3 {
+                font-size: 20px;
+            }
+
+            #design-system .ds-copy p {
+                font-size: 14px;
+            }
+
+            #design-system .ds-visuals {
                 gap: 18px;
             }
 
-            #design-system .feature img {
-                height: 220px !important;
-                max-height: 220px !important;
+            #design-system .ds-visuals img {
+                height: 200px !important;
+                max-height: 200px !important;
             }
 
-            #design-system .feature:has(
-                .design-visuals figure:nth-of-type(2)
-            ) img {
+            #design-system .ds-card.ds-double .ds-visuals img {
                 height: 180px !important;
                 max-height: 180px !important;
-            }
-
-            #design-system .conclusion {
-                padding: 22px;
             }
 
         }
@@ -5377,13 +5393,14 @@ figcaption {
 
         <h2>产品标准化与设计系统</h2>
 
-        <div class="section-en">
+        <div class="section-subtitle">
             Visual System, Components &amp; Interaction Standards
         </div>
 
     </div>
 
-    <p class="lead">
+
+    <p class="section-intro">
         为保持各产品模块的一致性与后续扩展能力，
         团队建立统一的视觉规范、布局体系与可复用组件，
         将设计决策沉淀为标准化产品资产，
@@ -5391,26 +5408,25 @@ figcaption {
     </p>
 
 
-    <!-- 01 / COLOR SYSTEM -->
+    <!-- 01 / Color System -->
 
-    <div class="feature">
+    <div class="ds-card">
 
-        <div>
+        <div class="ds-copy">
 
-            <div class="small-label">
+            <div class="ds-label">
                 01 / Color System
             </div>
 
             <h3>色彩系统与语义规范</h3>
 
             <p>
-                以青绿色为品牌主色，
-                结合中性色、警示色与错误状态色，
+                以青绿色为品牌主色，结合中性色、警示色与错误状态色，
                 明确品牌识别、信息强调及操作反馈的使用规则，
                 兼顾专业可信度与信息可读性。
             </p>
 
-            <ul class="feature-points">
+            <ul class="ds-list">
 
                 <li>Primary · 品牌主色</li>
 
@@ -5422,20 +5438,21 @@ figcaption {
 
         </div>
 
-        <div class="design-visuals">
+        <div class="ds-visuals">
 
             <figure>
 
-                <div class="image-frame">
+                <a class="ds-image-link"
+                   href="./biorush-color-system.png"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
                     <img
-                        src="biorush-color.png"
+                        src="./biorush-color-system.png"
                         alt="BioRush Color System 色彩系统"
-                        data-zoom
-                        loading="lazy"
-                    >
+                        loading="lazy">
 
-                </div>
+                </a>
 
                 <figcaption>
                     Color System · 点击查看完整规范
@@ -5448,26 +5465,25 @@ figcaption {
     </div>
 
 
-    <!-- 02 / TYPOGRAPHY -->
+    <!-- 02 / Typography -->
 
-    <div class="feature">
+    <div class="ds-card">
 
-        <div>
+        <div class="ds-copy">
 
-            <div class="small-label">
+            <div class="ds-label">
                 02 / Typography
             </div>
 
             <h3>字体与信息层级</h3>
 
             <p>
-                统一标题、正文、辅助信息及按钮文本的
-                字号、字重与行高，
+                统一标题、正文、辅助信息及按钮文本的字号、字重与行高，
                 建立清晰的信息阅读层级，
                 保障专业科学内容的可读性与结构化表达。
             </p>
 
-            <ul class="feature-points">
+            <ul class="ds-list">
 
                 <li>Roboto Typeface · 统一字体</li>
 
@@ -5479,20 +5495,21 @@ figcaption {
 
         </div>
 
-        <div class="design-visuals">
+        <div class="ds-visuals">
 
             <figure>
 
-                <div class="image-frame">
+                <a class="ds-image-link"
+                   href="./biorush-typography.png"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
                     <img
-                        src="biorush-typography.png"
-                        alt="BioRush Typography System 字体规范"
-                        data-zoom
-                        loading="lazy"
-                    >
+                        src="./biorush-typography.png"
+                        alt="BioRush Typography 字体系统"
+                        loading="lazy">
 
-                </div>
+                </a>
 
                 <figcaption>
                     Typography System · 点击查看完整规范
@@ -5505,13 +5522,13 @@ figcaption {
     </div>
 
 
-    <!-- 03 / LAYOUT & SPACING -->
+    <!-- 03 / Layout & Spacing -->
 
-    <div class="feature">
+    <div class="ds-card">
 
-        <div>
+        <div class="ds-copy">
 
-            <div class="small-label">
+            <div class="ds-label">
                 03 / Layout &amp; Spacing
             </div>
 
@@ -5523,7 +5540,7 @@ figcaption {
                 支持跨页面内容复用与后续功能扩展。
             </p>
 
-            <ul class="feature-points">
+            <ul class="ds-list">
 
                 <li>1280px Desktop Grid · 桌面栅格</li>
 
@@ -5537,20 +5554,21 @@ figcaption {
 
         </div>
 
-        <div class="design-visuals">
+        <div class="ds-visuals">
 
             <figure>
 
-                <div class="image-frame">
+                <a class="ds-image-link"
+                   href="./biorush-layout-spacing.png"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
                     <img
-                        src="biorush-layout-spacing.png"
+                        src="./biorush-layout-spacing.png"
                         alt="BioRush Layout and Spacing 布局与间距体系"
-                        data-zoom
-                        loading="lazy"
-                    >
+                        loading="lazy">
 
-                </div>
+                </a>
 
                 <figcaption>
                     Layout &amp; Spacing · 点击查看完整规范
@@ -5563,13 +5581,13 @@ figcaption {
     </div>
 
 
-    <!-- 04 / VISUAL ELEMENTS -->
+    <!-- 04 / Visual Elements -->
 
-    <div class="feature">
+    <div class="ds-card ds-double">
 
-        <div>
+        <div class="ds-copy">
 
-            <div class="small-label">
+            <div class="ds-label">
                 04 / Visual Elements
             </div>
 
@@ -5582,7 +5600,7 @@ figcaption {
                 保持不同产品模块之间的视觉一致性。
             </p>
 
-            <ul class="feature-points">
+            <ul class="ds-list">
 
                 <li>24px Icon System · 图标规范</li>
 
@@ -5596,20 +5614,21 @@ figcaption {
 
         </div>
 
-        <div class="design-visuals">
+        <div class="ds-visuals">
 
             <figure>
 
-                <div class="image-frame">
+                <a class="ds-image-link"
+                   href="./biorush-icons.png"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
                     <img
-                        src="biorush-icons.png"
+                        src="./biorush-icons.png"
                         alt="BioRush Icon System 图标规范"
-                        data-zoom
-                        loading="lazy"
-                    >
+                        loading="lazy">
 
-                </div>
+                </a>
 
                 <figcaption>
                     Icon System · 点击查看完整规范
@@ -5619,16 +5638,17 @@ figcaption {
 
             <figure>
 
-                <div class="image-frame">
+                <a class="ds-image-link"
+                   href="./biorush-effects.png"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
                     <img
-                        src="biorush-effects.png"
-                        alt="BioRush Visual Effects 阴影与视觉层级"
-                        data-zoom
-                        loading="lazy"
-                    >
+                        src="./biorush-effects.png"
+                        alt="BioRush Visual Effects 视觉效果"
+                        loading="lazy">
 
-                </div>
+                </a>
 
                 <figcaption>
                     Visual Effects · 点击查看完整规范
@@ -5641,13 +5661,13 @@ figcaption {
     </div>
 
 
-    <!-- 05 / UI COMPONENTS -->
+    <!-- 05 / UI Components -->
 
-    <div class="feature">
+    <div class="ds-card ds-double">
 
-        <div>
+        <div class="ds-copy">
 
-            <div class="small-label">
+            <div class="ds-label">
                 05 / UI Components
             </div>
 
@@ -5660,7 +5680,7 @@ figcaption {
                 为开发实现、跨页面复用及后续产品迭代提供依据。
             </p>
 
-            <ul class="feature-points">
+            <ul class="ds-list">
 
                 <li>Component Library · 可复用组件库</li>
 
@@ -5676,20 +5696,21 @@ figcaption {
 
         </div>
 
-        <div class="design-visuals">
+        <div class="ds-visuals">
 
             <figure>
 
-                <div class="image-frame">
+                <a class="ds-image-link"
+                   href="./biorush-buttons.png"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
                     <img
-                        src="biorush-buttons.png"
-                        alt="BioRush Button System 按钮规范"
-                        data-zoom
-                        loading="lazy"
-                    >
+                        src="./biorush-buttons.png"
+                        alt="BioRush Button System 按钮系统"
+                        loading="lazy">
 
-                </div>
+                </a>
 
                 <figcaption>
                     Button System · 点击查看完整规范
@@ -5699,16 +5720,17 @@ figcaption {
 
             <figure>
 
-                <div class="image-frame">
+                <a class="ds-image-link"
+                   href="./biorush-ui-components.png"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
                     <img
-                        src="biorush-ui-components.png"
+                        src="./biorush-ui-components.png"
                         alt="BioRush UI Component Library 组件库"
-                        data-zoom
-                        loading="lazy"
-                    >
+                        loading="lazy">
 
-                </div>
+                </a>
 
                 <figcaption>
                     UI Component Library · 点击查看完整规范
@@ -5723,7 +5745,7 @@ figcaption {
 
     <!-- Standardization Value -->
 
-    <div class="conclusion">
+    <div class="conclusion ds-conclusion">
 
         <div class="small-label">
             Standardization Value
@@ -5742,6 +5764,7 @@ figcaption {
     </div>
 
 </section>
+
 
 
 
