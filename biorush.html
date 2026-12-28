@@ -5162,6 +5162,7 @@ figcaption {
 ================================ -->
 
 
+
 <section id="design-system">
 
     <style>
@@ -5276,16 +5277,6 @@ figcaption {
             padding: 0 !important;
         }
 
-        #design-system .design-visuals a {
-            display: block;
-            width: 100%;
-            border: none;
-            text-decoration: none;
-            background: transparent;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
         #design-system .feature .design-visuals img {
             display: block;
             width: 100% !important;
@@ -5299,8 +5290,13 @@ figcaption {
             transition: opacity 0.2s ease;
         }
 
-        #design-system .design-visuals a:hover img {
+        #design-system .design-visuals img:hover {
             opacity: 0.92;
+        }
+
+        #design-system .design-visuals img:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
         }
 
         #design-system .feature:has(
@@ -5470,16 +5466,11 @@ figcaption {
 
             <figure>
 
-                <a href="./biorush-color-system.png"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img
-                        src="./biorush-color-system.png"
-                        alt="BioRush Color System 色彩系统与语义规范"
-                        loading="lazy">
-
-                </a>
+                <img
+                    src="./biorush-color-system.png"
+                    alt="BioRush Color System 色彩系统与语义规范"
+                    loading="lazy"
+                    data-zoom>
 
                 <figcaption>
                     Color System · 点击查看完整规范
@@ -5523,16 +5514,11 @@ figcaption {
 
             <figure>
 
-                <a href="./biorush-typography.png"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img
-                        src="./biorush-typography.png"
-                        alt="BioRush Typography System 字体规范"
-                        loading="lazy">
-
-                </a>
+                <img
+                    src="./biorush-typography.png"
+                    alt="BioRush Typography System 字体规范"
+                    loading="lazy"
+                    data-zoom>
 
                 <figcaption>
                     Typography System · 点击查看完整规范
@@ -5577,16 +5563,11 @@ figcaption {
 
             <figure>
 
-                <a href="./biorush-layout-spacing.png"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img
-                        src="./biorush-layout-spacing.png"
-                        alt="BioRush Layout and Spacing 布局与间距规范"
-                        loading="lazy">
-
-                </a>
+                <img
+                    src="./biorush-layout-spacing.png"
+                    alt="BioRush Layout and Spacing 布局与间距规范"
+                    loading="lazy"
+                    data-zoom>
 
                 <figcaption>
                     Layout &amp; Spacing · 点击查看完整规范
@@ -5630,16 +5611,11 @@ figcaption {
 
             <figure>
 
-                <a href="./biorush-icons.png"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img
-                        src="./biorush-icons.png"
-                        alt="BioRush Icon System 图标系统"
-                        loading="lazy">
-
-                </a>
+                <img
+                    src="./biorush-icons.png"
+                    alt="BioRush Icon System 图标系统"
+                    loading="lazy"
+                    data-zoom>
 
                 <figcaption>
                     Icon System · 点击查看完整规范
@@ -5649,16 +5625,11 @@ figcaption {
 
             <figure>
 
-                <a href="./biorush-effects.png"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img
-                        src="./biorush-effects.png"
-                        alt="BioRush Visual Effects 阴影与视觉层级规范"
-                        loading="lazy">
-
-                </a>
+                <img
+                    src="./biorush-effects.png"
+                    alt="BioRush Visual Effects 阴影与视觉层级规范"
+                    loading="lazy"
+                    data-zoom>
 
                 <figcaption>
                     Visual Effects · 点击查看完整规范
@@ -5703,16 +5674,11 @@ figcaption {
 
             <figure>
 
-                <a href="./biorush-buttons.png"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img
-                        src="./biorush-buttons.png"
-                        alt="BioRush Button System 按钮与交互状态规范"
-                        loading="lazy">
-
-                </a>
+                <img
+                    src="./biorush-buttons.png"
+                    alt="BioRush Button System 按钮与交互状态规范"
+                    loading="lazy"
+                    data-zoom>
 
                 <figcaption>
                     Button System · 点击查看完整规范
@@ -5722,16 +5688,11 @@ figcaption {
 
             <figure>
 
-                <a href="./biorush-ui-components.png"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img
-                        src="./biorush-ui-components.png"
-                        alt="BioRush UI Component Library 组件体系"
-                        loading="lazy">
-
-                </a>
+                <img
+                    src="./biorush-ui-components.png"
+                    alt="BioRush UI Component Library 组件体系"
+                    loading="lazy"
+                    data-zoom>
 
                 <figcaption>
                     UI Component Library · 点击查看完整规范
@@ -5765,6 +5726,7 @@ figcaption {
     </div>
 
 </section>
+
 
 
 <!-- ==============================
