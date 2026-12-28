@@ -5162,19 +5162,16 @@ figcaption {
 ================================ -->
 
 
-
 <section id="design-system">
 
     <style>
-        /* ========================================
-           09 — PRODUCT STANDARDIZATION
-           ======================================== */
+        /* Section 09 – Product Standardization & Design System */
 
-        #design-system .ds-card {
+        #design-system .feature {
             display: grid;
             grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
             align-items: center;
-            gap: 32px;
+            gap: 36px;
             padding: 28px;
             margin-bottom: 18px;
             background: var(--surface);
@@ -5182,200 +5179,231 @@ figcaption {
             border-radius: var(--radius);
         }
 
-        #design-system .ds-copy {
+        #design-system .design-intro {
+            color: var(--secondary);
+            font-size: 16px;
+            line-height: 1.9;
+            margin: 0 0 28px;
+        }
+
+        #design-system .design-copy {
             min-width: 0;
         }
 
-        /* English Label */
-
-        #design-system .ds-label {
+        #design-system .design-copy .small-label {
             color: var(--accent);
             font-size: 11px;
             font-weight: 600;
-            letter-spacing: 1.8px;
-            line-height: 1.5;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            margin: 0 0 14px;
+            margin: 0 0 18px;
         }
 
-        /* Chinese Title */
-
-        #design-system .ds-copy h3 {
+        #design-system .design-copy h3 {
             color: var(--text);
             font-size: 22px;
             font-weight: 600;
-            line-height: 1.45;
-            margin: 0 0 14px;
+            line-height: 1.5;
+            margin: 0 0 16px;
         }
 
-        /* Description */
-
-        #design-system .ds-copy p {
+        #design-system .design-copy p {
             color: var(--secondary);
             font-size: 15px;
             font-weight: 400;
             line-height: 1.85;
-            margin: 0 0 20px;
+            margin: 0 0 22px;
         }
 
-        /* List — Independent Bullet Style */
+        /* Unified list styling – prevent duplicate bullets */
 
-        #design-system .ds-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+        #design-system .design-copy ul {
             list-style: none !important;
             padding: 0 !important;
             margin: 0 !important;
         }
 
-        #design-system .ds-list li {
+        #design-system .design-copy li {
             position: relative;
-            display: block;
             list-style: none !important;
             padding: 0 0 0 16px !important;
-            margin: 0 !important;
+            margin: 0 0 10px !important;
             color: var(--secondary);
             font-size: 14px;
             font-weight: 400;
-            line-height: 1.65;
+            line-height: 1.75;
         }
 
-        #design-system .ds-list li::marker {
-            content: "" !important;
+        #design-system .design-copy li:last-child {
+            margin-bottom: 0 !important;
         }
 
-        #design-system .ds-list li::before {
+        #design-system .design-copy li::marker {
+            content: "";
+        }
+
+        #design-system .design-copy li::before {
             content: "" !important;
             position: absolute;
-            display: block;
             left: 0;
-            top: 9px;
+            top: 10px;
             width: 4px;
             height: 4px;
             border-radius: 50%;
             background: var(--accent);
-            transform: none !important;
         }
 
-        #design-system .ds-list li::after {
+        #design-system .design-copy li::after {
             content: none !important;
             display: none !important;
         }
 
-        /* Right Visual Area */
+        /* Design specification image previews */
 
-        #design-system .ds-visuals {
+        #design-system .design-visuals {
             display: flex;
             flex-direction: column;
             justify-content: center;
-            gap: 20px;
+            gap: 22px;
             min-width: 0;
+            width: 100%;
         }
 
-        #design-system .ds-visuals figure {
+        #design-system .design-visuals figure {
             width: 100%;
             min-width: 0;
             margin: 0 !important;
             padding: 0 !important;
         }
 
-        #design-system .ds-image-link {
+        #design-system .design-visuals a {
             display: block;
             width: 100%;
-            overflow: hidden;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: #ffffff;
-            cursor: zoom-in;
+            border: none;
             text-decoration: none;
+            background: transparent;
+            border-radius: 8px;
+            overflow: hidden;
         }
 
-        /* Single Image — Unified Height */
-
-        #design-system .ds-visuals img {
+        #design-system .feature .design-visuals img {
             display: block;
             width: 100% !important;
             height: 240px !important;
             max-height: 240px !important;
             object-fit: cover !important;
             object-position: center center !important;
-            border: none;
-            border-radius: 0;
-            margin: 0 !important;
+            border: 1px solid var(--border);
+            border-radius: 8px;
             cursor: zoom-in;
+            transition: opacity 0.2s ease;
         }
 
-        /* Double Images — Compact Height */
+        #design-system .design-visuals a:hover img {
+            opacity: 0.92;
+        }
 
-        #design-system .ds-card.ds-double .ds-visuals img {
+        #design-system .feature:has(
+            .design-visuals figure:nth-of-type(2)
+        ) .design-visuals img {
             height: 200px !important;
             max-height: 200px !important;
         }
 
-        /* Image Caption */
-
-        #design-system .ds-visuals figcaption {
+        #design-system .design-visuals figcaption {
             color: var(--muted);
             font-size: 12px;
             font-weight: 400;
             line-height: 1.6;
             text-align: center;
             margin: 10px 0 0 !important;
-            padding: 0 !important;
         }
 
         /* Standardization Value */
 
-        #design-system .ds-conclusion {
+        #design-system .conclusion {
             margin-top: 28px;
+            padding: 28px 30px;
+            background: var(--surface);
+            border: none;
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
         }
 
-        /* Tablet */
+        #design-system .conclusion .small-label {
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0 0 14px;
+        }
 
-        @media (max-width: 1100px) {
+        #design-system .conclusion h3 {
+            color: var(--text);
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin: 0 0 12px;
+        }
 
-            #design-system .ds-card {
+        #design-system .conclusion p {
+            color: var(--secondary);
+            font-size: 15px;
+            line-height: 1.85;
+            margin: 0;
+        }
+
+        /* Responsive layout */
+
+        @media (max-width: 1024px) {
+
+            #design-system .feature {
                 gap: 24px;
                 padding: 24px;
             }
 
-            #design-system .ds-copy h3 {
+            #design-system .design-copy h3 {
                 font-size: 20px;
+            }
+
+            #design-system .feature .design-visuals img {
+                height: 220px !important;
+                max-height: 220px !important;
+            }
+
+            #design-system .feature:has(
+                .design-visuals figure:nth-of-type(2)
+            ) .design-visuals img {
+                height: 180px !important;
+                max-height: 180px !important;
             }
 
         }
 
-        /* Mobile */
-
         @media (max-width: 768px) {
 
-            #design-system .ds-card {
-                grid-template-columns: minmax(0, 1fr);
+            #design-system .feature {
+                grid-template-columns: minmax(0, 1fr) !important;
                 gap: 24px;
                 padding: 20px;
             }
 
-            #design-system .ds-copy h3 {
-                font-size: 20px;
-            }
-
-            #design-system .ds-copy p {
-                font-size: 14px;
-            }
-
-            #design-system .ds-visuals {
+            #design-system .design-visuals {
                 gap: 18px;
             }
 
-            #design-system .ds-visuals img {
-                height: 200px !important;
-                max-height: 200px !important;
+            #design-system .feature .design-visuals img,
+            #design-system .feature:has(
+                .design-visuals figure:nth-of-type(2)
+            ) .design-visuals img {
+                height: auto !important;
+                max-height: none !important;
+                object-fit: contain !important;
             }
 
-            #design-system .ds-card.ds-double .ds-visuals img {
-                height: 180px !important;
-                max-height: 180px !important;
+            #design-system .conclusion {
+                padding: 22px;
             }
 
         }
@@ -5393,63 +5421,62 @@ figcaption {
 
         <h2>产品标准化与设计系统</h2>
 
-        <div class="section-subtitle">
+        <div class="section-subtitle"
+             style="color:var(--muted); font-size:14px;">
             Visual System, Components &amp; Interaction Standards
         </div>
 
     </div>
 
 
-    <p class="section-intro">
-        为保持各产品模块的一致性与后续扩展能力，
-        团队建立统一的视觉规范、布局体系与可复用组件，
-        将设计决策沉淀为标准化产品资产，
-        为开发交付、内容维护及功能迭代提供统一依据。
+    <!-- Section Introduction -->
+
+    <p class="design-intro">
+        围绕视觉规范、布局规则、组件结构及交互状态，
+        建立统一的产品设计标准，
+        将页面级设计决策沉淀为可复用的规范资产，
+        为开发实现、跨页面协作及持续迭代提供明确依据。
     </p>
 
 
-    <!-- 01 / Color System -->
+    <!-- 01 Color System -->
 
-    <div class="ds-card">
+    <div class="feature">
 
-        <div class="ds-copy">
+        <div class="design-copy">
 
-            <div class="ds-label">
+            <div class="small-label">
                 01 / Color System
             </div>
 
             <h3>色彩系统与语义规范</h3>
 
             <p>
-                以青绿色为品牌主色，结合中性色、警示色与错误状态色，
-                明确品牌识别、信息强调及操作反馈的使用规则，
-                兼顾专业可信度与信息可读性。
+                建立以品牌主色、中性色及语义色为核心的色彩体系，
+                明确不同颜色在操作引导、信息强调及状态反馈中的使用边界，
+                避免色彩使用的随意性与语义冲突。
             </p>
 
-            <ul class="ds-list">
-
-                <li>Primary · 品牌主色</li>
-
-                <li>Neutral · 基础界面</li>
-
-                <li>Warning / Danger · 语义状态</li>
-
+            <ul>
+                <li>Brand Colors · 品牌识别与主要操作</li>
+                <li>Neutral Colors · 界面基础与信息层级</li>
+                <li>Semantic Colors · 警示与错误状态</li>
+                <li>Color Tokens · 标准化色值管理</li>
             </ul>
 
         </div>
 
-        <div class="ds-visuals">
+        <div class="design-visuals">
 
             <figure>
 
-                <a class="ds-image-link"
-                   href="./biorush-color-system.png"
+                <a href="./biorush-color-system.png"
                    target="_blank"
                    rel="noopener noreferrer">
 
                     <img
                         src="./biorush-color-system.png"
-                        alt="BioRush Color System 色彩系统"
+                        alt="BioRush Color System 色彩系统与语义规范"
                         loading="lazy">
 
                 </a>
@@ -5465,48 +5492,44 @@ figcaption {
     </div>
 
 
-    <!-- 02 / Typography -->
+    <!-- 02 Typography -->
 
-    <div class="ds-card">
+    <div class="feature">
 
-        <div class="ds-copy">
+        <div class="design-copy">
 
-            <div class="ds-label">
+            <div class="small-label">
                 02 / Typography
             </div>
 
-            <h3>字体与信息层级</h3>
+            <h3>字体规范与信息层级</h3>
 
             <p>
-                统一标题、正文、辅助信息及按钮文本的字号、字重与行高，
-                建立清晰的信息阅读层级，
-                保障专业科学内容的可读性与结构化表达。
+                针对标题、正文、辅助信息及操作文本建立分级字体规范，
+                明确字号、字重与行高的组合规则，
+                形成可跨页面复用的文本样式体系。
             </p>
 
-            <ul class="ds-list">
-
-                <li>Roboto Typeface · 统一字体</li>
-
-                <li>Heading &amp; Body · 信息层级</li>
-
-                <li>Typography Tokens · 字体规范</li>
-
+            <ul>
+                <li>Roboto Typeface · 统一字体基准</li>
+                <li>Type Scale · 标题与正文分级</li>
+                <li>Text Styles · 字号、字重与行高规范</li>
+                <li>Button Typography · 操作文本标准</li>
             </ul>
 
         </div>
 
-        <div class="ds-visuals">
+        <div class="design-visuals">
 
             <figure>
 
-                <a class="ds-image-link"
-                   href="./biorush-typography.png"
+                <a href="./biorush-typography.png"
                    target="_blank"
                    rel="noopener noreferrer">
 
                     <img
                         src="./biorush-typography.png"
-                        alt="BioRush Typography 字体系统"
+                        alt="BioRush Typography System 字体规范"
                         loading="lazy">
 
                 </a>
@@ -5522,50 +5545,45 @@ figcaption {
     </div>
 
 
-    <!-- 03 / Layout & Spacing -->
+    <!-- 03 Layout & Spacing -->
 
-    <div class="ds-card">
+    <div class="feature">
 
-        <div class="ds-copy">
+        <div class="design-copy">
 
-            <div class="ds-label">
+            <div class="small-label">
                 03 / Layout &amp; Spacing
             </div>
 
-            <h3>布局与间距体系</h3>
+            <h3>布局规则与间距体系</h3>
 
             <p>
-                基于 1280px 桌面布局及标准化间距体系，
-                统一页面结构、内容模块与组件之间的对齐规则，
-                支持跨页面内容复用与后续功能扩展。
+                以1280px桌面栅格为布局基准，
+                定义页面容器、内容区块及组件之间的对齐与间距规则，
+                通过标准化布局参数约束页面结构，
+                减少重复布局决策。
             </p>
 
-            <ul class="ds-list">
-
-                <li>1280px Desktop Grid · 桌面栅格</li>
-
-                <li>Layout Alignment · 布局对齐</li>
-
-                <li>Spacing Tokens · 标准化间距</li>
-
-                <li>8 / 16 / 24 / 36 / 48 / 80px</li>
-
+            <ul>
+                <li>1280px Desktop Grid · 桌面布局基准</li>
+                <li>Layout Alignment · 内容对齐规则</li>
+                <li>Spacing Tokens · 标准化间距参数</li>
+                <li>8 / 16 / 24 / 36 / 48 / 80px · 间距尺度</li>
             </ul>
 
         </div>
 
-        <div class="ds-visuals">
+        <div class="design-visuals">
 
             <figure>
 
-                <a class="ds-image-link"
-                   href="./biorush-layout-spacing.png"
+                <a href="./biorush-layout-spacing.png"
                    target="_blank"
                    rel="noopener noreferrer">
 
                     <img
                         src="./biorush-layout-spacing.png"
-                        alt="BioRush Layout and Spacing 布局与间距体系"
+                        alt="BioRush Layout and Spacing 布局与间距规范"
                         loading="lazy">
 
                 </a>
@@ -5581,51 +5599,44 @@ figcaption {
     </div>
 
 
-    <!-- 04 / Visual Elements -->
+    <!-- 04 Visual Elements -->
 
-    <div class="ds-card ds-double">
+    <div class="feature">
 
-        <div class="ds-copy">
+        <div class="design-copy">
 
-            <div class="ds-label">
+            <div class="small-label">
                 04 / Visual Elements
             </div>
 
-            <h3>图标与视觉层级</h3>
+            <h3>图标规范与视觉层级</h3>
 
             <p>
-                统一图标尺寸、视觉风格及阴影层级，
-                规范功能识别、方向指引与界面层次，
-                降低用户理解成本，
-                保持不同产品模块之间的视觉一致性。
+                建立统一的图标尺寸、功能语义及阴影层级规范，
+                明确方向指引、功能操作与界面层次的视觉表达规则，
+                确保相同功能采用一致的视觉语言。
             </p>
 
-            <ul class="ds-list">
-
-                <li>24px Icon System · 图标规范</li>
-
-                <li>Arrows &amp; Directions · 方向指引</li>
-
-                <li>User Interface Icons · 功能识别</li>
-
-                <li>Shadow Tokens · 阴影层级</li>
-
+            <ul>
+                <li>24px Icon System · 图标尺寸基准</li>
+                <li>Directional Icons · 导航与方向指引</li>
+                <li>Functional Icons · 功能语义映射</li>
+                <li>Shadow Tokens · 界面层级与视觉深度</li>
             </ul>
 
         </div>
 
-        <div class="ds-visuals">
+        <div class="design-visuals">
 
             <figure>
 
-                <a class="ds-image-link"
-                   href="./biorush-icons.png"
+                <a href="./biorush-icons.png"
                    target="_blank"
                    rel="noopener noreferrer">
 
                     <img
                         src="./biorush-icons.png"
-                        alt="BioRush Icon System 图标规范"
+                        alt="BioRush Icon System 图标系统"
                         loading="lazy">
 
                 </a>
@@ -5638,14 +5649,13 @@ figcaption {
 
             <figure>
 
-                <a class="ds-image-link"
-                   href="./biorush-effects.png"
+                <a href="./biorush-effects.png"
                    target="_blank"
                    rel="noopener noreferrer">
 
                     <img
                         src="./biorush-effects.png"
-                        alt="BioRush Visual Effects 视觉效果"
+                        alt="BioRush Visual Effects 阴影与视觉层级规范"
                         loading="lazy">
 
                 </a>
@@ -5661,53 +5671,45 @@ figcaption {
     </div>
 
 
-    <!-- 05 / UI Components -->
+    <!-- 05 UI Components -->
 
-    <div class="ds-card ds-double">
+    <div class="feature">
 
-        <div class="ds-copy">
+        <div class="design-copy">
 
-            <div class="ds-label">
+            <div class="small-label">
                 05 / UI Components
             </div>
 
-            <h3>组件复用与交互规范</h3>
+            <h3>组件体系与交互规范</h3>
 
             <p>
-                建立可复用的导航、按钮、卡片及内容组件，
-                明确组件结构、操作优先级与交互状态，
-                将核心功能沉淀为统一的组件规范，
-                为开发实现、跨页面复用及后续产品迭代提供依据。
+                将高频功能抽象为可复用组件，
+                明确组件结构、操作优先级、交互状态及适用场景，
+                使导航、按钮、卡片与内容模块具备统一的设计及实现规则。
             </p>
 
-            <ul class="ds-list">
-
-                <li>Component Library · 可复用组件库</li>
-
-                <li>Primary / Secondary / Tertiary · 操作层级</li>
-
-                <li>Default / Hover / Click · 交互状态</li>
-
-                <li>Expandable Cards · 可展开卡片</li>
-
-                <li>Navigation &amp; Workflow · 导航与流程组件</li>
-
+            <ul>
+                <li>Component Library · 通用组件沉淀</li>
+                <li>Primary / Secondary / Tertiary · 操作优先级</li>
+                <li>Default / Hover / Click · 交互状态定义</li>
+                <li>Expandable Cards · 内容展开与收起规则</li>
+                <li>Navigation &amp; Workflow · 导航与流程交互</li>
             </ul>
 
         </div>
 
-        <div class="ds-visuals">
+        <div class="design-visuals">
 
             <figure>
 
-                <a class="ds-image-link"
-                   href="./biorush-buttons.png"
+                <a href="./biorush-buttons.png"
                    target="_blank"
                    rel="noopener noreferrer">
 
                     <img
                         src="./biorush-buttons.png"
-                        alt="BioRush Button System 按钮系统"
+                        alt="BioRush Button System 按钮与交互状态规范"
                         loading="lazy">
 
                 </a>
@@ -5720,14 +5722,13 @@ figcaption {
 
             <figure>
 
-                <a class="ds-image-link"
-                   href="./biorush-ui-components.png"
+                <a href="./biorush-ui-components.png"
                    target="_blank"
                    rel="noopener noreferrer">
 
                     <img
                         src="./biorush-ui-components.png"
-                        alt="BioRush UI Component Library 组件库"
+                        alt="BioRush UI Component Library 组件体系"
                         loading="lazy">
 
                 </a>
@@ -5745,27 +5746,25 @@ figcaption {
 
     <!-- Standardization Value -->
 
-    <div class="conclusion ds-conclusion">
+    <div class="conclusion">
 
         <div class="small-label">
             Standardization Value
         </div>
 
         <h3>
-            从单一页面设计转向可复用的产品体系。
+            从页面级设计交付转向体系化产品资产。
         </h3>
 
         <p>
-            将视觉规范、组件结构与交互规则沉淀为可复用的产品资产，
-            减少重复设计与开发沟通成本，
-            为跨页面体验一致性、持续维护及功能扩展建立统一基础。
+            形成覆盖基础设计参数、通用组件及交互规则的标准化体系，
+            统一设计与开发的实现依据，
+            为降低重复设计成本、保障交付一致性及支持后续功能扩展奠定基础。
         </p>
 
     </div>
 
 </section>
-
-
 
 
 <!-- ==============================
