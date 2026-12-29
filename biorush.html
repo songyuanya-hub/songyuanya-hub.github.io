@@ -5734,31 +5734,68 @@ figcaption {
 ================================ -->
 
 
+
 <section id="delivery">
 
     <style>
         /* Section 10 — Project Delivery & Reflection */
 
-        #delivery .delivery-subheading {
-            margin-top: 40px;
-            margin-bottom: 24px;
+        #delivery .delivery-intro {
+            color: var(--secondary);
+            font-size: 16px;
+            line-height: 1.9;
+            margin: 0 0 28px;
+        }
+
+        #delivery .delivery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        #delivery .delivery-card {
+            min-width: 0;
+            padding: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        #delivery .delivery-label {
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            line-height: 1.6;
+            text-transform: uppercase;
+            margin: 0 0 14px;
+        }
+
+        #delivery .delivery-card h3 {
+            color: var(--text);
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin: 0 0 14px;
         }
 
         #delivery .delivery-checklist {
             list-style: none;
             padding: 0;
-            margin: 16px 0 0;
+            margin: 0;
         }
 
         #delivery .delivery-checklist li {
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 16px 0;
-            border-bottom: 1px solid var(--border);
+            gap: 14px;
+            padding: 17px 0;
+            margin: 0;
             color: var(--text);
             font-size: 15px;
             line-height: 1.7;
+            border-bottom: 1px solid var(--border);
         }
 
         #delivery .delivery-checklist li:last-child {
@@ -5766,18 +5803,26 @@ figcaption {
             padding-bottom: 0;
         }
 
-        #delivery .delivery-check-icon {
+        #delivery .delivery-check {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 20px;
-            height: 20px;
-            flex: 0 0 20px;
+            flex: 0 0 21px;
+            width: 21px;
+            height: 21px;
+            color: var(--accent);
             border: 1px solid rgba(228, 90, 188, 0.5);
             border-radius: 50%;
-            color: var(--accent);
             font-size: 12px;
-            font-weight: 500;
+            line-height: 1;
+        }
+
+        #delivery .delivery-subheading {
+            color: var(--text);
+            font-size: 21px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin: 40px 0 24px;
         }
 
         #delivery .contribution-card {
@@ -5791,7 +5836,7 @@ figcaption {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 24px;
-            padding: 24px 0 28px;
+            padding: 22px 0 30px;
             border-bottom: 1px solid var(--border);
         }
 
@@ -5804,18 +5849,18 @@ figcaption {
             font-size: 36px;
             font-weight: 600;
             line-height: 1.2;
-            letter-spacing: -1px;
-            margin-bottom: 10px;
+            margin: 0 0 12px;
         }
 
-        #delivery .contribution-label {
+        #delivery .contribution-caption {
             color: var(--secondary);
             font-size: 14px;
             line-height: 1.7;
+            margin: 0;
         }
 
         #delivery .contribution-item {
-            padding: 24px 0;
+            padding: 26px 0;
             border-bottom: 1px solid var(--border);
         }
 
@@ -5824,12 +5869,12 @@ figcaption {
             padding-bottom: 0;
         }
 
-        #delivery .contribution-item h4 {
+        #delivery .contribution-item h3 {
             color: var(--text);
             font-size: 17px;
             font-weight: 600;
-            line-height: 1.6;
-            margin: 0 0 10px;
+            line-height: 1.5;
+            margin: 0 0 12px;
         }
 
         #delivery .contribution-item p {
@@ -5845,34 +5890,67 @@ figcaption {
         }
 
         #delivery .delivery-reflection {
-            margin-bottom: 24px;
+            padding: 28px 30px;
+            background: var(--surface);
+            border-left: 3px solid var(--accent);
+            border-radius: 10px;
         }
 
-        #delivery .delivery-reflection:last-of-type {
-            margin-bottom: 0;
+        #delivery .delivery-reflection h3 {
+            color: var(--text);
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.6;
+            margin: 0 0 14px;
+        }
+
+        #delivery .delivery-reflection p {
+            color: var(--secondary);
+            font-size: 15px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        #delivery .delivery-reflection p + p {
+            margin-top: 14px;
+        }
+
+        #delivery .delivery-reflection strong {
+            color: var(--text);
+            font-weight: 600;
         }
 
         @media (max-width: 768px) {
 
-            #delivery .delivery-subheading {
-                margin-top: 32px;
-                margin-bottom: 20px;
+            #delivery .delivery-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
             }
 
+            #delivery .delivery-card,
             #delivery .contribution-card {
                 padding: 22px;
             }
 
             #delivery .contribution-metrics {
-                gap: 16px;
+                gap: 12px;
+                padding: 18px 0 24px;
             }
 
             #delivery .contribution-number {
-                font-size: 28px;
+                font-size: 30px;
             }
 
-            #delivery .contribution-label {
+            #delivery .contribution-caption {
                 font-size: 13px;
+            }
+
+            #delivery .delivery-subheading {
+                margin: 32px 0 20px;
+            }
+
+            #delivery .delivery-reflection {
+                padding: 24px;
             }
 
         }
@@ -5891,7 +5969,7 @@ figcaption {
         <h2>项目交付与总结</h2>
 
         <div class="section-en">
-            Deliverables, Individual Contribution &amp; Next Steps
+            Deliverables, Individual Contribution &amp; Reflection
         </div>
 
     </div>
@@ -5899,28 +5977,21 @@ figcaption {
 
     <!-- Section Introduction -->
 
-    <p class="lead">
-        项目完成产品策划、交互原型及设计规范交付，
-        为 BioRush 技术商业化信息平台的后续开发与实施提供依据。
+    <p class="delivery-intro">
+        团队完成从前期研究、产品规划到高保真原型及设计规范的方案交付，
+        为 BioRush 技术商业化信息平台的后续开发提供产品与设计依据。
     </p>
 
 
-    <!-- =================================
-         01 PROJECT DELIVERABLES
-    ================================== -->
+    <!-- Project Deliverables -->
 
-    <h3 class="delivery-subheading">
-        项目交付成果
-    </h3>
-
-    <div class="grid-2">
-
+    <div class="delivery-grid">
 
         <!-- Research & Strategy -->
 
-        <div class="card">
+        <div class="delivery-card">
 
-            <div class="small-label">
+            <div class="delivery-label">
                 Research &amp; Strategy
             </div>
 
@@ -5929,33 +6000,33 @@ figcaption {
             <ul class="delivery-checklist">
 
                 <li>
-                    <span class="delivery-check-icon">✓</span>
-                    <span>行业与竞品研究报告</span>
+                    <span class="delivery-check">✓</span>
+                    行业与竞品研究报告
                 </li>
 
                 <li>
-                    <span class="delivery-check-icon">✓</span>
-                    <span>利益相关者与用户需求分析</span>
+                    <span class="delivery-check">✓</span>
+                    利益相关者与用户需求分析
                 </li>
 
                 <li>
-                    <span class="delivery-check-icon">✓</span>
-                    <span>用户画像与研究洞察</span>
+                    <span class="delivery-check">✓</span>
+                    用户画像与核心研究洞察
                 </li>
 
                 <li>
-                    <span class="delivery-check-icon">✓</span>
-                    <span>产品定位与功能规划方案</span>
+                    <span class="delivery-check">✓</span>
+                    产品定位与核心功能规划
                 </li>
 
                 <li>
-                    <span class="delivery-check-icon">✓</span>
-                    <span>信息架构与导航方案</span>
+                    <span class="delivery-check">✓</span>
+                    信息架构与导航方案
                 </li>
 
                 <li>
-                    <span class="delivery-check-icon">✓</span>
-                    <span>用户决策路径与内容策略</span>
+                    <span class="delivery-check">✓</span>
+                    用户决策路径与内容策略
                 </li>
 
             </ul>
@@ -5965,9 +6036,9 @@ figcaption {
 
         <!-- Design & Handoff -->
 
-        <div class="card">
+        <div class="delivery-card">
 
-            <div class="small-label">
+            <div class="delivery-label">
                 Design &amp; Handoff
             </div>
 
@@ -5976,33 +6047,33 @@ figcaption {
             <ul class="delivery-checklist">
 
                 <li>
-                    <span class="delivery-check-icon">✓</span>
-                    <span>核心页面高保真设计</span>
+                    <span class="delivery-check">✓</span>
+                    核心页面高保真设计
                 </li>
 
                 <li>
-                    <span class="delivery-check-icon">✓</span>
-                    <span>可交互产品原型</span>
+                    <span class="delivery-check">✓</span>
+                    交互原型与功能状态
                 </li>
 
                 <li>
-                    <span class="delivery-check-icon">✓</span>
-                    <span>可用性测试与迭代方案</span>
+                    <span class="delivery-check">✓</span>
+                    可用性测试与迭代方案
                 </li>
 
                 <li>
-                    <span class="delivery-check-icon">✓</span>
-                    <span>视觉系统与组件规范</span>
+                    <span class="delivery-check">✓</span>
+                    视觉系统与可复用组件库
                 </li>
 
                 <li>
-                    <span class="delivery-check-icon">✓</span>
-                    <span>页面功能说明与交互规范</span>
+                    <span class="delivery-check">✓</span>
+                    功能说明与交互规范
                 </li>
 
                 <li>
-                    <span class="delivery-check-icon">✓</span>
-                    <span>设计交付与开发参考文档</span>
+                    <span class="delivery-check">✓</span>
+                    设计交付与开发参考文档
                 </li>
 
             </ul>
@@ -6012,9 +6083,7 @@ figcaption {
     </div>
 
 
-    <!-- =================================
-         02 INDIVIDUAL CONTRIBUTION
-    ================================== -->
+    <!-- Individual Contribution -->
 
     <h3 class="delivery-subheading">
         个人核心贡献
@@ -6022,7 +6091,7 @@ figcaption {
 
     <div class="contribution-card">
 
-        <div class="small-label">
+        <div class="delivery-label">
             Individual Contribution
         </div>
 
@@ -6037,8 +6106,8 @@ figcaption {
                     06
                 </div>
 
-                <div class="contribution-label">
-                    独立访谈人数
+                <div class="contribution-caption">
+                    独立用户访谈
                 </div>
 
             </div>
@@ -6049,7 +6118,7 @@ figcaption {
                     03
                 </div>
 
-                <div class="contribution-label">
+                <div class="contribution-caption">
                     核心竞品研究
                 </div>
 
@@ -6061,8 +6130,8 @@ figcaption {
                     03
                 </div>
 
-                <div class="contribution-label">
-                    核心业务模块
+                <div class="contribution-caption">
+                    核心产品模块
                 </div>
 
             </div>
@@ -6070,44 +6139,54 @@ figcaption {
         </div>
 
 
-        <!-- Market Research & Requirements Analysis -->
+        <!-- Contribution 01 -->
 
         <div class="contribution-item">
 
-            <h4>市场研究与需求分析</h4>
+            <h3>
+                市场研究与需求分析
+            </h3>
 
             <p>
                 独立开展用户访谈与竞品研究，
-                提炼核心需求，为产品定位及功能规划提供决策依据。
+                识别目标用户在技术理解、可信度判断及商业价值评估中的核心需求，
+                为产品定位与功能规划提供研究依据。
             </p>
 
         </div>
 
 
-        <!-- Core Product Solutions -->
+        <!-- Contribution 02 -->
 
         <div class="contribution-item">
 
-            <h4>核心产品方案设计</h4>
+            <h3>
+                核心产品方案设计
+            </h3>
 
             <p>
                 负责
                 <strong>Technology、Evidence、Applications</strong>
-                三个核心模块的功能规划、信息组织与交互设计。
+                三个核心模块的产品方案设计，
+                完成技术信息组织、科学证据呈现、应用场景规划及交互设计，
+                支持用户从技术认知到应用评估的决策过程。
             </p>
 
         </div>
 
 
-        <!-- Product Validation & Delivery -->
+        <!-- Contribution 03 -->
 
         <div class="contribution-item">
 
-            <h4>产品验证与协作交付</h4>
+            <h3>
+                产品验证与协作交付
+            </h3>
 
             <p>
                 参与可用性测试、方案迭代及设计规范建设，
-                协同团队完成高保真原型与设计交付。
+                协同团队完成高保真原型与设计交付，
+                统一核心功能的交互规则与实现标准。
             </p>
 
         </div>
@@ -6115,64 +6194,33 @@ figcaption {
     </div>
 
 
-    <!-- =================================
-         03 REFLECTION & NEXT STEPS
-    ================================== -->
+    <!-- Product Reflection -->
 
     <h3 class="delivery-subheading">
-        项目复盘与后续规划
+        产品思考与业务洞察
     </h3>
 
+    <div class="delivery-reflection">
 
-    <!-- Delivery Scope -->
-
-    <div class="conclusion delivery-reflection">
-
-        <div class="small-label">
-            Delivery Scope
+        <div class="delivery-label">
+            Product Reflection
         </div>
 
-        <h3>当前交付边界</h3>
+        <h3>
+            以用户决策效率为核心，建立产品与商业目标之间的联系。
+        </h3>
 
         <p>
-            已完成产品策划、原型设计及可用性验证。
-            工程开发、正式上线及商业转化效果尚待验证。
+            科技商业化平台的价值不在于信息展示的数量，
+            而在于能否帮助目标用户理解技术差异、核实科学证据并判断合作价值。
+            产品规划需要兼顾
+            <strong>信息获取效率、科学可信度与商业决策需求</strong>。
         </p>
 
-    </div>
-
-
-    <!-- Product Metrics -->
-
-    <div class="conclusion delivery-reflection">
-
-        <div class="small-label">
-            Product Metrics
-        </div>
-
-        <h3>上线验证指标</h3>
-
         <p>
-            建议跟踪核心信息查找成功率、科学证据查看率及合作咨询转化率，
-            评估信息获取效率、证据内容使用情况与商业转化表现。
-        </p>
-
-    </div>
-
-
-    <!-- Future Iteration -->
-
-    <div class="conclusion delivery-reflection">
-
-        <div class="small-label">
-            Future Iteration
-        </div>
-
-        <h3>后续迭代方向</h3>
-
-        <p>
-            结合上线数据与目标用户反馈，
-            优先完善科学证据库、真实应用案例及合作咨询流程。
+            后续可通过
+            <strong>核心信息查找成功率、科学证据查看率及合作咨询转化率</strong>
+            评估产品效果，结合用户反馈确定功能迭代优先级。
         </p>
 
     </div>
@@ -6180,7 +6228,7 @@ figcaption {
 
     <!-- Return to Portfolio -->
 
-    <div class="hero-actions" style="margin-top:12px">
+    <div class="hero-actions" style="margin-top:24px;">
 
         <a href="index.html" class="btn return-works">
             ← 返回全部作品
@@ -6189,6 +6237,7 @@ figcaption {
     </div>
 
 </section>
+
 
     </main>
 
