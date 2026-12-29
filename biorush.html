@@ -5735,227 +5735,576 @@ figcaption {
 
 <section id="delivery">
 
+    <style>
+        /* Section 10 — Project Delivery & Reflection */
+
+        #delivery .delivery-subheading {
+            margin-top: 40px;
+            margin-bottom: 24px;
+        }
+
+        #delivery .delivery-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0 0;
+        }
+
+        #delivery .delivery-checklist li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        #delivery .delivery-checklist li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        #delivery .delivery-check-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            flex: 0 0 20px;
+            border: 1px solid rgba(228, 90, 188, 0.5);
+            border-radius: 50%;
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        #delivery .contribution-card {
+            padding: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        #delivery .contribution-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            padding: 24px 0 28px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        #delivery .contribution-metric {
+            min-width: 0;
+        }
+
+        #delivery .contribution-number {
+            color: var(--text);
+            font-size: 36px;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        #delivery .contribution-label {
+            color: var(--secondary);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        #delivery .contribution-item {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        #delivery .contribution-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        #delivery .contribution-item h4 {
+            color: var(--text);
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.6;
+            margin: 0 0 10px;
+        }
+
+        #delivery .contribution-item p {
+            color: var(--secondary);
+            font-size: 15px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        #delivery .contribution-item strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        #delivery .delivery-value-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        #delivery .delivery-value-card {
+            padding: 24px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        #delivery .delivery-value-number {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        #delivery .delivery-value-card h4 {
+            color: var(--text);
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.6;
+            margin: 0 0 12px;
+        }
+
+        #delivery .delivery-value-card p {
+            color: var(--secondary);
+            font-size: 15px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        #delivery .delivery-reflection {
+            margin-bottom: 24px;
+        }
+
+        #delivery .delivery-reflection:last-of-type {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+
+            #delivery .delivery-subheading {
+                margin-top: 32px;
+                margin-bottom: 20px;
+            }
+
+            #delivery .contribution-card {
+                padding: 22px;
+            }
+
+            #delivery .contribution-metrics {
+                gap: 16px;
+            }
+
+            #delivery .contribution-number {
+                font-size: 28px;
+            }
+
+            #delivery .contribution-label {
+                font-size: 13px;
+            }
+
+            #delivery .delivery-value-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #delivery .delivery-value-card {
+                padding: 22px;
+            }
+
+        }
+
+    </style>
+
+
+    <!-- Section Heading -->
+
     <div class="section-heading">
 
         <div class="eyebrow">
-            10 / Project Delivery & Reflection
+            10 / Project Delivery &amp; Reflection
         </div>
 
         <h2>项目交付与总结</h2>
 
         <div class="section-en">
-            Deliverables, Product Value & Reflection
+            Deliverables, Product Value &amp; Reflection
         </div>
 
     </div>
 
+
+    <!-- Section Introduction -->
+
     <p class="lead">
-        项目形成了覆盖行业研究、用户需求、
-        产品定位、功能规划、信息架构、
-        高保真交互原型及产品验证的完整产品方案，
-        为 BioRush 后续数字化信息平台建设提供参考。
+        项目完成了从产品研究、需求定义到高保真交互原型及设计规范的完整方案交付，
+        为 BioRush 后续数字化平台建设、技术价值传播与商业合作提供实施依据。
     </p>
 
+
+    <!-- =================================
+         01 PROJECT DELIVERABLES
+    ================================== -->
+
+    <h3 class="delivery-subheading">
+        项目交付成果
+    </h3>
+
     <div class="grid-2">
+
+
+        <!-- Research & Strategy -->
 
         <div class="card">
 
             <div class="small-label">
-                Research & Strategy
+                Research &amp; Strategy
             </div>
 
             <h3>研究与产品策划交付</h3>
 
-            <div class="deliverable">
-                <div class="deliverable-check">✓</div>
-                <span>行业与商业背景研究</span>
-            </div>
+            <ul class="delivery-checklist">
 
-            <div class="deliverable">
-                <div class="deliverable-check">✓</div>
-                <span>竞品研究与分析</span>
-            </div>
+                <li>
+                    <span class="delivery-check-icon">✓</span>
+                    <span>行业与竞品研究报告</span>
+                </li>
 
-            <div class="deliverable">
-                <div class="deliverable-check">✓</div>
-                <span>利益相关者与用户需求分析</span>
-            </div>
+                <li>
+                    <span class="delivery-check-icon">✓</span>
+                    <span>利益相关者与用户需求分析</span>
+                </li>
 
-            <div class="deliverable">
-                <div class="deliverable-check">✓</div>
-                <span>用户画像与研究洞察</span>
-            </div>
+                <li>
+                    <span class="delivery-check-icon">✓</span>
+                    <span>用户画像与关键研究洞察</span>
+                </li>
 
-            <div class="deliverable">
-                <div class="deliverable-check">✓</div>
-                <span>产品定位与核心功能规划</span>
-            </div>
+                <li>
+                    <span class="delivery-check-icon">✓</span>
+                    <span>产品定位与核心功能规划</span>
+                </li>
 
-            <div class="deliverable">
-                <div class="deliverable-check">✓</div>
-                <span>信息架构与导航结构</span>
-            </div>
+                <li>
+                    <span class="delivery-check-icon">✓</span>
+                    <span>信息架构与导航方案</span>
+                </li>
+
+                <li>
+                    <span class="delivery-check-icon">✓</span>
+                    <span>用户决策路径与内容策略</span>
+                </li>
+
+            </ul>
 
         </div>
+
+
+        <!-- Design & Handoff -->
 
         <div class="card">
 
             <div class="small-label">
-                Design & Handoff
+                Design &amp; Handoff
             </div>
 
             <h3>产品方案与设计交付</h3>
 
-            <div class="deliverable">
-                <div class="deliverable-check">✓</div>
-                <span>核心页面高保真设计</span>
-            </div>
+            <ul class="delivery-checklist">
 
-            <div class="deliverable">
-                <div class="deliverable-check">✓</div>
-                <span>交互原型与功能状态</span>
-            </div>
+                <li>
+                    <span class="delivery-check-icon">✓</span>
+                    <span>核心页面高保真设计</span>
+                </li>
 
-            <div class="deliverable">
-                <div class="deliverable-check">✓</div>
-                <span>可用性测试与迭代方案</span>
-            </div>
+                <li>
+                    <span class="delivery-check-icon">✓</span>
+                    <span>可交互产品原型</span>
+                </li>
 
-            <div class="deliverable">
-                <div class="deliverable-check">✓</div>
-                <span>视觉系统与组件规范</span>
-            </div>
+                <li>
+                    <span class="delivery-check-icon">✓</span>
+                    <span>可用性测试与迭代方案</span>
+                </li>
 
-            <div class="deliverable">
-                <div class="deliverable-check">✓</div>
-                <span>页面功能设计说明</span>
-            </div>
+                <li>
+                    <span class="delivery-check-icon">✓</span>
+                    <span>视觉系统与组件库</span>
+                </li>
 
-            <div class="deliverable">
-                <div class="deliverable-check">✓</div>
-                <span>设计交付与后续开发参考</span>
-            </div>
+                <li>
+                    <span class="delivery-check-icon">✓</span>
+                    <span>功能说明与交互规范</span>
+                </li>
+
+                <li>
+                    <span class="delivery-check-icon">✓</span>
+                    <span>设计交付与开发参考文档</span>
+                </li>
+
+            </ul>
 
         </div>
 
     </div>
 
-    <h3 class="subheading">项目预期产品价值</h3>
 
-    <div class="grid-3">
+    <!-- =================================
+         02 PERSONAL CONTRIBUTION
+    ================================== -->
 
-        <div class="card">
+    <h3 class="delivery-subheading">
+        个人核心贡献
+    </h3>
 
-            <div class="card-number">01</div>
+    <div class="contribution-card">
 
-            <h4>技术理解</h4>
+        <div class="small-label">
+            Individual Contribution
+        </div>
+
+
+        <!-- Contribution Metrics -->
+
+        <div class="contribution-metrics">
+
+            <div class="contribution-metric">
+
+                <div class="contribution-number">
+                    03
+                </div>
+
+                <div class="contribution-label">
+                    核心竞品研究
+                </div>
+
+            </div>
+
+            <div class="contribution-metric">
+
+                <div class="contribution-number">
+                    03
+                </div>
+
+                <div class="contribution-label">
+                    核心业务模块
+                </div>
+
+            </div>
+
+            <div class="contribution-metric">
+
+                <div class="contribution-number">
+                    01
+                </div>
+
+                <div class="contribution-label">
+                    完整产品研究与设计周期
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Market Research -->
+
+        <div class="contribution-item">
+
+            <h4>市场研究与需求分析</h4>
 
             <p>
-                通过结构化技术信息与流程展示，
-                帮助不同专业背景的用户理解核心技术价值。
+                参与利益相关者访谈与需求分析，
+                完成三家核心竞品研究，
+                为产品定位及功能规划提供研究依据。
             </p>
 
         </div>
 
-        <div class="card">
 
-            <div class="card-number">02</div>
+        <!-- Core Product Solutions -->
 
-            <h4>科学可信度</h4>
+        <div class="contribution-item">
+
+            <h4>核心产品方案设计</h4>
 
             <p>
-                通过独立科学证据体系，
-                支持用户获取研究信息并进行技术评估。
+                负责
+                <strong>Technology、Evidence、Applications</strong>
+                三个核心模块的产品方案设计，
+                完成技术信息组织、科学证据呈现及业务场景规划。
             </p>
 
         </div>
 
-        <div class="card">
 
-            <div class="card-number">03</div>
+        <!-- Product Validation & Delivery -->
 
-            <h4>商业应用</h4>
+        <div class="contribution-item">
+
+            <h4>产品验证与协作交付</h4>
 
             <p>
-                通过业务场景及流程信息，
-                为潜在客户与合作机构提供进一步沟通的依据。
+                参与可用性验证、方案迭代及设计规范建设，
+                协同团队完成高保真原型与设计交付。
             </p>
 
         </div>
 
     </div>
 
-    <h3 class="subheading">项目总结与个人思考</h3>
 
-    <div class="conclusion">
+    <!-- =================================
+         03 EXPECTED PRODUCT VALUE
+    ================================== -->
 
-        <div class="small-label">
-            Business Understanding
+    <h3 class="delivery-subheading">
+        项目预期产品价值
+    </h3>
+
+    <div class="delivery-value-grid">
+
+
+        <!-- Value 01 -->
+
+        <div class="delivery-value-card">
+
+            <div class="delivery-value-number">
+                01
+            </div>
+
+            <h4>降低技术理解成本</h4>
+
+            <p>
+                通过技术原理、差异化能力与业务流程的结构化呈现，
+                降低非技术用户的信息理解门槛。
+            </p>
+
         </div>
 
-        <h3>理解行业与商业目标是产品规划的基础。</h3>
+
+        <!-- Value 02 -->
+
+        <div class="delivery-value-card">
+
+            <div class="delivery-value-number">
+                02
+            </div>
+
+            <h4>支持技术评估决策</h4>
+
+            <p>
+                整合研究成果、实验数据与验证信息，
+                为潜在投资者及专业机构提供技术评估依据。
+            </p>
+
+        </div>
+
+
+        <!-- Value 03 -->
+
+        <div class="delivery-value-card">
+
+            <div class="delivery-value-number">
+                03
+            </div>
+
+            <h4>支持商业合作转化</h4>
+
+            <p>
+                建立从技术认知、证据核实到应用评估及合作联系的信息路径，
+                支持潜在商业合作。
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         04 REFLECTION & NEXT STEPS
+    ================================== -->
+
+    <h3 class="delivery-subheading">
+        项目复盘与后续规划
+    </h3>
+
+
+    <!-- Delivery Scope -->
+
+    <div class="conclusion delivery-reflection">
+
+        <div class="small-label">
+            Delivery Scope
+        </div>
+
+        <h3>
+            明确当前产品交付边界。
+        </h3>
 
         <p>
-            科技企业的数字化产品不仅承担信息展示职责，
-            还需要理解行业环境、技术发展阶段及不同利益相关者的决策需求，
-            将商业目标转化为具体产品策略。
+            当前交付以产品规划、高保真原型及设计规范为主，
+            尚需通过工程开发与真实业务环境验证产品效果。
         </p>
 
     </div>
 
-    <div class="conclusion">
+
+    <!-- Product Validation -->
+
+    <div class="conclusion delivery-reflection">
 
         <div class="small-label">
-            Product Strategy
+            Product Validation
         </div>
 
-        <h3>复杂技术需要通过产品结构建立理解路径。</h3>
+        <h3>
+            建立上线后的产品验证机制。
+        </h3>
 
         <p>
-            产品策划的价值不仅体现在页面功能设计，
-            也体现在如何将复杂技术、专业数据及业务场景
-            转化为具有明确层级与决策逻辑的信息体系。
+            建议重点跟踪核心模块访问率、科学证据查看率、
+            合作咨询转化率及用户反馈，
+            验证产品信息路径与业务目标的匹配程度。
         </p>
 
     </div>
 
-    <div class="conclusion">
+
+    <!-- Future Iteration -->
+
+    <div class="conclusion delivery-reflection">
 
         <div class="small-label">
-            Evidence-Based Design
+            Future Iteration
         </div>
 
-        <h3>科学可信度需要建立在清晰、可验证的信息之上。</h3>
+        <h3>
+            以真实业务数据驱动后续迭代。
+        </h3>
 
         <p>
-            对于专业科技产品，
-            科学证据与技术验证信息是重要的产品内容。
-            信息表达需要准确区分研究成果、
-            已验证能力及未来潜在应用。
+            结合潜在投资者、法医实验室及合作机构的实际反馈，
+            持续完善科学证据库、应用案例与合作咨询流程。
         </p>
 
     </div>
 
-    <div class="conclusion">
 
-        <div class="small-label">
-            Product Delivery
-        </div>
-
-        <h3>产品交付需要兼顾方案完整性与后续扩展能力。</h3>
-
-        <p>
-            通过跨成员协作、统一功能结构、
-            设计规范与交互原型，
-            将研究洞察转化为具有实施参考价值的完整产品方案。
-        </p>
-
-    </div>
+    <!-- Return to Portfolio -->
 
     <div class="hero-actions" style="margin-top:12px">
+
         <a href="index.html" class="btn return-works">
             ← 返回全部作品
         </a>
+
     </div>
 
 </section>
