@@ -1076,31 +1076,36 @@ footer {
         transition: none !important;
     }
 }
-    /* 返回全部作品：统一 BioRush 交互风格 */
+/* Return to Portfolio — Match BioRush */
 
-.btn-return {
+.btn.btn-return {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 43px;
+    padding: 10px 19px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 999px;
     background: transparent;
-    color: #ffffff;
-    border-color: rgba(255,255,255,0.18);
+    color: #f1f3f6;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, border-color .2s;
 }
 
-.btn-return:hover {
-    background: rgba(255,255,255,0.08);
-    color: #ffffff;
-    border-color: rgba(255,255,255,0.30);
+.btn.btn-return:hover {
+    background: rgba(255,255,255,.07);
+    border-color: #637084;
+    color: #f1f3f6;
     transform: none;
 }
 
-.btn-return:active {
-    background: rgba(255,255,255,0.14);
-    color: #ffffff;
-    border-color: rgba(255,255,255,0.40);
-    transform: none;
-}
-
-.btn-return:focus-visible {
-    outline: 2px solid rgba(255,255,255,0.50);
-    outline-offset: 4px;
+.btn.btn-return:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 </style>
 </head>
