@@ -5729,69 +5729,70 @@ figcaption {
 </section>
 
 
-<!-- ==============================
+<!-- =================================
      10 DELIVERY
-================================ -->
-
+================================== -->
 
 <section id="delivery">
 
     <style>
 
         /* =================================
-           10 — PROJECT DELIVERY
-        ================================= */
-
-        #delivery .delivery-subtitle {
-            margin-top: 40px;
-            margin-bottom: 24px;
-            font-size: 20px;
-            font-weight: 600;
-            color: var(--text);
-        }
-
-
-        /* =================================
-           PROJECT DELIVERABLES
-        ================================= */
+           10 / PROJECT DELIVERY
+        ================================== */
 
         #delivery .delivery-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 16px;
+            align-items: stretch;
             margin-top: 28px;
         }
 
         #delivery .delivery-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
+            background: var(--surface, #111823);
+            border: 1px solid var(--border, #26303d);
             border-radius: 14px;
             padding: 28px;
             min-width: 0;
+            height: 100%;
+            box-sizing: border-box;
+        }
+
+        #delivery .delivery-card .small-label {
+            color: var(--accent, #e45abc);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin: 0 0 20px;
         }
 
         #delivery .delivery-card h3 {
-            font-size: 20px;
+            color: var(--text, #f1f3f6);
+            font-size: 19px;
             font-weight: 600;
-            margin: 14px 0 16px;
-            color: var(--text);
+            line-height: 1.5;
+            margin: 0 0 20px;
         }
 
         #delivery .delivery-list {
             list-style: none;
-            margin: 0;
             padding: 0;
+            margin: 0;
         }
 
         #delivery .delivery-list li {
             display: flex;
             align-items: center;
             gap: 14px;
-            padding: 18px 0;
-            border-bottom: 1px solid var(--border);
+            padding: 19px 0;
+            margin: 0;
+            border-bottom: 1px solid var(--border, #26303d);
+            color: var(--text, #f1f3f6);
             font-size: 15px;
-            line-height: 1.7;
-            color: var(--text);
+            font-weight: 400;
+            line-height: 1.65;
         }
 
         #delivery .delivery-list li:last-child {
@@ -5803,46 +5804,66 @@ figcaption {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 22px;
-            height: 22px;
-            flex: 0 0 22px;
+            flex: 0 0 21px;
+            width: 21px;
+            height: 21px;
             border: 1px solid rgba(228, 90, 188, 0.45);
             border-radius: 50%;
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 500;
+            color: var(--accent, #e45abc);
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+
+        /* =================================
+           SUBSECTION HEADINGS
+        ================================== */
+
+        #delivery .delivery-subheading {
+            color: var(--text, #f1f3f6);
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.5;
+            margin: 42px 0 24px;
         }
 
 
         /* =================================
            INDIVIDUAL CONTRIBUTION
-        ================================= */
+        ================================== */
 
         #delivery .contribution-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
+            background: var(--surface, #111823);
+            border: 1px solid var(--border, #26303d);
             border-radius: 14px;
             padding: 32px;
+            box-sizing: border-box;
         }
 
         #delivery .contribution-card > .small-label {
+            color: var(--accent, #e45abc);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
             margin: 0 0 28px;
         }
-
-
-        /* Contribution Metrics */
 
         #delivery .contribution-metrics {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            align-items: center;
-            margin: 0 0 30px;
+            align-items: stretch;
+            gap: 0;
+            padding: 0 0 30px;
+            margin: 0;
+            border-bottom: 1px solid var(--border, #26303d);
         }
 
         #delivery .contribution-metric {
-            position: relative;
             min-width: 0;
             padding: 4px 28px;
+            border-right: 1px solid var(--border, #26303d);
         }
 
         #delivery .contribution-metric:first-child {
@@ -5850,116 +5871,110 @@ figcaption {
         }
 
         #delivery .contribution-metric:last-child {
+            border-right: none;
             padding-right: 0;
         }
 
-        #delivery .contribution-metric:not(:last-child) {
-            border-right: 1px solid var(--border);
-        }
-
         #delivery .contribution-number {
-            color: var(--accent);
-            font-size: 40px;
+            color: var(--accent, #e45abc);
+            font-size: 38px;
             font-weight: 600;
-            line-height: 1.15;
-            letter-spacing: -0.5px;
-            font-variant-numeric: tabular-nums;
-            margin-bottom: 12px;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin: 0 0 12px;
         }
 
-        #delivery .contribution-metric-label {
-            color: var(--secondary);
-            font-size: 15px;
+        #delivery .contribution-label {
+            color: var(--secondary, #b2bac7);
+            font-size: 14px;
             font-weight: 400;
             line-height: 1.6;
-        }
-
-
-        /* Contribution Details */
-
-        #delivery .contribution-details {
-            border-top: 1px solid var(--border);
+            margin: 0;
         }
 
         #delivery .contribution-item {
             padding: 26px 0;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 1px solid var(--border, #26303d);
         }
 
         #delivery .contribution-item:last-child {
-            padding-bottom: 0;
             border-bottom: none;
+            padding-bottom: 0;
         }
 
         #delivery .contribution-item h3 {
-            margin: 0 0 12px;
-            font-size: 18px;
+            color: var(--text, #f1f3f6);
+            font-size: 17px;
             font-weight: 600;
             line-height: 1.5;
-            color: var(--text);
+            margin: 0 0 14px;
         }
 
         #delivery .contribution-item p {
-            margin: 0;
+            color: var(--secondary, #b2bac7);
             font-size: 15px;
+            font-weight: 400;
             line-height: 1.9;
-            color: var(--secondary);
-        }
-
-        #delivery .contribution-item strong {
-            color: var(--text);
-            font-weight: 600;
+            margin: 0;
         }
 
 
         /* =================================
-           PRODUCT REFLECTION
-        ================================= */
+           TEXT EMPHASIS
+        ================================== */
 
-        #delivery .product-reflection {
-            margin: 0;
-        }
-
-        #delivery .product-reflection h3 {
-            color: var(--text);
-            font-size: 20px;
-            font-weight: 600;
-            line-height: 1.6;
-            margin: 16px 0 18px;
-        }
-
-        #delivery .product-reflection p {
-            color: var(--secondary);
-            font-size: 15px;
-            font-weight: 400;
-            line-height: 1.9;
-            margin: 0 0 20px;
-        }
-
-        #delivery .product-reflection p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Highlighted Keywords */
-
-        #delivery .product-reflection .reflection-highlight {
-            color: var(--accent);
+        #delivery .delivery-highlight {
+            color: var(--accent, #e45abc);
             font-weight: 500;
         }
 
 
         /* =================================
-           RETURN TO PORTFOLIO
-        ================================= */
+           PRODUCT REFLECTION
+        ================================== */
 
-        #delivery .delivery-return {
-            margin-top: 24px;
+        #delivery .delivery-reflection {
+            background: var(--surface, #111823);
+            border: none;
+            border-left: 3px solid var(--accent, #e45abc);
+            border-radius: 10px;
+            padding: 28px;
+            box-sizing: border-box;
+        }
+
+        #delivery .delivery-reflection .small-label {
+            color: var(--accent, #e45abc);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            margin: 0 0 20px;
+        }
+
+        #delivery .delivery-reflection h3 {
+            color: var(--text, #f1f3f6);
+            font-size: 19px;
+            font-weight: 600;
+            line-height: 1.6;
+            margin: 0 0 20px;
+        }
+
+        #delivery .delivery-reflection p {
+            color: var(--secondary, #b2bac7);
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        #delivery .delivery-reflection p + p {
+            margin-top: 22px;
         }
 
 
         /* =================================
-           RESPONSIVE LAYOUT
-        ================================= */
+           RESPONSIVE
+        ================================== */
 
         @media (max-width: 768px) {
 
@@ -5969,23 +5984,27 @@ figcaption {
             }
 
             #delivery .delivery-card {
-                padding: 22px;
+                padding: 24px;
+            }
+
+            #delivery .delivery-subheading {
+                margin-top: 36px;
+                margin-bottom: 20px;
             }
 
             #delivery .contribution-card {
-                padding: 22px;
+                padding: 24px;
             }
 
             #delivery .contribution-metric {
-                padding: 4px 16px;
+                padding: 4px 14px;
             }
 
             #delivery .contribution-number {
                 font-size: 32px;
-                margin-bottom: 10px;
             }
 
-            #delivery .contribution-metric-label {
+            #delivery .contribution-label {
                 font-size: 13px;
             }
 
@@ -5993,33 +6012,18 @@ figcaption {
                 padding: 22px 0;
             }
 
-            #delivery .contribution-item h3 {
-                font-size: 17px;
-            }
-
-            #delivery .contribution-item p {
-                font-size: 14px;
-            }
-
-            #delivery .delivery-subtitle {
-                margin-top: 32px;
-                margin-bottom: 20px;
-            }
-
-            #delivery .product-reflection h3 {
-                font-size: 18px;
-            }
-
-            #delivery .product-reflection p {
-                font-size: 14px;
+            #delivery .delivery-reflection {
+                padding: 24px;
             }
 
         }
 
         @media (max-width: 480px) {
 
-            #delivery .contribution-card {
-                padding: 18px;
+            #delivery .delivery-card,
+            #delivery .contribution-card,
+            #delivery .delivery-reflection {
+                padding: 20px;
             }
 
             #delivery .contribution-metric {
@@ -6030,7 +6034,7 @@ figcaption {
                 font-size: 28px;
             }
 
-            #delivery .contribution-metric-label {
+            #delivery .contribution-label {
                 font-size: 12px;
             }
 
@@ -6039,9 +6043,7 @@ figcaption {
     </style>
 
 
-    <!-- =================================
-         SECTION HEADING
-    ================================= -->
+    <!-- Section Heading -->
 
     <div class="section-heading">
 
@@ -6066,9 +6068,7 @@ figcaption {
     </p>
 
 
-    <!-- =================================
-         PROJECT DELIVERABLES
-    ================================= -->
+    <!-- Project Deliverables -->
 
     <div class="delivery-grid">
 
@@ -6114,7 +6114,6 @@ figcaption {
                     <span class="delivery-check">✓</span>
                     信息架构与导航方案
                 </li>
-
 
             </ul>
 
@@ -6170,11 +6169,9 @@ figcaption {
     </div>
 
 
-    <!-- =================================
-         INDIVIDUAL CONTRIBUTION
-    ================================= -->
+    <!-- Individual Contribution -->
 
-    <h3 class="delivery-subtitle">
+    <h3 class="delivery-subheading">
         个人核心贡献
     </h3>
 
@@ -6189,23 +6186,17 @@ figcaption {
 
         <div class="contribution-metrics">
 
-
-            <!-- Metric 01 -->
-
             <div class="contribution-metric">
 
                 <div class="contribution-number">
                     6
                 </div>
 
-                <div class="contribution-metric-label">
-                    独立访谈人数
+                <div class="contribution-label">
+                    独立访谈用户
                 </div>
 
             </div>
-
-
-            <!-- Metric 02 -->
 
             <div class="contribution-metric">
 
@@ -6213,14 +6204,11 @@ figcaption {
                     3
                 </div>
 
-                <div class="contribution-metric-label">
-                    核心竞品研究
+                <div class="contribution-label">
+                    核心竞品分析
                 </div>
 
             </div>
-
-
-            <!-- Metric 03 -->
 
             <div class="contribution-metric">
 
@@ -6228,8 +6216,8 @@ figcaption {
                     3
                 </div>
 
-                <div class="contribution-metric-label">
-                    核心产品模块
+                <div class="contribution-label">
+                    负责核心模块
                 </div>
 
             </div>
@@ -6237,102 +6225,96 @@ figcaption {
         </div>
 
 
-        <!-- Contribution Details -->
+        <!-- Market Research and Requirements -->
 
-        <div class="contribution-details">
+        <div class="contribution-item">
 
+            <h3>
+                市场研究与需求分析
+            </h3>
 
-            <!-- Market Research -->
+            <p>
+                独立开展用户访谈与竞品分析，
+                识别技术理解、可信度判断及商业价值评估中的核心需求，
+                为产品定位与功能规划提供依据。
+            </p>
 
-            <div class="contribution-item">
-
-                <h3>市场研究与需求分析</h3>
-
-                <p>
-                    独立开展用户访谈与竞品研究，
-                    识别目标用户在技术理解、可信度判断及商业价值评估中的核心需求，
-                    为产品定位与功能规划提供研究依据。
-                </p>
-
-            </div>
+        </div>
 
 
-            <!-- Product Planning and Design -->
+        <!-- Core Product Design -->
 
-            <div class="contribution-item">
+        <div class="contribution-item">
 
-                <h3>核心产品方案设计</h3>
+            <h3>
+                核心产品方案设计
+            </h3>
 
-                <p>
-                    负责
-                    <strong>Technology、Evidence、Applications</strong>
-                    三个核心模块的产品方案设计，
-                    完成技术信息组织、科学证据呈现、应用场景规划及交互设计，
-                    支持用户从技术认知到应用评估的决策过程。
-                </p>
+            <p>
+                负责
+                <span class="delivery-highlight">Technology、Evidence、Applications</span>
+                三个核心模块的功能规划与交互设计，
+                将技术原理、科学证据及应用场景转化为支持用户决策的产品方案。
+            </p>
 
-            </div>
+        </div>
 
 
-            <!-- Product Validation and Handoff -->
+        <!-- Product Validation and Handoff -->
 
-            <div class="contribution-item">
+        <div class="contribution-item">
 
-                <h3>产品验证与协作交付</h3>
+            <h3>
+                产品验证与协作交付
+            </h3>
 
-                <p>
-                    参与可用性测试、方案迭代及设计规范建设，
-                    协同团队完成高保真原型与设计交付，
-                    统一核心功能的交互规则与实现标准。
-                </p>
-
-            </div>
+            <p>
+                参与可用性测试、方案迭代及设计规范建设，
+                协同团队完成高保真原型与设计交付，
+                为后续开发提供统一的交互与设计规范。
+            </p>
 
         </div>
 
     </div>
 
 
-    <!-- =================================
-         PRODUCT REFLECTION
-    ================================= -->
+    <!-- Product Reflection -->
 
-    <h3 class="delivery-subtitle">
+    <h3 class="delivery-subheading">
         产品思考与业务洞察
     </h3>
 
-    <div class="conclusion product-reflection">
+    <div class="delivery-reflection">
 
         <div class="small-label">
             Product Reflection
         </div>
 
         <h3>
-            以用户决策效率为核心，建立产品与商业目标之间的联系。
+            将复杂技术信息转化为支持商业决策的产品能力。
         </h3>
 
         <p>
-            科技商业化平台的价值不在于信息展示的数量，
-            而在于能否帮助目标用户理解技术差异、核实科学证据并判断合作价值。
-            产品规划需要兼顾
-            <span class="reflection-highlight">信息获取效率、科学可信度与商业决策需求</span>。
+            科技商业化平台不仅承担技术展示功能，
+            更需要帮助目标用户理解技术差异、核实科学证据并评估合作价值。
+            产品规划应围绕
+            <span class="delivery-highlight">技术认知、证据核实、应用评估与合作转化</span>
+            建立清晰的信息路径。
         </p>
 
         <p>
             后续可通过
-            <span class="reflection-highlight">核心信息查找成功率、科学证据查看率及合作咨询转化率</span>
-            评估产品效果，
-            结合用户反馈确定功能迭代优先级。
+            <span class="delivery-highlight">核心信息查找成功率、科学证据查看率及合作咨询转化率</span>
+            评估产品表现，为功能迭代提供数据依据。
         </p>
 
     </div>
 
 
-    <!-- =================================
-         RETURN TO PORTFOLIO
-    ================================= -->
+    <!-- Return to Portfolio -->
 
-    <div class="hero-actions delivery-return">
+    <div class="hero-actions" style="margin-top:12px">
 
         <a href="index.html" class="btn return-works">
             ← 返回全部作品
